@@ -784,7 +784,7 @@
   },
   {
     "id": "outros-master-1730",
-    "category": "outros",
+    "category": "estoque",
     "name": "4IN1 LAM CHED/NIFICO",
     "masterCode": "1730",
     "mtc": 177.97,
@@ -795,7 +795,7 @@
   },
   {
     "id": "outros-master-1733",
-    "category": "outros",
+    "category": "estoque",
     "name": "4IN1 LAM DU/TRI BURGERS",
     "masterCode": "1733",
     "mtc": 49,
@@ -806,7 +806,7 @@
   },
   {
     "id": "outros-master-1732",
-    "category": "outros",
+    "category": "estoque",
     "name": "4IN1 LAM MCCHICKEN",
     "masterCode": "1732",
     "mtc": 198.42,
@@ -817,7 +817,7 @@
   },
   {
     "id": "outros-master-635",
-    "category": "outros",
+    "category": "estoque",
     "name": "BOBINA",
     "masterCode": "635",
     "mtc": 0,
@@ -828,7 +828,7 @@
   },
   {
     "id": "outros-master-770",
-    "category": "outros",
+    "category": "estoque",
     "name": "COLHER PARA SUNDAE",
     "masterCode": "770",
     "mtc": 196.87,
@@ -839,7 +839,7 @@
   },
   {
     "id": "outros-master-1481",
-    "category": "outros",
+    "category": "estoque",
     "name": "COLHER TOP FLURRY",
     "masterCode": "1481",
     "mtc": 114.16,
@@ -850,7 +850,7 @@
   },
   {
     "id": "outros-master-1692",
-    "category": "outros",
+    "category": "estoque",
     "name": "COPO 16OZ/400ML",
     "masterCode": "1692",
     "mtc": 729.67,
@@ -861,7 +861,7 @@
   },
   {
     "id": "outros-master-1065",
-    "category": "outros",
+    "category": "estoque",
     "name": "COPO 110 ML CAFÉ",
     "masterCode": "1065",
     "mtc": 7.74,
@@ -892,7 +892,7 @@
   },
   {
     "id": "outros-master-836",
-    "category": "outros",
+    "category": "estoque",
     "name": "COPO MCFLURRY",
     "masterCode": "836",
     "mtc": 78.68,
@@ -933,7 +933,7 @@
   },
   {
     "id": "outros-master-1579",
-    "category": "outros",
+    "category": "estoque",
     "name": "EMB CHICKEN CRISPY DELUXE",
     "masterCode": "1579",
     "mtc": 39.09,
@@ -953,7 +953,7 @@
   },
   {
     "id": "outros-master-720",
-    "category": "outros",
+    "category": "estoque",
     "name": "GUARDANAPO CASQUINHA",
     "masterCode": "720",
     "mtc": 393.66,
@@ -964,7 +964,7 @@
   },
   {
     "id": "outros-master-1638",
-    "category": "outros",
+    "category": "estoque",
     "name": "LAMINA 2:1 DUPLO BACON/",
     "masterCode": "1638",
     "mtc": 0,
@@ -975,7 +975,7 @@
   },
   {
     "id": "outros-master-1672",
-    "category": "outros",
+    "category": "estoque",
     "name": "LAMINA 2:1 DUPLO CHICKEN/LEMON",
     "masterCode": "1672",
     "mtc": 0,
@@ -986,7 +986,7 @@
   },
   {
     "id": "outros-master-1618",
-    "category": "outros",
+    "category": "estoque",
     "name": "LAMINA CAFÉ DA MANHÃ",
     "masterCode": "1618",
     "mtc": 0,
@@ -997,7 +997,7 @@
   },
   {
     "id": "outros-master-750",
-    "category": "outros",
+    "category": "estoque",
     "name": "LAMINA DE PRODUCAO",
     "masterCode": "750",
     "mtc": 0,
@@ -1008,7 +1008,7 @@
   },
   {
     "id": "outros-master-488",
-    "category": "outros",
+    "category": "estoque",
     "name": "LAMINA UHC",
     "masterCode": "488",
     "mtc": 0,
@@ -1019,7 +1019,7 @@
   },
   {
     "id": "outros-master-1334",
-    "category": "outros",
+    "category": "estoque",
     "name": "LUVA AZUL",
     "masterCode": "1334",
     "mtc": 0,
@@ -1030,7 +1030,7 @@
   },
   {
     "id": "outros-master-1761",
-    "category": "outros",
+    "category": "estoque",
     "name": "POTE MOLHO",
     "masterCode": "1761",
     "mtc": 0,
@@ -1041,7 +1041,7 @@
   },
   {
     "id": "outros-master-1632",
-    "category": "outros",
+    "category": "estoque",
     "name": "PRATO MCCAFE",
     "masterCode": "1632",
     "mtc": 0,
@@ -1052,7 +1052,7 @@
   },
   {
     "id": "outros-master-725",
-    "category": "outros",
+    "category": "estoque",
     "name": "SACO A",
     "masterCode": "725",
     "mtc": 0,
@@ -1063,7 +1063,7 @@
   },
   {
     "id": "outros-master-726",
-    "category": "outros",
+    "category": "estoque",
     "name": "SACO B",
     "masterCode": "726",
     "mtc": 0,
@@ -1074,7 +1074,7 @@
   },
   {
     "id": "outros-master-1631",
-    "category": "outros",
+    "category": "estoque",
     "name": "SACO MCCAFÉ",
     "masterCode": "1631",
     "mtc": 0,
@@ -1085,7 +1085,7 @@
   },
   {
     "id": "outros-master-179",
-    "category": "outros",
+    "category": "estoque",
     "name": "SACO MCNUGGETS 4",
     "masterCode": "179",
     "mtc": 92.56,
@@ -1096,7 +1096,7 @@
   },
   {
     "id": "outros-master-1584",
-    "category": "outros",
+    "category": "estoque",
     "name": "TAMPA CAFE 110ML",
     "masterCode": "1584",
     "mtc": 0,
@@ -1107,7 +1107,7 @@
   },
   {
     "id": "outros-master-747",
-    "category": "outros",
+    "category": "estoque",
     "name": "TAMPA SIDE SALAD",
     "masterCode": "747",
     "mtc": 17.97,
@@ -1118,7 +1118,7 @@
   },
   {
     "id": "outros-master-1744",
-    "category": "outros",
+    "category": "brindes",
     "name": "CARTÃO A - HUNTR X",
     "masterCode": "1744",
     "mtc": 0.4,
@@ -1129,7 +1129,7 @@
   },
   {
     "id": "outros-master-1745",
-    "category": "outros",
+    "category": "brindes",
     "name": "CARTÃO B - SAJA BOYS",
     "masterCode": "1745",
     "mtc": 0.17,
