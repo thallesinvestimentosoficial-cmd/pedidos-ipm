@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const categories=[["congelados","Congelados"],["resfriados","Resfriados"],["estoque","Estoque"],["paes","Pães"],["smart","SMART · Batata e brindes"],["hortifruti","Hortifruti"],["coca_cola","Coca-Cola"]];
+const categories=[["congelados","Congelados"],["resfriados","Resfriados"],["estoque","Estoque"],["paes","Pães"],["smart","SMART · Batata e brindes"],["hortifruti","Hortifruti"],["coca_cola","Coca-Cola"],["outros","Outros"]];
 const cycles={regular:["Regular · segunda 11h","Recebe quinta",["congelados","resfriados","estoque"]],smart_wed:["SMART · quarta 11h","Recebe segunda",["smart"]],smart_sat:["SMART · sábado 11h","Recebe quinta",["smart"]],hort_wed:["Hortifruti · quarta 11h","Recebe segunda",["hortifruti"]],hort_sat:["Hortifruti · sábado 11h","Recebe quinta",["hortifruti"]]};
 let products=[],page="overview",countDirtyCategories=new Set(),cat="congelados",countGroup="regular",countSubcategory="congelados",breadCycle=null,cocaCycle=null,otherCat="coca_cola",cycle="regular",menuOpen=false,data=JSON.parse(localStorage.getItem("pedidos-ipm")||'{"gc":{},"counts":{},"orders":[],"audit":[]}');
 data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
