@@ -1,685 +1,786 @@
 [
   {
-    "id": "congelados-2",
-    "category": "congelados",
-    "name": "BACON",
-    "mtc": 12.3,
-    "packageSize": 504
+    "id": "outros-master-1306",
+    "category": "outros",
+    "name": "ADOCANTE MCCAFE",
+    "masterCode": "1306",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.701",
+    "re10Order": 0
   },
   {
-    "id": "congelados-3",
-    "category": "congelados",
-    "name": "CARNE MCNUGGETS",
-    "mtc": 935.7,
-    "packageSize": 846
+    "id": "outros-master-733",
+    "category": "outros",
+    "name": "AGUA S/ GAS 500 ML",
+    "masterCode": "733",
+    "mtc": 20.84,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.665",
+    "re10Order": 1
   },
   {
-    "id": "congelados-4",
-    "category": "congelados",
-    "name": "CARNE QUARTERÃO",
-    "mtc": 677.97,
-    "packageSize": 120
-  },
-  {
-    "id": "congelados-5",
-    "category": "congelados",
-    "name": "CARNE REGULAR",
-    "mtc": 1025.26,
-    "packageSize": 384
-  },
-  {
-    "id": "congelados-6",
-    "category": "congelados",
-    "name": "CARNE MCCHICKEN",
-    "mtc": 126.53,
-    "packageSize": 144
-  },
-  {
-    "id": "congelados-7",
-    "category": "congelados",
-    "name": "CARNE DE JR",
-    "mtc": 89.99,
-    "packageSize": 224
-  },
-  {
-    "id": "congelados-8",
-    "category": "congelados",
-    "name": "CARNE CRISPY",
-    "mtc": 0.43,
-    "packageSize": 84
-  },
-  {
-    "id": "congelados-9",
-    "category": "congelados",
-    "name": "NACHO",
-    "mtc": 3.62,
-    "packageSize": 96
-  },
-  {
-    "id": "congelados-10",
-    "category": "congelados",
-    "name": "PÃO DE QUEIJO",
-    "mtc": 4.32,
-    "packageSize": 200
-  },
-  {
-    "id": "congelados-11",
-    "category": "congelados",
-    "name": "TORTA DE BANANA",
-    "mtc": 39.38,
-    "packageSize": 70
-  },
-  {
-    "id": "congelados-12",
-    "category": "congelados",
-    "name": "TORTA DE MAÇÃ",
-    "mtc": 30.54,
-    "packageSize": 60
-  },
-  {
-    "id": "congelados-13",
-    "category": "congelados",
-    "name": "POLPETONE QUEIJO",
-    "mtc": 2.45,
-    "packageSize": 72
-  },
-  {
-    "id": "resfriados-2",
-    "category": "resfriados",
-    "name": "TIRAS DE ALFACE AMERICANA",
-    "mtc": 20.61,
-    "packageSize": 12
-  },
-  {
-    "id": "resfriados-3",
-    "category": "resfriados",
-    "name": "QUEIJO FATIADO",
-    "mtc": 866.51,
-    "packageSize": 1280
-  },
-  {
-    "id": "resfriados-4",
-    "category": "resfriados",
-    "name": "QUEIJO EMMENTAL",
-    "mtc": 254.71,
-    "packageSize": 1280
-  },
-  {
-    "id": "resfriados-5",
-    "category": "resfriados",
-    "name": "CEBOLA PICADA",
-    "mtc": 1.52,
-    "packageSize": 8
-  },
-  {
-    "id": "resfriados-6",
-    "category": "resfriados",
-    "name": "TOMATE 10KG",
-    "mtc": 52.71,
-    "packageSize": 50
-  },
-  {
-    "id": "resfriados-7",
-    "category": "resfriados",
-    "name": "AGUA GARRAFA",
-    "mtc": 17.49,
-    "packageSize": 12
+    "id": "coca_cola-7",
+    "category": "coca_cola",
+    "name": "agua copo",
+    "mtc": 1,
+    "re10Group": "Alimentos",
+    "re10Code": "07.792",
+    "re10Order": 2
   },
   {
     "id": "resfriados-8",
     "category": "resfriados",
     "name": "AGUA COPO",
     "mtc": 6.29,
-    "packageSize": 48
+    "packageSize": 48,
+    "re10Group": "Alimentos",
+    "re10Code": "07.792",
+    "re10Order": 2
   },
   {
-    "id": "resfriados-9",
-    "category": "resfriados",
-    "name": "GOTA",
-    "mtc": 0.82,
-    "packageSize": 5
+    "id": "outros-master-1021",
+    "category": "outros",
+    "name": "ARROZ POP TIPO 1",
+    "masterCode": "1021",
+    "mtc": 2.38,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "07.645",
+    "re10Order": 4
   },
   {
-    "id": "resfriados-10",
-    "category": "resfriados",
-    "name": "MOLHO CHEDDAR BISTU",
-    "mtc": 8.4,
-    "packageSize": 4
+    "id": "outros-master-220",
+    "category": "outros",
+    "name": "AZEITE SACHET 192 X 8ML",
+    "masterCode": "220",
+    "mtc": 5.1,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.008",
+    "re10Order": 6
   },
   {
-    "id": "resfriados-11",
-    "category": "resfriados",
-    "name": "MOLHO CHEDDAR BISNAGA",
-    "mtc": 1.87,
-    "packageSize": 4
+    "id": "outros-master-168",
+    "category": "outros",
+    "name": "ACUCAR SACHET",
+    "masterCode": "168",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "04.758",
+    "re10Order": 7
   },
   {
-    "id": "resfriados-12",
-    "category": "resfriados",
-    "name": "CASCÃO MCD",
-    "mtc": 97.23,
-    "packageSize": 240
-  },
-  {
-    "id": "resfriados-13",
-    "category": "resfriados",
-    "name": "CASQUINHA VALLY",
-    "mtc": 235.39,
-    "packageSize": 648
-  },
-  {
-    "id": "resfriados-14",
-    "category": "resfriados",
-    "name": "PETIT SUISSE",
-    "mtc": 63.08,
-    "packageSize": 144
-  },
-  {
-    "id": "resfriados-15",
-    "category": "resfriados",
-    "name": "SUCO UVA TETRAPACK",
-    "mtc": 30.07,
-    "packageSize": 27
-  },
-  {
-    "id": "resfriados-16",
-    "category": "resfriados",
-    "name": "MCFRUIT UVA",
-    "mtc": 3.36,
-    "packageSize": 19.2
-  },
-  {
-    "id": "resfriados-17",
-    "category": "resfriados",
-    "name": "CONC LARANJA REFRIGERADO",
-    "mtc": 2.81,
-    "packageSize": 19.2
-  },
-  {
-    "id": "resfriados-18",
-    "category": "resfriados",
-    "name": "BEB LACTEA BAU/2UND",
-    "mtc": 94.68,
-    "packageSize": 25
+    "id": "outros-master-1593",
+    "category": "outros",
+    "name": "BATATA COM TEMPERO PAT",
+    "masterCode": "1593",
+    "mtc": 0.12,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "08.890",
+    "re10Order": 11
   },
   {
     "id": "resfriados-19",
     "category": "resfriados",
     "name": "BEBIDA LACTEA CHOCOLATE",
     "mtc": 8.96,
-    "packageSize": 20
+    "packageSize": 20,
+    "re10Group": "Alimentos",
+    "re10Code": "07.737",
+    "re10Order": 15
+  },
+  {
+    "id": "outros-master-013",
+    "category": "outros",
+    "name": "BIJU BAUNILHA",
+    "masterCode": "013",
+    "mtc": 168.04,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "01.836",
+    "re10Order": 16
+  },
+  {
+    "id": "outros-master-381",
+    "category": "outros",
+    "name": "CAFE EM GRAOS",
+    "masterCode": "381",
+    "mtc": 0.05,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "10.480",
+    "re10Order": 19
+  },
+  {
+    "id": "outros-master-1755",
+    "category": "outros",
+    "name": "CALDA DE PISTACHE",
+    "masterCode": "1755",
+    "mtc": 0,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "10.484",
+    "re10Order": 20
+  },
+  {
+    "id": "congelados-3",
+    "category": "congelados",
+    "name": "CARNE MCNUGGETS",
+    "mtc": 935.7,
+    "packageSize": 846,
+    "re10Group": "Alimentos",
+    "re10Code": "07.638",
+    "re10Order": 21
+  },
+  {
+    "id": "outros-master-017",
+    "category": "outros",
+    "name": "CARNE DE QUARTERAO",
+    "masterCode": "017",
+    "mtc": 641.14,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.681",
+    "re10Order": 22
+  },
+  {
+    "id": "congelados-4",
+    "category": "congelados",
+    "name": "CARNE QUARTERÃO",
+    "mtc": 677.97,
+    "packageSize": 120,
+    "re10Group": "Alimentos",
+    "re10Code": "07.681",
+    "re10Order": 22
+  },
+  {
+    "id": "outros-master-016",
+    "category": "outros",
+    "name": "CARNE DE REGULAR",
+    "masterCode": "016",
+    "mtc": 1021.85,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.635",
+    "re10Order": 23
+  },
+  {
+    "id": "congelados-5",
+    "category": "congelados",
+    "name": "CARNE REGULAR",
+    "mtc": 1025.26,
+    "packageSize": 384,
+    "re10Group": "Alimentos",
+    "re10Code": "07.635",
+    "re10Order": 23
+  },
+  {
+    "id": "congelados-6",
+    "category": "congelados",
+    "name": "CARNE MCCHICKEN",
+    "mtc": 126.53,
+    "packageSize": 144,
+    "re10Group": "Alimentos",
+    "re10Code": "01.933",
+    "re10Order": 24
+  },
+  {
+    "id": "outros-master-064",
+    "category": "outros",
+    "name": "CARNE VALUE CHICKEN",
+    "masterCode": "064",
+    "mtc": 101.59,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.390",
+    "re10Order": 26
+  },
+  {
+    "id": "outros-master-012",
+    "category": "outros",
+    "name": "CASCAO",
+    "masterCode": "012",
+    "mtc": 127.14,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "04.810",
+    "re10Order": 27
+  },
+  {
+    "id": "resfriados-12",
+    "category": "resfriados",
+    "name": "CASCÃO MCD",
+    "mtc": 97.23,
+    "packageSize": 240,
+    "re10Group": "Alimentos",
+    "re10Code": "04.810",
+    "re10Order": 27
+  },
+  {
+    "id": "outros-master-373",
+    "category": "outros",
+    "name": "CEBOLA DESIDRATADA",
+    "masterCode": "373",
+    "mtc": 0.9,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "03.214",
+    "re10Order": 29
+  },
+  {
+    "id": "outros-master-632",
+    "category": "outros",
+    "name": "CEBOLA AO MOLHO SHOYU",
+    "masterCode": "632",
+    "mtc": 2.55,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.605",
+    "re10Order": 30
+  },
+  {
+    "id": "resfriados-5",
+    "category": "resfriados",
+    "name": "CEBOLA PICADA",
+    "mtc": 1.52,
+    "packageSize": 8,
+    "re10Group": "Alimentos",
+    "re10Code": "10.302",
+    "re10Order": 31
+  },
+  {
+    "id": "coca_cola-5",
+    "category": "coca_cola",
+    "name": "coca zero",
+    "mtc": 10,
+    "re10Group": "Alimentos",
+    "re10Code": "07.664",
+    "re10Order": 39
+  },
+  {
+    "id": "outros-master-108",
+    "category": "outros",
+    "name": "MIX COCA COLA ZERO",
+    "masterCode": "108",
+    "mtc": 6.45,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.664",
+    "re10Order": 39
+  },
+  {
+    "id": "resfriados-17",
+    "category": "resfriados",
+    "name": "CONC LARANJA REFRIGERADO",
+    "mtc": 2.81,
+    "packageSize": 19.2,
+    "re10Group": "Alimentos",
+    "re10Code": "07.389",
+    "re10Order": 40
+  },
+  {
+    "id": "outros-master-1467",
+    "category": "outros",
+    "name": "FANTA GUARANA",
+    "masterCode": "1467",
+    "mtc": 4.61,
+    "unit": "lt",
+    "re10Group": "Alimentos",
+    "re10Code": "08.295",
+    "re10Order": 44
+  },
+  {
+    "id": "coca_cola-10",
+    "category": "coca_cola",
+    "name": "Guarana",
+    "mtc": 2,
+    "re10Group": "Alimentos",
+    "re10Code": "08.295",
+    "re10Order": 44
+  },
+  {
+    "id": "outros-master-1517",
+    "category": "outros",
+    "name": "FEIJOADA",
+    "masterCode": "1517",
+    "mtc": 0.29,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "08.133",
+    "re10Order": 46
+  },
+  {
+    "id": "outros-master-1019",
+    "category": "outros",
+    "name": "FEIJÃO PAT",
+    "masterCode": "1019",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.603",
+    "re10Order": 47
+  },
+  {
+    "id": "outros-master-1741",
+    "category": "outros",
+    "name": "GELEIA AGRIDOCE DEFUMADA",
+    "masterCode": "1741",
+    "mtc": 1.26,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "10.373",
+    "re10Order": 48
+  },
+  {
+    "id": "resfriados-9",
+    "category": "resfriados",
+    "name": "GOTA",
+    "mtc": 0.82,
+    "packageSize": 5,
+    "re10Group": "Alimentos",
+    "re10Code": "08.455",
+    "re10Order": 49
+  },
+  {
+    "id": "outros-master-1377",
+    "category": "outros",
+    "name": "M&M'S CHOCOLATE AO LEITE",
+    "masterCode": "1377",
+    "mtc": 13.24,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "08.730",
+    "re10Order": 57
   },
   {
     "id": "resfriados-20",
     "category": "resfriados",
     "name": "MACA IN NATURA",
-    "mtc": 0
+    "mtc": 0,
+    "re10Group": "Alimentos",
+    "re10Code": "07.695",
+    "re10Order": 58
   },
   {
-    "id": "resfriados-21",
-    "category": "resfriados",
-    "name": "TANGERINA",
-    "mtc": 0
-  },
-  {
-    "id": "resfriados-22",
-    "category": "resfriados",
-    "name": "TOMATE CAPRESE",
-    "mtc": 0
+    "id": "outros-master-1524",
+    "category": "outros",
+    "name": "MAIONESE DEFUMADA",
+    "masterCode": "1524",
+    "mtc": 3.22,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "10.280",
+    "re10Order": 60
   },
   {
     "id": "resfriados-23",
     "category": "resfriados",
     "name": "MANTEIGA",
     "mtc": 0.04,
-    "packageSize": 6
+    "packageSize": 6,
+    "re10Group": "Alimentos",
+    "re10Code": "08.804",
+    "re10Order": 61
   },
   {
-    "id": "resfriados-24",
-    "category": "resfriados",
-    "name": "OVO",
-    "mtc": 6.9,
-    "packageSize": 60
+    "id": "outros-master-1594",
+    "category": "outros",
+    "name": "MILHO PAT",
+    "masterCode": "1594",
+    "mtc": 0.07,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "08.894",
+    "re10Order": 64
+  },
+  {
+    "id": "outros-master-1551",
+    "category": "outros",
+    "name": "MINI PÃO DE QUEIJO",
+    "masterCode": "1551",
+    "mtc": 6.75,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.015",
+    "re10Order": 65
   },
   {
     "id": "resfriados-25",
     "category": "resfriados",
     "name": "MMS CHOCO AO LEITE",
     "mtc": 11.28,
-    "packageSize": 216
+    "packageSize": 216,
+    "re10Group": "Alimentos",
+    "re10Code": "10.278",
+    "re10Order": 66
   },
   {
-    "id": "resfriados-26",
+    "id": "outros-master-082",
+    "category": "outros",
+    "name": "MOLHO BIG MAC",
+    "masterCode": "082",
+    "mtc": 10.35,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "10.175",
+    "re10Order": 67
+  },
+  {
+    "id": "outros-master-372",
+    "category": "outros",
+    "name": "MOLHO BIG TASTY",
+    "masterCode": "372",
+    "mtc": 5.03,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "08.497",
+    "re10Order": 68
+  },
+  {
+    "id": "resfriados-11",
     "category": "resfriados",
-    "name": "BACON RESFRIADO",
-    "mtc": 12.91,
-    "packageSize": 15
+    "name": "MOLHO CHEDDAR BISNAGA",
+    "mtc": 1.87,
+    "packageSize": 4,
+    "re10Group": "Alimentos",
+    "re10Code": "08.453",
+    "re10Order": 70
   },
   {
-    "id": "resfriados-27",
+    "id": "outros-master-1684",
+    "category": "outros",
+    "name": "MOLHO MCCRISPY RANCH",
+    "masterCode": "1684",
+    "mtc": 0,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "10.241",
+    "re10Order": 72
+  },
+  {
+    "id": "outros-master-1057",
+    "category": "outros",
+    "name": "MOLHO RANCH",
+    "masterCode": "1057",
+    "mtc": 37.83,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.241",
+    "re10Order": 72
+  },
+  {
+    "id": "outros-master-1151",
+    "category": "outros",
+    "name": "MOLHO NUGGETS BARBECUE",
+    "masterCode": "1151",
+    "mtc": 25.98,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.707",
+    "re10Order": 73
+  },
+  {
+    "id": "outros-master-1150",
+    "category": "outros",
+    "name": "MOLHO NUGGETS CAIPIRA",
+    "masterCode": "1150",
+    "mtc": 6.31,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.708",
+    "re10Order": 74
+  },
+  {
+    "id": "outros-master-1153",
+    "category": "outros",
+    "name": "MOLHO NUGGETS SWEET SOUR",
+    "masterCode": "1153",
+    "mtc": 5.54,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.709",
+    "re10Order": 75
+  },
+  {
+    "id": "outros-master-420",
+    "category": "outros",
+    "name": "MOLHO PAT CAESAR 180U 18G",
+    "masterCode": "420",
+    "mtc": 6.99,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.561",
+    "re10Order": 76
+  },
+  {
+    "id": "outros-master-1097",
+    "category": "outros",
+    "name": "MOSTARDA SACHET",
+    "masterCode": "1097",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "01.212",
+    "re10Order": 78
+  },
+  {
+    "id": "resfriados-24",
     "category": "resfriados",
-    "name": "TRUFA LINGUA DE GATO",
-    "mtc": 85.65
+    "name": "OVO",
+    "mtc": 6.9,
+    "packageSize": 60,
+    "re10Group": "Alimentos",
+    "re10Code": "08.391",
+    "re10Order": 79
   },
   {
-    "id": "estoque-2",
-    "category": "estoque",
-    "name": "TAMPA REFRIG",
-    "mtc": 1008.61
+    "id": "outros-master-1510",
+    "category": "outros",
+    "name": "OVOMALTINE ROCKS",
+    "masterCode": "1510",
+    "mtc": 0.83,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "08.429",
+    "re10Order": 81
   },
   {
-    "id": "estoque-4",
-    "category": "estoque",
-    "name": "TAMPA CBB 550 ML",
-    "mtc": 85.61,
-    "packageSize": 900
+    "id": "outros-master-1583",
+    "category": "outros",
+    "name": "PAO TIPO BRIOCHE C/ BATATA",
+    "masterCode": "1583",
+    "mtc": 39.19,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "08.809",
+    "re10Order": 86
   },
   {
-    "id": "estoque-5",
-    "category": "estoque",
-    "name": "POTE DE KETCHUP",
-    "mtc": 0.5
+    "id": "outros-master-1592",
+    "category": "outros",
+    "name": "PEITO DE FRANGO C/ LEGUMES PAT",
+    "masterCode": "1592",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "08.892",
+    "re10Order": 88
   },
   {
-    "id": "estoque-6",
-    "category": "estoque",
-    "name": "COPO FLURRY",
-    "mtc": 89.79,
-    "packageSize": 1000
+    "id": "resfriados-14",
+    "category": "resfriados",
+    "name": "PETIT SUISSE",
+    "mtc": 63.08,
+    "packageSize": 144,
+    "re10Group": "Alimentos",
+    "re10Code": "08.687",
+    "re10Order": 90
   },
   {
-    "id": "estoque-7",
-    "category": "estoque",
-    "name": "COPO TOP SUNDAE",
-    "mtc": 36.67,
-    "packageSize": 2000
+    "id": "outros-master-003",
+    "category": "outros",
+    "name": "PAO DE BIG MAC",
+    "masterCode": "003",
+    "mtc": 375.9,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.164",
+    "re10Order": 91
   },
   {
-    "id": "estoque-8",
-    "category": "estoque",
-    "name": "COPO SUNDAE",
-    "mtc": 142.65,
-    "packageSize": 1000
+    "id": "outros-master-002",
+    "category": "outros",
+    "name": "PAO DE QUARTERAO",
+    "masterCode": "002",
+    "mtc": 334.97,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.167",
+    "re10Order": 95
   },
   {
-    "id": "estoque-9",
-    "category": "estoque",
-    "name": "COPO SHAKE 440 ML",
-    "mtc": 100.4,
-    "packageSize": 900
+    "id": "outros-master-076",
+    "category": "outros",
+    "name": "QUEIJO CHEDDAR FATIADO",
+    "masterCode": "076",
+    "mtc": 1014.47,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "01.082",
+    "re10Order": 98
   },
   {
-    "id": "estoque-10",
-    "category": "estoque",
-    "name": "COPO REFRI 12 oz P",
-    "mtc": 45.7,
-    "packageSize": 2000
+    "id": "outros-master-374",
+    "category": "outros",
+    "name": "QUEIJO EMENTAL FATIADO",
+    "masterCode": "374",
+    "mtc": 312.05,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "08.760",
+    "re10Order": 99
   },
   {
-    "id": "estoque-11",
-    "category": "estoque",
-    "name": "COPO REFRI 16oz M",
-    "mtc": 831.37,
-    "packageSize": 900
+    "id": "outros-master-1695",
+    "category": "outros",
+    "name": "RED BULL ENERGY DRINK",
+    "masterCode": "1695",
+    "mtc": 4.86,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "10.279",
+    "re10Order": 100
   },
   {
-    "id": "estoque-12",
-    "category": "estoque",
-    "name": "COPO REFRI 21 oz G",
-    "mtc": 7.97,
-    "packageSize": 600
+    "id": "outros-master-1031",
+    "category": "outros",
+    "name": "SAL CISNE",
+    "masterCode": "1031",
+    "mtc": 0,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "07.710",
+    "re10Order": 101
   },
   {
-    "id": "estoque-16",
-    "category": "estoque",
-    "name": "COPO CORTESIA",
-    "mtc": 150,
-    "packageSize": 3000
+    "id": "outros-master-1155",
+    "category": "outros",
+    "name": "SAL E PIMENTA 86/14",
+    "masterCode": "1155",
+    "mtc": 0,
+    "unit": "kg",
+    "re10Group": "Alimentos",
+    "re10Code": "04.398",
+    "re10Order": 102
   },
   {
-    "id": "estoque-17",
-    "category": "estoque",
-    "name": "COPO CAFÉ 100 ML",
-    "mtc": 7.95,
-    "packageSize": 2000
+    "id": "outros-master-208",
+    "category": "outros",
+    "name": "SACHET DE SAL",
+    "masterCode": "208",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.711",
+    "re10Order": 103
   },
   {
-    "id": "estoque-18",
-    "category": "estoque",
-    "name": "COPO DE CAFÉ 200ML",
-    "mtc": 8.33,
-    "packageSize": 900
+    "id": "coca_cola-4",
+    "category": "coca_cola",
+    "name": "sprite",
+    "mtc": 2,
+    "re10Group": "Alimentos",
+    "re10Code": "05.418",
+    "re10Order": 104
   },
   {
-    "id": "estoque-19",
-    "category": "estoque",
-    "name": "COPO DE CAFÉ 300ML",
-    "mtc": 2.65,
-    "packageSize": 800
-  },
-  {
-    "id": "estoque-20",
-    "category": "estoque",
-    "name": "TAMPA DE CAFÉ 100ML",
-    "mtc": 7.95,
-    "packageSize": 1000
-  },
-  {
-    "id": "estoque-21",
-    "category": "estoque",
-    "name": "TAMPA DE CAFÉ 200ML",
-    "mtc": 8.33,
-    "packageSize": 1000
-  },
-  {
-    "id": "estoque-22",
-    "category": "estoque",
-    "name": "TAMPA DE CAFÉ 300ML",
-    "mtc": 2.65,
-    "packageSize": 1000
-  },
-  {
-    "id": "estoque-24",
-    "category": "estoque",
-    "name": "EMB. BIG MAC",
-    "mtc": 368.52,
-    "packageSize": 600
-  },
-  {
-    "id": "estoque-25",
-    "category": "estoque",
-    "name": "EMB. QUARTERÃO",
-    "mtc": 131.16,
-    "packageSize": 600
-  },
-  {
-    "id": "estoque-26",
-    "category": "estoque",
-    "name": "D/ QUARTEIRAO",
-    "mtc": 13.39,
-    "packageSize": 600
-  },
-  {
-    "id": "estoque-27",
-    "category": "estoque",
-    "name": "EMB. MC crispy",
-    "mtc": 62.88
-  },
-  {
-    "id": "estoque-28",
-    "category": "estoque",
-    "name": "EMB. SIGNATURE",
-    "mtc": 90.08
-  },
-  {
-    "id": "estoque-29",
-    "category": "estoque",
-    "name": "EMB. SIGNATURE BALCÃO",
-    "mtc": 45.53,
-    "packageSize": 600
-  },
-  {
-    "id": "estoque-30",
-    "category": "estoque",
-    "name": "NUGGTS 6",
-    "mtc": 14.4
-  },
-  {
-    "id": "estoque-31",
-    "category": "estoque",
-    "name": "EMB. BATATA PREMIUM",
-    "mtc": 278.56,
-    "packageSize": 600
-  },
-  {
-    "id": "estoque-32",
-    "category": "estoque",
-    "name": "EMB. NUGGETS 10",
-    "mtc": 20.73,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-33",
-    "category": "estoque",
-    "name": "emba de tasty",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-34",
-    "category": "estoque",
-    "name": "PRODUTOS COPA",
-    "mtc": null
-  },
-  {
-    "id": "estoque-35",
-    "category": "estoque",
-    "name": "COB. CARAMELO /COCO",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-36",
-    "category": "estoque",
-    "name": "FAROFA DEFUMADA",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-37",
-    "category": "estoque",
-    "name": "FAROFA DE COCO",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-38",
-    "category": "estoque",
-    "name": "MOLHO JAMON",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-39",
-    "category": "estoque",
-    "name": "MOLHO CHIMUCHURRY",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-40",
-    "category": "estoque",
-    "name": "MOLHO TOMATE",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-41",
-    "category": "estoque",
-    "name": "MOLHO VERDE",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-42",
-    "category": "estoque",
-    "name": "MOLHO CHURRASCO",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-43",
-    "category": "estoque",
-    "name": "MOLHO VINAGRETE",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-44",
-    "category": "estoque",
-    "name": "MOLHO JALAPENO",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "estoque-45",
-    "category": "estoque",
-    "name": "MOSTARDA PRETA",
-    "mtc": 3.17,
-    "packageSize": 400
-  },
-  {
-    "id": "smart-3",
-    "category": "smart",
-    "name": "BRINQUEDOS",
-    "mtc": null
-  },
-  {
-    "id": "smart-4",
-    "category": "smart",
-    "name": "MC FRITES",
-    "mtc": 197,
-    "packageSize": 18
+    "id": "outros-master-063",
+    "category": "outros",
+    "name": "ALFACE AMERICANA EM TIRAS",
+    "masterCode": "063",
+    "mtc": 19.27,
+    "unit": "un",
+    "re10Group": "Alimentos",
+    "re10Code": "07.596",
+    "re10Order": 106
   },
   {
     "id": "hortifruti-4",
     "category": "hortifruti",
     "name": "TIRAS DE ALFACE",
     "mtc": 197,
-    "packageSize": 12
+    "packageSize": 12,
+    "re10Group": "Alimentos",
+    "re10Code": "07.596",
+    "re10Order": 106
+  },
+  {
+    "id": "resfriados-2",
+    "category": "resfriados",
+    "name": "TIRAS DE ALFACE AMERICANA",
+    "mtc": 20.61,
+    "packageSize": 12,
+    "re10Group": "Alimentos",
+    "re10Code": "07.596",
+    "re10Order": 106
   },
   {
     "id": "hortifruti-5",
     "category": "hortifruti",
     "name": "TOMATE",
     "mtc": 45.21,
-    "packageSize": 52
+    "packageSize": 52,
+    "re10Group": "Alimentos",
+    "re10Code": "07.599",
+    "re10Order": 107
   },
   {
-    "id": "hortifruti-6",
-    "category": "hortifruti",
-    "name": "CEBOLA CRESPA",
-    "mtc": 197,
-    "packageSize": 5
+    "id": "resfriados-6",
+    "category": "resfriados",
+    "name": "TOMATE 10KG",
+    "mtc": 52.71,
+    "packageSize": 50,
+    "re10Group": "Alimentos",
+    "re10Code": "07.599",
+    "re10Order": 107
   },
   {
-    "id": "hortifruti-7",
-    "category": "hortifruti",
-    "name": "TOMATE CREPES",
-    "mtc": 197
+    "id": "congelados-11",
+    "category": "congelados",
+    "name": "TORTA DE BANANA",
+    "mtc": 39.38,
+    "packageSize": 70,
+    "re10Group": "Alimentos",
+    "re10Code": "07.782",
+    "re10Order": 108
   },
   {
-    "id": "coca_cola-3",
-    "category": "coca_cola",
-    "name": "fanta",
-    "mtc": 2
+    "id": "congelados-12",
+    "category": "congelados",
+    "name": "TORTA DE MAÇÃ",
+    "mtc": 30.54,
+    "packageSize": 60,
+    "re10Group": "Alimentos",
+    "re10Code": "07.783",
+    "re10Order": 109
   },
   {
-    "id": "coca_cola-4",
-    "category": "coca_cola",
-    "name": "sprite",
-    "mtc": 2
-  },
-  {
-    "id": "coca_cola-5",
-    "category": "coca_cola",
-    "name": "coca zero",
-    "mtc": 10
-  },
-  {
-    "id": "coca_cola-6",
-    "category": "coca_cola",
-    "name": "coca cola",
-    "mtc": 10
-  },
-  {
-    "id": "coca_cola-7",
-    "category": "coca_cola",
-    "name": "agua copo",
-    "mtc": 1
-  },
-  {
-    "id": "coca_cola-8",
-    "category": "coca_cola",
-    "name": "agua garrafa",
-    "mtc": 6
-  },
-  {
-    "id": "coca_cola-9",
-    "category": "coca_cola",
-    "name": "agua garrafa com gas",
-    "mtc": 0
-  },
-  {
-    "id": "coca_cola-10",
-    "category": "coca_cola",
-    "name": "Guarana",
-    "mtc": 2
-  },
-  {
-    "id": "paes-1",
-    "category": "paes",
-    "name": "BIG MAC",
-    "mtc": 358.44,
-    "packageSize": 30
-  },
-  {
-    "id": "paes-2",
-    "category": "paes",
-    "name": "REGULAR",
-    "mtc": 210.31,
-    "packageSize": 60
-  },
-  {
-    "id": "paes-3",
-    "category": "paes",
-    "name": "QUARTEIRÃO",
-    "mtc": 326.59,
-    "packageSize": 60
-  },
-  {
-    "id": "paes-4",
-    "category": "paes",
-    "name": "CHEDDAR",
-    "mtc": 162.94,
-    "packageSize": 60
-  },
-  {
-    "id": "paes-5",
-    "category": "paes",
-    "name": "TASTY",
-    "mtc": 132.13,
-    "packageSize": 48
-  },
-  {
-    "id": "paes-6",
-    "category": "paes",
-    "name": "B.BATATA",
-    "mtc": 54.66,
-    "packageSize": 210
-  },
-  {
-    "id": "paes-7",
-    "category": "paes",
-    "name": "CLUB",
-    "mtc": 67.17,
-    "packageSize": 192
-  },
-  {
-    "id": "outros-master-1423",
+    "id": "outros-master-1749",
     "category": "outros",
-    "name": "COPO MILKSHAKE 440ML",
-    "masterCode": "1423",
-    "mtc": 99.05,
-    "unit": "un"
+    "name": "XAROPE BLUE RASPBERRY",
+    "masterCode": "1749",
+    "mtc": 0.09,
+    "unit": "lt",
+    "re10Group": "Alimentos",
+    "re10Code": "10.473",
+    "re10Order": 110
   },
   {
-    "id": "outros-master-1611",
+    "id": "outros-master-375",
     "category": "outros",
-    "name": "KIT KAT AO LEITE",
-    "masterCode": "1611",
-    "mtc": 27.95,
-    "unit": "un"
+    "name": "XAROPE DE MACADAMIA",
+    "masterCode": "375",
+    "mtc": 0.01,
+    "unit": "lt",
+    "re10Group": "Alimentos",
+    "re10Code": "05.417",
+    "re10Order": 111
+  },
+  {
+    "id": "outros-master-1727",
+    "category": "outros",
+    "name": "XAROPE DE MAPLE",
+    "masterCode": "1727",
+    "mtc": 0.01,
+    "unit": "lt",
+    "re10Group": "Alimentos",
+    "re10Code": "10.337",
+    "re10Order": 112
   },
   {
     "id": "outros-master-1730",
@@ -687,7 +788,10 @@
     "name": "4IN1 LAM CHED/NIFICO",
     "masterCode": "1730",
     "mtc": 177.97,
-    "unit": "un"
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.353",
+    "re10Order": 115
   },
   {
     "id": "outros-master-1733",
@@ -695,7 +799,10 @@
     "name": "4IN1 LAM DU/TRI BURGERS",
     "masterCode": "1733",
     "mtc": 49,
-    "unit": "un"
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.356",
+    "re10Order": 116
   },
   {
     "id": "outros-master-1732",
@@ -703,7 +810,333 @@
     "name": "4IN1 LAM MCCHICKEN",
     "masterCode": "1732",
     "mtc": 198.42,
-    "unit": "un"
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.355",
+    "re10Order": 118
+  },
+  {
+    "id": "outros-master-635",
+    "category": "outros",
+    "name": "BOBINA",
+    "masterCode": "635",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "08.637",
+    "re10Order": 120
+  },
+  {
+    "id": "outros-master-770",
+    "category": "outros",
+    "name": "COLHER PARA SUNDAE",
+    "masterCode": "770",
+    "mtc": 196.87,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "04.506",
+    "re10Order": 124
+  },
+  {
+    "id": "outros-master-1481",
+    "category": "outros",
+    "name": "COLHER TOP FLURRY",
+    "masterCode": "1481",
+    "mtc": 114.16,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "07.924",
+    "re10Order": 126
+  },
+  {
+    "id": "outros-master-1692",
+    "category": "outros",
+    "name": "COPO 16OZ/400ML",
+    "masterCode": "1692",
+    "mtc": 729.67,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.284",
+    "re10Order": 129
+  },
+  {
+    "id": "outros-master-1065",
+    "category": "outros",
+    "name": "COPO 110 ML CAFÉ",
+    "masterCode": "1065",
+    "mtc": 7.74,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.149",
+    "re10Order": 131
+  },
+  {
+    "id": "estoque-17",
+    "category": "estoque",
+    "name": "COPO CAFÉ 100 ML",
+    "mtc": 7.95,
+    "packageSize": 2000,
+    "re10Group": "Embalagens",
+    "re10Code": "10.149",
+    "re10Order": 131
+  },
+  {
+    "id": "estoque-16",
+    "category": "estoque",
+    "name": "COPO CORTESIA",
+    "mtc": 150,
+    "packageSize": 3000,
+    "re10Group": "Embalagens",
+    "re10Code": "05.447",
+    "re10Order": 132
+  },
+  {
+    "id": "outros-master-836",
+    "category": "outros",
+    "name": "COPO MCFLURRY",
+    "masterCode": "836",
+    "mtc": 78.68,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "07.286",
+    "re10Order": 133
+  },
+  {
+    "id": "estoque-7",
+    "category": "estoque",
+    "name": "COPO TOP SUNDAE",
+    "mtc": 36.67,
+    "packageSize": 2000,
+    "re10Group": "Embalagens",
+    "re10Code": "08.620",
+    "re10Order": 137
+  },
+  {
+    "id": "estoque-31",
+    "category": "estoque",
+    "name": "EMB. BATATA PREMIUM",
+    "mtc": 278.56,
+    "packageSize": 600,
+    "re10Group": "Embalagens",
+    "re10Code": "08.270",
+    "re10Order": 141
+  },
+  {
+    "id": "estoque-24",
+    "category": "estoque",
+    "name": "EMB. BIG MAC",
+    "mtc": 368.52,
+    "packageSize": 600,
+    "re10Group": "Embalagens",
+    "re10Code": "07.581",
+    "re10Order": 142
+  },
+  {
+    "id": "outros-master-1579",
+    "category": "outros",
+    "name": "EMB CHICKEN CRISPY DELUXE",
+    "masterCode": "1579",
+    "mtc": 39.09,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "08.805",
+    "re10Order": 143
+  },
+  {
+    "id": "estoque-28",
+    "category": "estoque",
+    "name": "EMB. SIGNATURE",
+    "mtc": 90.08,
+    "re10Group": "Embalagens",
+    "re10Code": "07.307",
+    "re10Order": 148
+  },
+  {
+    "id": "outros-master-720",
+    "category": "outros",
+    "name": "GUARDANAPO CASQUINHA",
+    "masterCode": "720",
+    "mtc": 393.66,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "05.859",
+    "re10Order": 156
+  },
+  {
+    "id": "outros-master-1638",
+    "category": "outros",
+    "name": "LAMINA 2:1 DUPLO BACON/",
+    "masterCode": "1638",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.089",
+    "re10Order": 162
+  },
+  {
+    "id": "outros-master-1672",
+    "category": "outros",
+    "name": "LAMINA 2:1 DUPLO CHICKEN/LEMON",
+    "masterCode": "1672",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.176",
+    "re10Order": 163
+  },
+  {
+    "id": "outros-master-1618",
+    "category": "outros",
+    "name": "LAMINA CAFÉ DA MANHÃ",
+    "masterCode": "1618",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.018",
+    "re10Order": 165
+  },
+  {
+    "id": "outros-master-750",
+    "category": "outros",
+    "name": "LAMINA DE PRODUCAO",
+    "masterCode": "750",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "08.291",
+    "re10Order": 166
+  },
+  {
+    "id": "outros-master-488",
+    "category": "outros",
+    "name": "LAMINA UHC",
+    "masterCode": "488",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "04.431",
+    "re10Order": 167
+  },
+  {
+    "id": "outros-master-1334",
+    "category": "outros",
+    "name": "LUVA AZUL",
+    "masterCode": "1334",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.077",
+    "re10Order": 168
+  },
+  {
+    "id": "outros-master-1761",
+    "category": "outros",
+    "name": "POTE MOLHO",
+    "masterCode": "1761",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.158",
+    "re10Order": 171
+  },
+  {
+    "id": "outros-master-1632",
+    "category": "outros",
+    "name": "PRATO MCCAFE",
+    "masterCode": "1632",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.065",
+    "re10Order": 172
+  },
+  {
+    "id": "outros-master-725",
+    "category": "outros",
+    "name": "SACO A",
+    "masterCode": "725",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.384",
+    "re10Order": 173
+  },
+  {
+    "id": "outros-master-726",
+    "category": "outros",
+    "name": "SACO B",
+    "masterCode": "726",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.385",
+    "re10Order": 174
+  },
+  {
+    "id": "outros-master-1631",
+    "category": "outros",
+    "name": "SACO MCCAFÉ",
+    "masterCode": "1631",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "10.064",
+    "re10Order": 177
+  },
+  {
+    "id": "outros-master-179",
+    "category": "outros",
+    "name": "SACO MCNUGGETS 4",
+    "masterCode": "179",
+    "mtc": 92.56,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "03.959",
+    "re10Order": 178
+  },
+  {
+    "id": "outros-master-1584",
+    "category": "outros",
+    "name": "TAMPA CAFE 110ML",
+    "masterCode": "1584",
+    "mtc": 0,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "08.904",
+    "re10Order": 184
+  },
+  {
+    "id": "outros-master-747",
+    "category": "outros",
+    "name": "TAMPA SIDE SALAD",
+    "masterCode": "747",
+    "mtc": 17.97,
+    "unit": "un",
+    "re10Group": "Embalagens",
+    "re10Code": "08.392",
+    "re10Order": 186
+  },
+  {
+    "id": "outros-master-1744",
+    "category": "outros",
+    "name": "CARTÃO A - HUNTR X",
+    "masterCode": "1744",
+    "mtc": 0.4,
+    "unit": "un",
+    "re10Group": "Brindes HMB",
+    "re10Code": "10.456",
+    "re10Order": 195
+  },
+  {
+    "id": "outros-master-1745",
+    "category": "outros",
+    "name": "CARTÃO B - SAJA BOYS",
+    "masterCode": "1745",
+    "mtc": 0.17,
+    "unit": "un",
+    "re10Group": "Brindes HMB",
+    "re10Code": "10.455",
+    "re10Order": 196
   },
   {
     "id": "outros-master-1729",
@@ -714,20 +1147,23 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-168",
-    "category": "outros",
-    "name": "ACUCAR SACHET",
-    "masterCode": "168",
-    "mtc": 0,
-    "unit": "un"
+    "id": "coca_cola-8",
+    "category": "coca_cola",
+    "name": "agua garrafa",
+    "mtc": 6
   },
   {
-    "id": "outros-master-1306",
-    "category": "outros",
-    "name": "ADOCANTE MCCAFE",
-    "masterCode": "1306",
-    "mtc": 0,
-    "unit": "un"
+    "id": "resfriados-7",
+    "category": "resfriados",
+    "name": "AGUA GARRAFA",
+    "mtc": 17.49,
+    "packageSize": 12
+  },
+  {
+    "id": "coca_cola-9",
+    "category": "coca_cola",
+    "name": "agua garrafa com gas",
+    "mtc": 0
   },
   {
     "id": "outros-master-236",
@@ -735,22 +1171,6 @@
     "name": "AGUA MINERAL - COPO",
     "masterCode": "236",
     "mtc": 4.5,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-733",
-    "category": "outros",
-    "name": "AGUA S/ GAS 500 ML",
-    "masterCode": "733",
-    "mtc": 20.84,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-063",
-    "category": "outros",
-    "name": "ALFACE AMERICANA EM TIRAS",
-    "masterCode": "063",
-    "mtc": 19.27,
     "unit": "un"
   },
   {
@@ -770,14 +1190,6 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1021",
-    "category": "outros",
-    "name": "ARROZ POP TIPO 1",
-    "masterCode": "1021",
-    "mtc": 2.38,
-    "unit": "kg"
-  },
-  {
     "id": "outros-master-1752",
     "category": "outros",
     "name": "AUTO F1 MCD 2026",
@@ -794,12 +1206,25 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-220",
-    "category": "outros",
-    "name": "AZEITE SACHET 192 X 8ML",
-    "masterCode": "220",
-    "mtc": 5.1,
-    "unit": "un"
+    "id": "paes-6",
+    "category": "paes",
+    "name": "B.BATATA",
+    "mtc": 54.66,
+    "packageSize": 210
+  },
+  {
+    "id": "congelados-2",
+    "category": "congelados",
+    "name": "BACON",
+    "mtc": 12.3,
+    "packageSize": 504
+  },
+  {
+    "id": "resfriados-26",
+    "category": "resfriados",
+    "name": "BACON RESFRIADO",
+    "mtc": 12.91,
+    "packageSize": 15
   },
   {
     "id": "outros-master-703",
@@ -826,14 +1251,6 @@
     "unit": "kg"
   },
   {
-    "id": "outros-master-1593",
-    "category": "outros",
-    "name": "BATATA COM TEMPERO PAT",
-    "masterCode": "1593",
-    "mtc": 0.12,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-1591",
     "category": "outros",
     "name": "BATATA DOCE PAT",
@@ -842,20 +1259,18 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-013",
-    "category": "outros",
-    "name": "BIJU BAUNILHA",
-    "masterCode": "013",
-    "mtc": 168.04,
-    "unit": "un"
+    "id": "resfriados-18",
+    "category": "resfriados",
+    "name": "BEB LACTEA BAU/2UND",
+    "mtc": 94.68,
+    "packageSize": 25
   },
   {
-    "id": "outros-master-635",
-    "category": "outros",
-    "name": "BOBINA",
-    "masterCode": "635",
-    "mtc": 0,
-    "unit": "un"
+    "id": "paes-1",
+    "category": "paes",
+    "name": "BIG MAC",
+    "mtc": 358.44,
+    "packageSize": 30
   },
   {
     "id": "outros-master-800",
@@ -866,12 +1281,10 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-381",
-    "category": "outros",
-    "name": "CAFE EM GRAOS",
-    "masterCode": "381",
-    "mtc": 0.05,
-    "unit": "kg"
+    "id": "smart-3",
+    "category": "smart",
+    "name": "BRINQUEDOS",
+    "mtc": null
   },
   {
     "id": "outros-master-151",
@@ -898,20 +1311,26 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1755",
-    "category": "outros",
-    "name": "CALDA DE PISTACHE",
-    "masterCode": "1755",
-    "mtc": 0,
-    "unit": "kg"
-  },
-  {
     "id": "outros-master-943",
     "category": "outros",
     "name": "CANUDO SUPER",
     "masterCode": "943",
     "mtc": 101.69,
     "unit": "un"
+  },
+  {
+    "id": "congelados-8",
+    "category": "congelados",
+    "name": "CARNE CRISPY",
+    "mtc": 0.43,
+    "packageSize": 84
+  },
+  {
+    "id": "congelados-7",
+    "category": "congelados",
+    "name": "CARNE DE JR",
+    "mtc": 89.99,
+    "packageSize": 224
   },
   {
     "id": "outros-master-018",
@@ -930,59 +1349,11 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-017",
-    "category": "outros",
-    "name": "CARNE DE QUARTERAO",
-    "masterCode": "017",
-    "mtc": 641.14,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-016",
-    "category": "outros",
-    "name": "CARNE DE REGULAR",
-    "masterCode": "016",
-    "mtc": 1021.85,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-1736",
     "category": "outros",
     "name": "CARNE SUÍNA COM MANDIOCA",
     "masterCode": "1736",
     "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-064",
-    "category": "outros",
-    "name": "CARNE VALUE CHICKEN",
-    "masterCode": "064",
-    "mtc": 101.59,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1744",
-    "category": "outros",
-    "name": "CARTÃO A - HUNTR X",
-    "masterCode": "1744",
-    "mtc": 0.4,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1745",
-    "category": "outros",
-    "name": "CARTÃO B - SAJA BOYS",
-    "masterCode": "1745",
-    "mtc": 0.17,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-012",
-    "category": "outros",
-    "name": "CASCAO",
-    "masterCode": "012",
-    "mtc": 127.14,
     "unit": "un"
   },
   {
@@ -994,12 +1365,18 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-632",
-    "category": "outros",
-    "name": "CEBOLA AO MOLHO SHOYU",
-    "masterCode": "632",
-    "mtc": 2.55,
-    "unit": "un"
+    "id": "resfriados-13",
+    "category": "resfriados",
+    "name": "CASQUINHA VALLY",
+    "mtc": 235.39,
+    "packageSize": 648
+  },
+  {
+    "id": "hortifruti-6",
+    "category": "hortifruti",
+    "name": "CEBOLA CRESPA",
+    "mtc": 197,
+    "packageSize": 5
   },
   {
     "id": "outros-master-484",
@@ -1008,14 +1385,6 @@
     "masterCode": "484",
     "mtc": 1.46,
     "unit": "un"
-  },
-  {
-    "id": "outros-master-373",
-    "category": "outros",
-    "name": "CEBOLA DESIDRATADA",
-    "masterCode": "373",
-    "mtc": 0.9,
-    "unit": "kg"
   },
   {
     "id": "outros-master-062",
@@ -1032,6 +1401,13 @@
     "masterCode": "272",
     "mtc": 0,
     "unit": "un"
+  },
+  {
+    "id": "paes-4",
+    "category": "paes",
+    "name": "CHEDDAR",
+    "mtc": 162.94,
+    "packageSize": 60
   },
   {
     "id": "outros-master-1580",
@@ -1058,19 +1434,25 @@
     "unit": "un"
   },
   {
+    "id": "paes-7",
+    "category": "paes",
+    "name": "CLUB",
+    "mtc": 67.17,
+    "packageSize": 192
+  },
+  {
+    "id": "estoque-35",
+    "category": "estoque",
+    "name": "COB. CARAMELO /COCO",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
     "id": "outros-master-1746",
     "category": "outros",
     "name": "COBERTURA CEREJA E LARANJA",
     "masterCode": "1746",
     "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-852",
-    "category": "outros",
-    "name": "COBERTURA P/ SUNDAE CARAMELO",
-    "masterCode": "852",
-    "mtc": 1.28,
     "unit": "un"
   },
   {
@@ -1082,6 +1464,14 @@
     "unit": "un"
   },
   {
+    "id": "outros-master-852",
+    "category": "outros",
+    "name": "COBERTURA P/ SUNDAE CARAMELO",
+    "masterCode": "852",
+    "mtc": 1.28,
+    "unit": "un"
+  },
+  {
     "id": "outros-master-853",
     "category": "outros",
     "name": "COBERTURA P/ SUNDAE MORANGO",
@@ -1090,36 +1480,10 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-770",
-    "category": "outros",
-    "name": "COLHER PARA SUNDAE",
-    "masterCode": "770",
-    "mtc": 196.87,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1481",
-    "category": "outros",
-    "name": "COLHER TOP FLURRY",
-    "masterCode": "1481",
-    "mtc": 114.16,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1065",
-    "category": "outros",
-    "name": "COPO 110 ML CAFÉ",
-    "masterCode": "1065",
-    "mtc": 7.74,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1692",
-    "category": "outros",
-    "name": "COPO 16OZ/400ML",
-    "masterCode": "1692",
-    "mtc": 729.67,
-    "unit": "un"
+    "id": "coca_cola-6",
+    "category": "coca_cola",
+    "name": "coca cola",
+    "mtc": 10
   },
   {
     "id": "outros-master-129",
@@ -1170,11 +1534,32 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-836",
+    "id": "estoque-18",
+    "category": "estoque",
+    "name": "COPO DE CAFÉ 200ML",
+    "mtc": 8.33,
+    "packageSize": 900
+  },
+  {
+    "id": "estoque-19",
+    "category": "estoque",
+    "name": "COPO DE CAFÉ 300ML",
+    "mtc": 2.65,
+    "packageSize": 800
+  },
+  {
+    "id": "estoque-6",
+    "category": "estoque",
+    "name": "COPO FLURRY",
+    "mtc": 89.79,
+    "packageSize": 1000
+  },
+  {
+    "id": "outros-master-1423",
     "category": "outros",
-    "name": "COPO MCFLURRY",
-    "masterCode": "836",
-    "mtc": 78.68,
+    "name": "COPO MILKSHAKE 440ML",
+    "masterCode": "1423",
+    "mtc": 99.05,
     "unit": "un"
   },
   {
@@ -1186,6 +1571,41 @@
     "unit": "un"
   },
   {
+    "id": "estoque-10",
+    "category": "estoque",
+    "name": "COPO REFRI 12 oz P",
+    "mtc": 45.7,
+    "packageSize": 2000
+  },
+  {
+    "id": "estoque-11",
+    "category": "estoque",
+    "name": "COPO REFRI 16oz M",
+    "mtc": 831.37,
+    "packageSize": 900
+  },
+  {
+    "id": "estoque-12",
+    "category": "estoque",
+    "name": "COPO REFRI 21 oz G",
+    "mtc": 7.97,
+    "packageSize": 600
+  },
+  {
+    "id": "estoque-9",
+    "category": "estoque",
+    "name": "COPO SHAKE 440 ML",
+    "mtc": 100.4,
+    "packageSize": 900
+  },
+  {
+    "id": "estoque-8",
+    "category": "estoque",
+    "name": "COPO SUNDAE",
+    "mtc": 142.65,
+    "packageSize": 1000
+  },
+  {
     "id": "outros-master-1735",
     "category": "outros",
     "name": "CREME CROCANTE OVOMALTINE",
@@ -1194,12 +1614,45 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1579",
-    "category": "outros",
-    "name": "EMB CHICKEN CRISPY DELUXE",
-    "masterCode": "1579",
-    "mtc": 39.09,
-    "unit": "un"
+    "id": "estoque-26",
+    "category": "estoque",
+    "name": "D/ QUARTEIRAO",
+    "mtc": 13.39,
+    "packageSize": 600
+  },
+  {
+    "id": "estoque-27",
+    "category": "estoque",
+    "name": "EMB. MC crispy",
+    "mtc": 62.88
+  },
+  {
+    "id": "estoque-32",
+    "category": "estoque",
+    "name": "EMB. NUGGETS 10",
+    "mtc": 20.73,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-25",
+    "category": "estoque",
+    "name": "EMB. QUARTERÃO",
+    "mtc": 131.16,
+    "packageSize": 600
+  },
+  {
+    "id": "estoque-29",
+    "category": "estoque",
+    "name": "EMB. SIGNATURE BALCÃO",
+    "mtc": 45.53,
+    "packageSize": 600
+  },
+  {
+    "id": "estoque-33",
+    "category": "estoque",
+    "name": "emba de tasty",
+    "mtc": 3.17,
+    "packageSize": 400
   },
   {
     "id": "outros-master-1371",
@@ -1322,12 +1775,24 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1467",
-    "category": "outros",
-    "name": "FANTA GUARANA",
-    "masterCode": "1467",
-    "mtc": 4.61,
-    "unit": "lt"
+    "id": "coca_cola-3",
+    "category": "coca_cola",
+    "name": "fanta",
+    "mtc": 2
+  },
+  {
+    "id": "estoque-37",
+    "category": "estoque",
+    "name": "FAROFA DE COCO",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-36",
+    "category": "estoque",
+    "name": "FAROFA DEFUMADA",
+    "mtc": 3.17,
+    "packageSize": 400
   },
   {
     "id": "outros-master-1229",
@@ -1335,22 +1800,6 @@
     "name": "FAROFA SABOR BACON",
     "masterCode": "1229",
     "mtc": 0.07,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1517",
-    "category": "outros",
-    "name": "FEIJOADA",
-    "masterCode": "1517",
-    "mtc": 0.29,
-    "unit": "kg"
-  },
-  {
-    "id": "outros-master-1019",
-    "category": "outros",
-    "name": "FEIJÃO PAT",
-    "masterCode": "1019",
-    "mtc": 0,
     "unit": "un"
   },
   {
@@ -1386,14 +1835,6 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1741",
-    "category": "outros",
-    "name": "GELEIA AGRIDOCE DEFUMADA",
-    "masterCode": "1741",
-    "mtc": 1.26,
-    "unit": "kg"
-  },
-  {
     "id": "outros-master-111",
     "category": "outros",
     "name": "GORDURA LIQUIDA",
@@ -1423,14 +1864,6 @@
     "name": "GUARDANAPO CAFE EMBALADO",
     "masterCode": "824",
     "mtc": 5.78,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-720",
-    "category": "outros",
-    "name": "GUARDANAPO CASQUINHA",
-    "masterCode": "720",
-    "mtc": 393.66,
     "unit": "un"
   },
   {
@@ -1506,43 +1939,11 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1638",
+    "id": "outros-master-1611",
     "category": "outros",
-    "name": "LAMINA 2:1 DUPLO BACON/",
-    "masterCode": "1638",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1672",
-    "category": "outros",
-    "name": "LAMINA 2:1 DUPLO CHICKEN/LEMON",
-    "masterCode": "1672",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1618",
-    "category": "outros",
-    "name": "LAMINA CAFÉ DA MANHÃ",
-    "masterCode": "1618",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-750",
-    "category": "outros",
-    "name": "LAMINA DE PRODUCAO",
-    "masterCode": "750",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-488",
-    "category": "outros",
-    "name": "LAMINA UHC",
-    "masterCode": "488",
-    "mtc": 0,
+    "name": "KIT KAT AO LEITE",
+    "masterCode": "1611",
+    "mtc": 27.95,
     "unit": "un"
   },
   {
@@ -1562,22 +1963,6 @@
     "unit": "lt"
   },
   {
-    "id": "outros-master-1334",
-    "category": "outros",
-    "name": "LUVA AZUL",
-    "masterCode": "1334",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1377",
-    "category": "outros",
-    "name": "M&M'S CHOCOLATE AO LEITE",
-    "masterCode": "1377",
-    "mtc": 13.24,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-348",
     "category": "outros",
     "name": "MACA MCCAFE",
@@ -1592,14 +1977,6 @@
     "masterCode": "557",
     "mtc": 2.97,
     "unit": "un"
-  },
-  {
-    "id": "outros-master-1524",
-    "category": "outros",
-    "name": "MAIONESE DEFUMADA",
-    "masterCode": "1524",
-    "mtc": 3.22,
-    "unit": "kg"
   },
   {
     "id": "outros-master-1767",
@@ -1618,20 +1995,18 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1594",
-    "category": "outros",
-    "name": "MILHO PAT",
-    "masterCode": "1594",
-    "mtc": 0.07,
-    "unit": "kg"
+    "id": "smart-4",
+    "category": "smart",
+    "name": "MC FRITES",
+    "mtc": 197,
+    "packageSize": 18
   },
   {
-    "id": "outros-master-1551",
-    "category": "outros",
-    "name": "MINI PÃO DE QUEIJO",
-    "masterCode": "1551",
-    "mtc": 6.75,
-    "unit": "un"
+    "id": "resfriados-16",
+    "category": "resfriados",
+    "name": "MCFRUIT UVA",
+    "mtc": 3.36,
+    "packageSize": 19.2
   },
   {
     "id": "outros-master-878",
@@ -1639,14 +2014,6 @@
     "name": "MIX COCA COLA",
     "masterCode": "878",
     "mtc": 31.32,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-108",
-    "category": "outros",
-    "name": "MIX COCA COLA ZERO",
-    "masterCode": "108",
-    "mtc": 6.45,
     "unit": "un"
   },
   {
@@ -1674,22 +2041,6 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-082",
-    "category": "outros",
-    "name": "MOLHO BIG MAC",
-    "masterCode": "082",
-    "mtc": 10.35,
-    "unit": "kg"
-  },
-  {
-    "id": "outros-master-372",
-    "category": "outros",
-    "name": "MOLHO BIG TASTY",
-    "masterCode": "372",
-    "mtc": 5.03,
-    "unit": "kg"
-  },
-  {
     "id": "outros-master-087",
     "category": "outros",
     "name": "MOLHO CHEDDAR",
@@ -1698,43 +2049,46 @@
     "unit": "kg"
   },
   {
+    "id": "resfriados-10",
+    "category": "resfriados",
+    "name": "MOLHO CHEDDAR BISTU",
+    "mtc": 8.4,
+    "packageSize": 4
+  },
+  {
+    "id": "estoque-39",
+    "category": "estoque",
+    "name": "MOLHO CHIMUCHURRY",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-42",
+    "category": "estoque",
+    "name": "MOLHO CHURRASCO",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-44",
+    "category": "estoque",
+    "name": "MOLHO JALAPENO",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-38",
+    "category": "estoque",
+    "name": "MOLHO JAMON",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
     "id": "outros-master-084",
     "category": "outros",
     "name": "MOLHO MAIOCREME",
     "masterCode": "084",
     "mtc": 4.85,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1684",
-    "category": "outros",
-    "name": "MOLHO MCCRISPY RANCH",
-    "masterCode": "1684",
-    "mtc": 0,
-    "unit": "kg"
-  },
-  {
-    "id": "outros-master-1151",
-    "category": "outros",
-    "name": "MOLHO NUGGETS BARBECUE",
-    "masterCode": "1151",
-    "mtc": 25.98,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1150",
-    "category": "outros",
-    "name": "MOLHO NUGGETS CAIPIRA",
-    "masterCode": "1150",
-    "mtc": 6.31,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1153",
-    "category": "outros",
-    "name": "MOLHO NUGGETS SWEET SOUR",
-    "masterCode": "1153",
-    "mtc": 5.54,
     "unit": "un"
   },
   {
@@ -1746,28 +2100,33 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-420",
-    "category": "outros",
-    "name": "MOLHO PAT CAESAR 180U 18G",
-    "masterCode": "420",
-    "mtc": 6.99,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1057",
-    "category": "outros",
-    "name": "MOLHO RANCH",
-    "masterCode": "1057",
-    "mtc": 37.83,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-081",
     "category": "outros",
     "name": "MOLHO TARTARO",
     "masterCode": "081",
     "mtc": 0.23,
     "unit": "un"
+  },
+  {
+    "id": "estoque-40",
+    "category": "estoque",
+    "name": "MOLHO TOMATE",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-41",
+    "category": "estoque",
+    "name": "MOLHO VERDE",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "estoque-43",
+    "category": "estoque",
+    "name": "MOLHO VINAGRETE",
+    "mtc": 3.17,
+    "packageSize": 400
   },
   {
     "id": "outros-master-137",
@@ -1778,12 +2137,18 @@
     "unit": "kg"
   },
   {
-    "id": "outros-master-1097",
-    "category": "outros",
-    "name": "MOSTARDA SACHET",
-    "masterCode": "1097",
-    "mtc": 0,
-    "unit": "un"
+    "id": "estoque-45",
+    "category": "estoque",
+    "name": "MOSTARDA PRETA",
+    "mtc": 3.17,
+    "packageSize": 400
+  },
+  {
+    "id": "congelados-9",
+    "category": "congelados",
+    "name": "NACHO",
+    "mtc": 3.62,
+    "packageSize": 96
   },
   {
     "id": "outros-master-1374",
@@ -1794,20 +2159,18 @@
     "unit": "un"
   },
   {
+    "id": "estoque-30",
+    "category": "estoque",
+    "name": "NUGGTS 6",
+    "mtc": 14.4
+  },
+  {
     "id": "outros-master-716",
     "category": "outros",
     "name": "OVOMALTINE FLOCOS CROCANTE",
     "masterCode": "716",
     "mtc": 3.72,
     "unit": "un"
-  },
-  {
-    "id": "outros-master-1510",
-    "category": "outros",
-    "name": "OVOMALTINE ROCKS",
-    "masterCode": "1510",
-    "mtc": 0.83,
-    "unit": "kg"
   },
   {
     "id": "outros-master-982",
@@ -1834,11 +2197,11 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-003",
+    "id": "outros-master-1407",
     "category": "outros",
-    "name": "PAO DE BIG MAC",
-    "masterCode": "003",
-    "mtc": 375.9,
+    "name": "PÃO CLUBHOUSE",
+    "masterCode": "1407",
+    "mtc": 106.83,
     "unit": "un"
   },
   {
@@ -1850,12 +2213,11 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-002",
-    "category": "outros",
-    "name": "PAO DE QUARTERAO",
-    "masterCode": "002",
-    "mtc": 334.97,
-    "unit": "un"
+    "id": "congelados-10",
+    "category": "congelados",
+    "name": "PÃO DE QUEIJO",
+    "mtc": 4.32,
+    "packageSize": 200
   },
   {
     "id": "outros-master-001",
@@ -1863,14 +2225,6 @@
     "name": "PAO DE REGULAR",
     "masterCode": "001",
     "mtc": 205.85,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1583",
-    "category": "outros",
-    "name": "PAO TIPO BRIOCHE C/ BATATA",
-    "masterCode": "1583",
-    "mtc": 39.19,
     "unit": "un"
   },
   {
@@ -1890,14 +2244,6 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1592",
-    "category": "outros",
-    "name": "PEITO DE FRANGO C/ LEGUMES PAT",
-    "masterCode": "1592",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-121",
     "category": "outros",
     "name": "PEPINO FATIADO",
@@ -1906,12 +2252,17 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1761",
-    "category": "outros",
-    "name": "POTE MOLHO",
-    "masterCode": "1761",
-    "mtc": 0,
-    "unit": "un"
+    "id": "congelados-13",
+    "category": "congelados",
+    "name": "POLPETONE QUEIJO",
+    "mtc": 2.45,
+    "packageSize": 72
+  },
+  {
+    "id": "estoque-5",
+    "category": "estoque",
+    "name": "POTE DE KETCHUP",
+    "mtc": 0.5
   },
   {
     "id": "outros-master-587",
@@ -1927,14 +2278,6 @@
     "name": "POTE SIDE SALAD",
     "masterCode": "746",
     "mtc": 17.97,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1632",
-    "category": "outros",
-    "name": "PRATO MCCAFE",
-    "masterCode": "1632",
-    "mtc": 0,
     "unit": "un"
   },
   {
@@ -1954,19 +2297,17 @@
     "unit": "un"
   },
   {
+    "id": "estoque-34",
+    "category": "estoque",
+    "name": "PRODUTOS COPA",
+    "mtc": null
+  },
+  {
     "id": "outros-master-1287",
     "category": "outros",
     "name": "PTFE 2 PLATENS GARLAND",
     "masterCode": "1287",
     "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1407",
-    "category": "outros",
-    "name": "PÃO CLUBHOUSE",
-    "masterCode": "1407",
-    "mtc": 106.83,
     "unit": "un"
   },
   {
@@ -1978,42 +2319,38 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-076",
-    "category": "outros",
-    "name": "QUEIJO CHEDDAR FATIADO",
-    "masterCode": "076",
-    "mtc": 1014.47,
-    "unit": "un"
+    "id": "paes-3",
+    "category": "paes",
+    "name": "QUARTEIRÃO",
+    "mtc": 326.59,
+    "packageSize": 60
   },
   {
-    "id": "outros-master-374",
-    "category": "outros",
-    "name": "QUEIJO EMENTAL FATIADO",
-    "masterCode": "374",
-    "mtc": 312.05,
-    "unit": "un"
+    "id": "resfriados-4",
+    "category": "resfriados",
+    "name": "QUEIJO EMMENTAL",
+    "mtc": 254.71,
+    "packageSize": 1280
   },
   {
-    "id": "outros-master-1695",
-    "category": "outros",
-    "name": "RED BULL ENERGY DRINK",
-    "masterCode": "1695",
-    "mtc": 4.86,
-    "unit": "un"
+    "id": "resfriados-3",
+    "category": "resfriados",
+    "name": "QUEIJO FATIADO",
+    "mtc": 866.51,
+    "packageSize": 1280
+  },
+  {
+    "id": "paes-2",
+    "category": "paes",
+    "name": "REGULAR",
+    "mtc": 210.31,
+    "packageSize": 60
   },
   {
     "id": "outros-master-2020",
     "category": "outros",
     "name": "SABONETE LIQUIDO BB5L",
     "masterCode": "2020",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-208",
-    "category": "outros",
-    "name": "SACHET DE SAL",
-    "masterCode": "208",
     "mtc": 0,
     "unit": "un"
   },
@@ -2026,43 +2363,11 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-725",
-    "category": "outros",
-    "name": "SACO A",
-    "masterCode": "725",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-726",
-    "category": "outros",
-    "name": "SACO B",
-    "masterCode": "726",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-727",
     "category": "outros",
     "name": "SACO C",
     "masterCode": "727",
     "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-1631",
-    "category": "outros",
-    "name": "SACO MCCAFÉ",
-    "masterCode": "1631",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
-    "id": "outros-master-179",
-    "category": "outros",
-    "name": "SACO MCNUGGETS 4",
-    "masterCode": "179",
-    "mtc": 92.56,
     "unit": "un"
   },
   {
@@ -2072,22 +2377,6 @@
     "masterCode": "530",
     "mtc": 4.32,
     "unit": "un"
-  },
-  {
-    "id": "outros-master-1031",
-    "category": "outros",
-    "name": "SAL CISNE",
-    "masterCode": "1031",
-    "mtc": 0,
-    "unit": "kg"
-  },
-  {
-    "id": "outros-master-1155",
-    "category": "outros",
-    "name": "SAL E PIMENTA 86/14",
-    "masterCode": "1155",
-    "mtc": 0,
-    "unit": "kg"
   },
   {
     "id": "outros-master-258",
@@ -2146,6 +2435,13 @@
     "unit": "lt"
   },
   {
+    "id": "resfriados-15",
+    "category": "resfriados",
+    "name": "SUCO UVA TETRAPACK",
+    "mtc": 30.07,
+    "packageSize": 27
+  },
+  {
     "id": "outros-master-141",
     "category": "outros",
     "name": "TAMPA 360ML CAFE DA MANHA",
@@ -2170,20 +2466,19 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-1584",
-    "category": "outros",
-    "name": "TAMPA CAFE 110ML",
-    "masterCode": "1584",
-    "mtc": 0,
-    "unit": "un"
-  },
-  {
     "id": "outros-master-100",
     "category": "outros",
     "name": "TAMPA CAFE DA MANHA",
     "masterCode": "100",
     "mtc": 9.91,
     "unit": "un"
+  },
+  {
+    "id": "estoque-4",
+    "category": "estoque",
+    "name": "TAMPA CBB 550 ML",
+    "mtc": 85.61,
+    "packageSize": 900
   },
   {
     "id": "outros-master-1704",
@@ -2194,6 +2489,27 @@
     "unit": "un"
   },
   {
+    "id": "estoque-20",
+    "category": "estoque",
+    "name": "TAMPA DE CAFÉ 100ML",
+    "mtc": 7.95,
+    "packageSize": 1000
+  },
+  {
+    "id": "estoque-21",
+    "category": "estoque",
+    "name": "TAMPA DE CAFÉ 200ML",
+    "mtc": 8.33,
+    "packageSize": 1000
+  },
+  {
+    "id": "estoque-22",
+    "category": "estoque",
+    "name": "TAMPA DE CAFÉ 300ML",
+    "mtc": 2.65,
+    "packageSize": 1000
+  },
+  {
     "id": "outros-master-571",
     "category": "outros",
     "name": "TAMPA PARA COPO 550 ML",
@@ -2202,12 +2518,35 @@
     "unit": "un"
   },
   {
-    "id": "outros-master-747",
-    "category": "outros",
-    "name": "TAMPA SIDE SALAD",
-    "masterCode": "747",
-    "mtc": 17.97,
-    "unit": "un"
+    "id": "estoque-2",
+    "category": "estoque",
+    "name": "TAMPA REFRIG",
+    "mtc": 1008.61
+  },
+  {
+    "id": "resfriados-21",
+    "category": "resfriados",
+    "name": "TANGERINA",
+    "mtc": 0
+  },
+  {
+    "id": "paes-5",
+    "category": "paes",
+    "name": "TASTY",
+    "mtc": 132.13,
+    "packageSize": 48
+  },
+  {
+    "id": "resfriados-22",
+    "category": "resfriados",
+    "name": "TOMATE CAPRESE",
+    "mtc": 0
+  },
+  {
+    "id": "hortifruti-7",
+    "category": "hortifruti",
+    "name": "TOMATE CREPES",
+    "mtc": 197
   },
   {
     "id": "outros-master-633",
@@ -2216,6 +2555,12 @@
     "masterCode": "633",
     "mtc": 22.48,
     "unit": "un"
+  },
+  {
+    "id": "resfriados-27",
+    "category": "resfriados",
+    "name": "TRUFA LINGUA DE GATO",
+    "mtc": 85.65
   },
   {
     "id": "outros-master-1697",
@@ -2232,30 +2577,6 @@
     "masterCode": "1090",
     "mtc": 1.85,
     "unit": "un"
-  },
-  {
-    "id": "outros-master-1749",
-    "category": "outros",
-    "name": "XAROPE BLUE RASPBERRY",
-    "masterCode": "1749",
-    "mtc": 0.09,
-    "unit": "lt"
-  },
-  {
-    "id": "outros-master-375",
-    "category": "outros",
-    "name": "XAROPE DE MACADAMIA",
-    "masterCode": "375",
-    "mtc": 0.01,
-    "unit": "lt"
-  },
-  {
-    "id": "outros-master-1727",
-    "category": "outros",
-    "name": "XAROPE DE MAPLE",
-    "masterCode": "1727",
-    "mtc": 0.01,
-    "unit": "lt"
   },
   {
     "id": "outros-master-1635",
