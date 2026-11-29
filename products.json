@@ -3,7 +3,7 @@
     "id": "congelados-2",
     "category": "congelados",
     "name": "BACON",
-    "mtc": 12.72,
+    "mtc": 12.3,
     "packageSize": 504
   },
   {
@@ -59,21 +59,21 @@
     "id": "congelados-10",
     "category": "congelados",
     "name": "PÃO DE QUEIJO",
-    "mtc": 4.71,
+    "mtc": 4.32,
     "packageSize": 200
   },
   {
     "id": "congelados-11",
     "category": "congelados",
     "name": "TORTA DE BANANA",
-    "mtc": 17.39,
+    "mtc": 39.38,
     "packageSize": 70
   },
   {
     "id": "congelados-12",
     "category": "congelados",
     "name": "TORTA DE MAÇÃ",
-    "mtc": 18.14,
+    "mtc": 30.54,
     "packageSize": 60
   },
   {
@@ -171,7 +171,7 @@
     "id": "resfriados-14",
     "category": "resfriados",
     "name": "PETIT SUISSE",
-    "mtc": 100.05,
+    "mtc": 63.08,
     "packageSize": 144
   },
   {
@@ -231,14 +231,14 @@
     "id": "resfriados-23",
     "category": "resfriados",
     "name": "MANTEIGA",
-    "mtc": 0.05,
+    "mtc": 0.04,
     "packageSize": 6
   },
   {
     "id": "resfriados-24",
     "category": "resfriados",
     "name": "OVO",
-    "mtc": 6.76,
+    "mtc": 6.9,
     "packageSize": 60
   },
   {
@@ -291,7 +291,7 @@
     "id": "estoque-7",
     "category": "estoque",
     "name": "COPO TOP SUNDAE",
-    "mtc": 70.12,
+    "mtc": 36.67,
     "packageSize": 2000
   },
   {
@@ -552,7 +552,7 @@
     "id": "hortifruti-5",
     "category": "hortifruti",
     "name": "TOMATE",
-    "mtc": 197,
+    "mtc": 45.21,
     "packageSize": 52
   },
   {
@@ -664,5 +664,1802 @@
     "name": "CLUB",
     "mtc": 67.17,
     "packageSize": 192
+  },
+  {
+    "id": "outros-master-1423",
+    "category": "outros",
+    "name": "COPO MILKSHAKE 440ML",
+    "masterCode": "1423",
+    "mtc": 99.05,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1611",
+    "category": "outros",
+    "name": "KIT KAT AO LEITE",
+    "masterCode": "1611",
+    "mtc": 27.95,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1730",
+    "category": "outros",
+    "name": "4IN1 LAM CHED/NIFICO",
+    "masterCode": "1730",
+    "mtc": 177.97,
+    "unit": "un",
+    "packageSize": 3000
+  },
+  {
+    "id": "outros-master-1733",
+    "category": "outros",
+    "name": "4IN1 LAM DU/TRI BURGERS",
+    "masterCode": "1733",
+    "mtc": 49,
+    "unit": "un",
+    "packageSize": 3000
+  },
+  {
+    "id": "outros-master-1732",
+    "category": "outros",
+    "name": "4IN1 LAM MCCHICKEN",
+    "masterCode": "1732",
+    "mtc": 198.42,
+    "unit": "un",
+    "packageSize": 3000
+  },
+  {
+    "id": "outros-master-1729",
+    "category": "outros",
+    "name": "4IN1 LAMINA HAMB/CHEESEBURGER",
+    "masterCode": "1729",
+    "mtc": 170.2,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-168",
+    "category": "outros",
+    "name": "ACUCAR SACHET",
+    "masterCode": "168",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 504
+  },
+  {
+    "id": "outros-master-1306",
+    "category": "outros",
+    "name": "ADOCANTE MCCAFE",
+    "masterCode": "1306",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 1000
+  },
+  {
+    "id": "outros-master-236",
+    "category": "outros",
+    "name": "AGUA MINERAL - COPO",
+    "masterCode": "236",
+    "mtc": 4.5,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-733",
+    "category": "outros",
+    "name": "AGUA S/ GAS 500 ML",
+    "masterCode": "733",
+    "mtc": 20.84,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-063",
+    "category": "outros",
+    "name": "ALFACE AMERICANA EM TIRAS",
+    "masterCode": "063",
+    "mtc": 19.27,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-186",
+    "category": "outros",
+    "name": "AMENDOIM GRANULADO",
+    "masterCode": "186",
+    "mtc": 0.69,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1111",
+    "category": "outros",
+    "name": "APSC DETERG NEUTRO",
+    "masterCode": "1111",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1021",
+    "category": "outros",
+    "name": "ARROZ POP TIPO 1",
+    "masterCode": "1021",
+    "mtc": 2.38,
+    "unit": "kg",
+    "packageSize": 1
+  },
+  {
+    "id": "outros-master-1752",
+    "category": "outros",
+    "name": "AUTO F1 MCD 2026",
+    "masterCode": "1752",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1751",
+    "category": "outros",
+    "name": "AUTO F1 REDBULL 2026",
+    "masterCode": "1751",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-220",
+    "category": "outros",
+    "name": "AZEITE SACHET 192 X 8ML",
+    "masterCode": "220",
+    "mtc": 5.1,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-703",
+    "category": "outros",
+    "name": "BANANA",
+    "masterCode": "703",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 60
+  },
+  {
+    "id": "outros-master-634",
+    "category": "outros",
+    "name": "BANDEJA",
+    "masterCode": "634",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 60
+  },
+  {
+    "id": "outros-master-036",
+    "category": "outros",
+    "name": "BATATA",
+    "masterCode": "036",
+    "mtc": 186.07,
+    "unit": "kg",
+    "packageSize": 250
+  },
+  {
+    "id": "outros-master-1593",
+    "category": "outros",
+    "name": "BATATA COM TEMPERO PAT",
+    "masterCode": "1593",
+    "mtc": 0.12,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1591",
+    "category": "outros",
+    "name": "BATATA DOCE PAT",
+    "masterCode": "1591",
+    "mtc": 0.06,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-013",
+    "category": "outros",
+    "name": "BIJU BAUNILHA",
+    "masterCode": "013",
+    "mtc": 168.04,
+    "unit": "un",
+    "packageSize": 355
+  },
+  {
+    "id": "outros-master-635",
+    "category": "outros",
+    "name": "BOBINA",
+    "masterCode": "635",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 40
+  },
+  {
+    "id": "outros-master-800",
+    "category": "outros",
+    "name": "BRINDE MC LANCHE FELIZ",
+    "masterCode": "800",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-381",
+    "category": "outros",
+    "name": "CAFE EM GRAOS",
+    "masterCode": "381",
+    "mtc": 0.05,
+    "unit": "kg",
+    "packageSize": 10
+  },
+  {
+    "id": "outros-master-151",
+    "category": "outros",
+    "name": "CAFE TORRADO",
+    "masterCode": "151",
+    "mtc": 0.12,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1633",
+    "category": "outros",
+    "name": "CAIXA MCCAFE",
+    "masterCode": "1633",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1738",
+    "category": "outros",
+    "name": "CALDA BUBBLE",
+    "masterCode": "1738",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1755",
+    "category": "outros",
+    "name": "CALDA DE PISTACHE",
+    "masterCode": "1755",
+    "mtc": 0,
+    "unit": "kg",
+    "packageSize": 4
+  },
+  {
+    "id": "outros-master-943",
+    "category": "outros",
+    "name": "CANUDO SUPER",
+    "masterCode": "943",
+    "mtc": 101.69,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-018",
+    "category": "outros",
+    "name": "CARNE DE MC CHICKEN",
+    "masterCode": "018",
+    "mtc": 124.41,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-020",
+    "category": "outros",
+    "name": "CARNE DE NUGGETS",
+    "masterCode": "020",
+    "mtc": 956.15,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-017",
+    "category": "outros",
+    "name": "CARNE DE QUARTERAO",
+    "masterCode": "017",
+    "mtc": 641.14,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-016",
+    "category": "outros",
+    "name": "CARNE DE REGULAR",
+    "masterCode": "016",
+    "mtc": 1021.85,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1736",
+    "category": "outros",
+    "name": "CARNE SUÍNA COM MANDIOCA",
+    "masterCode": "1736",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-064",
+    "category": "outros",
+    "name": "CARNE VALUE CHICKEN",
+    "masterCode": "064",
+    "mtc": 101.59,
+    "unit": "un",
+    "packageSize": 14
+  },
+  {
+    "id": "outros-master-1744",
+    "category": "outros",
+    "name": "CARTÃO A - HUNTR X",
+    "masterCode": "1744",
+    "mtc": 0.4,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1745",
+    "category": "outros",
+    "name": "CARTÃO B - SAJA BOYS",
+    "masterCode": "1745",
+    "mtc": 0.17,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-012",
+    "category": "outros",
+    "name": "CASCAO",
+    "masterCode": "012",
+    "mtc": 127.14,
+    "unit": "un"
+  },
+  {
+    "id": "outros-master-221",
+    "category": "outros",
+    "name": "CASQUINHA",
+    "masterCode": "221",
+    "mtc": 304.81,
+    "unit": "un",
+    "packageSize": 648
+  },
+  {
+    "id": "outros-master-632",
+    "category": "outros",
+    "name": "CEBOLA AO MOLHO SHOYU",
+    "masterCode": "632",
+    "mtc": 2.55,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-484",
+    "category": "outros",
+    "name": "CEBOLA CRISPY",
+    "masterCode": "484",
+    "mtc": 1.46,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-373",
+    "category": "outros",
+    "name": "CEBOLA DESIDRATADA",
+    "masterCode": "373",
+    "mtc": 0.9,
+    "unit": "kg",
+    "packageSize": 11.52
+  },
+  {
+    "id": "outros-master-062",
+    "category": "outros",
+    "name": "CEBOLA RESFRIADA",
+    "masterCode": "062",
+    "mtc": 1.65,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-272",
+    "category": "outros",
+    "name": "CHANTILY",
+    "masterCode": "272",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1580",
+    "category": "outros",
+    "name": "CHICKEN CRISPY",
+    "masterCode": "1580",
+    "mtc": 42.39,
+    "unit": "un",
+    "packageSize": 13
+  },
+  {
+    "id": "outros-master-287",
+    "category": "outros",
+    "name": "CHOCOLATE",
+    "masterCode": "287",
+    "mtc": 0.17,
+    "unit": "lt",
+    "packageSize": 10
+  },
+  {
+    "id": "outros-master-1380",
+    "category": "outros",
+    "name": "CLORO SANITIZANTE",
+    "masterCode": "1380",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1746",
+    "category": "outros",
+    "name": "COBERTURA CEREJA E LARANJA",
+    "masterCode": "1746",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-852",
+    "category": "outros",
+    "name": "COBERTURA P/ SUNDAE CARAMELO",
+    "masterCode": "852",
+    "mtc": 1.28,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-851",
+    "category": "outros",
+    "name": "COBERTURA P/ SUNDAE",
+    "masterCode": "851",
+    "mtc": 6.42,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-853",
+    "category": "outros",
+    "name": "COBERTURA P/ SUNDAE MORANGO",
+    "masterCode": "853",
+    "mtc": 4.57,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-770",
+    "category": "outros",
+    "name": "COLHER PARA SUNDAE",
+    "masterCode": "770",
+    "mtc": 196.87,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1481",
+    "category": "outros",
+    "name": "COLHER TOP FLURRY",
+    "masterCode": "1481",
+    "mtc": 114.16,
+    "unit": "un",
+    "packageSize": 2000
+  },
+  {
+    "id": "outros-master-1065",
+    "category": "outros",
+    "name": "COPO 110 ML CAFÉ",
+    "masterCode": "1065",
+    "mtc": 7.74,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1692",
+    "category": "outros",
+    "name": "COPO 16OZ/400ML",
+    "masterCode": "1692",
+    "mtc": 729.67,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-129",
+    "category": "outros",
+    "name": "COPO 200ML MCCAFE",
+    "masterCode": "129",
+    "mtc": 11.12,
+    "unit": "un"
+  },
+  {
+    "id": "outros-master-132",
+    "category": "outros",
+    "name": "COPO 300ML MCCAFE",
+    "masterCode": "132",
+    "mtc": 3.3,
+    "unit": "un",
+    "packageSize": 600
+  },
+  {
+    "id": "outros-master-500",
+    "category": "outros",
+    "name": "COPO 330 ML",
+    "masterCode": "500",
+    "mtc": 326.57,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-501",
+    "category": "outros",
+    "name": "COPO 550 ML",
+    "masterCode": "501",
+    "mtc": 38.26,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1711",
+    "category": "outros",
+    "name": "COPO CLEAR CUP",
+    "masterCode": "1711",
+    "mtc": 5.05,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1728",
+    "category": "outros",
+    "name": "COPO COPA DO MUNDO 26",
+    "masterCode": "1728",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-836",
+    "category": "outros",
+    "name": "COPO MCFLURRY",
+    "masterCode": "836",
+    "mtc": 78.68,
+    "unit": "un",
+    "packageSize": 1000
+  },
+  {
+    "id": "outros-master-509",
+    "category": "outros",
+    "name": "COPO PARA SUNDAE",
+    "masterCode": "509",
+    "mtc": 87.14,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1735",
+    "category": "outros",
+    "name": "CREME CROCANTE OVOMALTINE",
+    "masterCode": "1735",
+    "mtc": 0.66,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1579",
+    "category": "outros",
+    "name": "EMB CHICKEN CRISPY DELUXE",
+    "masterCode": "1579",
+    "mtc": 39.09,
+    "unit": "un",
+    "packageSize": 600
+  },
+  {
+    "id": "outros-master-1371",
+    "category": "outros",
+    "name": "EMBALAGEM BATATA CHEDDAR",
+    "masterCode": "1371",
+    "mtc": 248.14,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-640",
+    "category": "outros",
+    "name": "EMBALAGEM BIG MAC",
+    "masterCode": "640",
+    "mtc": 368.86,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1687",
+    "category": "outros",
+    "name": "EMBALAGEM CLAMSHELL TASTY",
+    "masterCode": "1687",
+    "mtc": 103.68,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1408",
+    "category": "outros",
+    "name": "EMBALAGEM CLUBHOUSE DRIVE",
+    "masterCode": "1408",
+    "mtc": 106.35,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-647",
+    "category": "outros",
+    "name": "EMBALAGEM DE FRITAS GDE",
+    "masterCode": "647",
+    "mtc": 326.96,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-649",
+    "category": "outros",
+    "name": "EMBALAGEM DE FRITAS MED.",
+    "masterCode": "649",
+    "mtc": 433.5,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-648",
+    "category": "outros",
+    "name": "EMBALAGEM DE FRITAS PEQ.",
+    "masterCode": "648",
+    "mtc": 254.12,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-646",
+    "category": "outros",
+    "name": "EMBALAGEM DE NUGGETS 6",
+    "masterCode": "646",
+    "mtc": 17,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-641",
+    "category": "outros",
+    "name": "EMBALAGEM DE QUARTEIRAO",
+    "masterCode": "641",
+    "mtc": 54.68,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-644",
+    "category": "outros",
+    "name": "EMBALAGEM MC FISH",
+    "masterCode": "644",
+    "mtc": 0.44,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-222",
+    "category": "outros",
+    "name": "EMBALAGEM NUGGETS 10",
+    "masterCode": "222",
+    "mtc": 22.53,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1743",
+    "category": "outros",
+    "name": "EMBALAGEM QUARTERÃO PROMO",
+    "masterCode": "1743",
+    "mtc": 6.75,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-693",
+    "category": "outros",
+    "name": "EMBALAGEM SANDUICHE DUPLO",
+    "masterCode": "693",
+    "mtc": 12.19,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1526",
+    "category": "outros",
+    "name": "ETIQUETA GENERICA",
+    "masterCode": "1526",
+    "mtc": 0.62,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1512",
+    "category": "outros",
+    "name": "ETIQUETA LACRE",
+    "masterCode": "1512",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1467",
+    "category": "outros",
+    "name": "FANTA GUARANA",
+    "masterCode": "1467",
+    "mtc": 4.61,
+    "unit": "lt"
+  },
+  {
+    "id": "outros-master-1229",
+    "category": "outros",
+    "name": "FAROFA SABOR BACON",
+    "masterCode": "1229",
+    "mtc": 0.07,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1517",
+    "category": "outros",
+    "name": "FEIJOADA",
+    "masterCode": "1517",
+    "mtc": 0.29,
+    "unit": "kg",
+    "packageSize": 1.2
+  },
+  {
+    "id": "outros-master-1019",
+    "category": "outros",
+    "name": "FEIJÃO PAT",
+    "masterCode": "1019",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1615",
+    "category": "outros",
+    "name": "FILLET O FISH 2024",
+    "masterCode": "1615",
+    "mtc": 0.71,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1585",
+    "category": "outros",
+    "name": "FILME SELADORA C FURO",
+    "masterCode": "1585",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-521",
+    "category": "outros",
+    "name": "GARFO/FACA GREEN SALADA",
+    "masterCode": "521",
+    "mtc": 3.16,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-2019",
+    "category": "outros",
+    "name": "GEL HIGIENIZADOR 5 L",
+    "masterCode": "2019",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1741",
+    "category": "outros",
+    "name": "GELEIA AGRIDOCE DEFUMADA",
+    "masterCode": "1741",
+    "mtc": 1.26,
+    "unit": "kg",
+    "packageSize": 0.5
+  },
+  {
+    "id": "outros-master-111",
+    "category": "outros",
+    "name": "GORDURA LIQUIDA",
+    "masterCode": "111",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1410",
+    "category": "outros",
+    "name": "GOTAS CHOCOLATE KOP",
+    "masterCode": "1410",
+    "mtc": 0.58,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-721",
+    "category": "outros",
+    "name": "GUARDANAPO",
+    "masterCode": "721",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 250
+  },
+  {
+    "id": "outros-master-824",
+    "category": "outros",
+    "name": "GUARDANAPO CAFE EMBALADO",
+    "masterCode": "824",
+    "mtc": 5.78,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-720",
+    "category": "outros",
+    "name": "GUARDANAPO CASQUINHA",
+    "masterCode": "720",
+    "mtc": 393.66,
+    "unit": "un",
+    "packageSize": 648
+  },
+  {
+    "id": "outros-master-1119",
+    "category": "outros",
+    "name": "HT - 4 GARRAFAS DE 1 LT",
+    "masterCode": "1119",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1121",
+    "category": "outros",
+    "name": "KAY 5 SANITIZER",
+    "masterCode": "1121",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1122",
+    "category": "outros",
+    "name": "KAY COFFEE POT CLEANER",
+    "masterCode": "1122",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-769",
+    "category": "outros",
+    "name": "KAY GRILL CLEANING PAD",
+    "masterCode": "769",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1200",
+    "category": "outros",
+    "name": "KAY HD DEGREASER CX 2 BAGS 5 L",
+    "masterCode": "1200",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1201",
+    "category": "outros",
+    "name": "KAY MULT. S&G CX 2 BAGS 5 L",
+    "masterCode": "1201",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1199",
+    "category": "outros",
+    "name": "KAY QUARRY TILE FC CX2 BAGS 5 L",
+    "masterCode": "1199",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-136",
+    "category": "outros",
+    "name": "KETCHUP",
+    "masterCode": "136",
+    "mtc": 3.49,
+    "unit": "kg",
+    "packageSize": 6
+  },
+  {
+    "id": "outros-master-391",
+    "category": "outros",
+    "name": "KETCHUP SACHET BAG",
+    "masterCode": "391",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1638",
+    "category": "outros",
+    "name": "LAMINA 2:1 DUPLO BACON/",
+    "masterCode": "1638",
+    "mtc": 0,
+    "unit": "un"
+  },
+  {
+    "id": "outros-master-1672",
+    "category": "outros",
+    "name": "LAMINA 2:1 DUPLO CHICKEN/LEMON",
+    "masterCode": "1672",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 1000
+  },
+  {
+    "id": "outros-master-1618",
+    "category": "outros",
+    "name": "LAMINA CAFÉ DA MANHÃ",
+    "masterCode": "1618",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 3000
+  },
+  {
+    "id": "outros-master-750",
+    "category": "outros",
+    "name": "LAMINA DE PRODUCAO",
+    "masterCode": "750",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-488",
+    "category": "outros",
+    "name": "LAMINA UHC",
+    "masterCode": "488",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 6000
+  },
+  {
+    "id": "outros-master-1612",
+    "category": "outros",
+    "name": "LEITE EM PÓ - NESTLE",
+    "masterCode": "1612",
+    "mtc": 0.42,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-152",
+    "category": "outros",
+    "name": "LEITE INTEGRAL",
+    "masterCode": "152",
+    "mtc": 2.15,
+    "unit": "lt",
+    "packageSize": 12
+  },
+  {
+    "id": "outros-master-1334",
+    "category": "outros",
+    "name": "LUVA AZUL",
+    "masterCode": "1334",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 4000
+  },
+  {
+    "id": "outros-master-1377",
+    "category": "outros",
+    "name": "M&M'S CHOCOLATE AO LEITE",
+    "masterCode": "1377",
+    "mtc": 13.24,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-348",
+    "category": "outros",
+    "name": "MACA MCCAFE",
+    "masterCode": "348",
+    "mtc": 9.59,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-557",
+    "category": "outros",
+    "name": "MAIONESE CBO",
+    "masterCode": "557",
+    "mtc": 2.97,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1524",
+    "category": "outros",
+    "name": "MAIONESE DEFUMADA",
+    "masterCode": "1524",
+    "mtc": 3.22,
+    "unit": "kg"
+  },
+  {
+    "id": "outros-master-1767",
+    "category": "outros",
+    "name": "MAIONESE VERDE V2",
+    "masterCode": "1767",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1332",
+    "category": "outros",
+    "name": "MATERIAL DE LIMPEZA",
+    "masterCode": "1332",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1594",
+    "category": "outros",
+    "name": "MILHO PAT",
+    "masterCode": "1594",
+    "mtc": 0.07,
+    "unit": "kg"
+  },
+  {
+    "id": "outros-master-1551",
+    "category": "outros",
+    "name": "MINI PÃO DE QUEIJO",
+    "masterCode": "1551",
+    "mtc": 6.75,
+    "unit": "un",
+    "packageSize": 70
+  },
+  {
+    "id": "outros-master-878",
+    "category": "outros",
+    "name": "MIX COCA COLA",
+    "masterCode": "878",
+    "mtc": 31.32,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-108",
+    "category": "outros",
+    "name": "MIX COCA COLA ZERO",
+    "masterCode": "108",
+    "mtc": 6.45,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-047",
+    "category": "outros",
+    "name": "MIX DE SUNDAE BAUNILHA",
+    "masterCode": "047",
+    "mtc": 98.93,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1135",
+    "category": "outros",
+    "name": "MIX DE SUNDAE CHOCOLATE",
+    "masterCode": "1135",
+    "mtc": 1.91,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-840",
+    "category": "outros",
+    "name": "MIX FANTA",
+    "masterCode": "840",
+    "mtc": 6.16,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-082",
+    "category": "outros",
+    "name": "MOLHO BIG MAC",
+    "masterCode": "082",
+    "mtc": 10.35,
+    "unit": "kg",
+    "packageSize": 0.5
+  },
+  {
+    "id": "outros-master-372",
+    "category": "outros",
+    "name": "MOLHO BIG TASTY",
+    "masterCode": "372",
+    "mtc": 5.03,
+    "unit": "kg",
+    "packageSize": 5
+  },
+  {
+    "id": "outros-master-087",
+    "category": "outros",
+    "name": "MOLHO CHEDDAR",
+    "masterCode": "087",
+    "mtc": 7,
+    "unit": "kg",
+    "packageSize": 1.5
+  },
+  {
+    "id": "outros-master-084",
+    "category": "outros",
+    "name": "MOLHO MAIOCREME",
+    "masterCode": "084",
+    "mtc": 4.85,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1684",
+    "category": "outros",
+    "name": "MOLHO MCCRISPY RANCH",
+    "masterCode": "1684",
+    "mtc": 0,
+    "unit": "kg",
+    "packageSize": 6
+  },
+  {
+    "id": "outros-master-1151",
+    "category": "outros",
+    "name": "MOLHO NUGGETS BARBECUE",
+    "masterCode": "1151",
+    "mtc": 25.98,
+    "unit": "un",
+    "packageSize": 144
+  },
+  {
+    "id": "outros-master-1150",
+    "category": "outros",
+    "name": "MOLHO NUGGETS CAIPIRA",
+    "masterCode": "1150",
+    "mtc": 6.31,
+    "unit": "un",
+    "packageSize": 144
+  },
+  {
+    "id": "outros-master-1153",
+    "category": "outros",
+    "name": "MOLHO NUGGETS SWEET SOUR",
+    "masterCode": "1153",
+    "mtc": 5.54,
+    "unit": "un",
+    "packageSize": 144
+  },
+  {
+    "id": "outros-master-1750",
+    "category": "outros",
+    "name": "MOLHO PARMESÃO",
+    "masterCode": "1750",
+    "mtc": 0.24,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-420",
+    "category": "outros",
+    "name": "MOLHO PAT CAESAR 180U 18G",
+    "masterCode": "420",
+    "mtc": 6.99,
+    "unit": "un",
+    "packageSize": 180
+  },
+  {
+    "id": "outros-master-1057",
+    "category": "outros",
+    "name": "MOLHO RANCH",
+    "masterCode": "1057",
+    "mtc": 37.83,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-081",
+    "category": "outros",
+    "name": "MOLHO TARTARO",
+    "masterCode": "081",
+    "mtc": 0.23,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-137",
+    "category": "outros",
+    "name": "MOSTARDA",
+    "masterCode": "137",
+    "mtc": 0.26,
+    "unit": "kg",
+    "packageSize": 10.884
+  },
+  {
+    "id": "outros-master-1097",
+    "category": "outros",
+    "name": "MOSTARDA SACHET",
+    "masterCode": "1097",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 1500
+  },
+  {
+    "id": "outros-master-1374",
+    "category": "outros",
+    "name": "NOVO CHEDDAR MELT -",
+    "masterCode": "1374",
+    "mtc": 4.03,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-716",
+    "category": "outros",
+    "name": "OVOMALTINE FLOCOS CROCANTE",
+    "masterCode": "716",
+    "mtc": 3.72,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1510",
+    "category": "outros",
+    "name": "OVOMALTINE ROCKS",
+    "masterCode": "1510",
+    "mtc": 0.83,
+    "unit": "kg",
+    "packageSize": 2.3
+  },
+  {
+    "id": "outros-master-982",
+    "category": "outros",
+    "name": "PACOCA",
+    "masterCode": "982",
+    "mtc": 0.82,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-979",
+    "category": "outros",
+    "name": "PANOS",
+    "masterCode": "979",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-007",
+    "category": "outros",
+    "name": "PAO BIG TASTY",
+    "masterCode": "007",
+    "mtc": 112.51,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-003",
+    "category": "outros",
+    "name": "PAO DE BIG MAC",
+    "masterCode": "003",
+    "mtc": 375.9,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-004",
+    "category": "outros",
+    "name": "PAO DE CHEDDAR",
+    "masterCode": "004",
+    "mtc": 170.59,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-002",
+    "category": "outros",
+    "name": "PAO DE QUARTERAO",
+    "masterCode": "002",
+    "mtc": 334.97,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-001",
+    "category": "outros",
+    "name": "PAO DE REGULAR",
+    "masterCode": "001",
+    "mtc": 205.85,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1583",
+    "category": "outros",
+    "name": "PAO TIPO BRIOCHE C/ BATATA",
+    "masterCode": "1583",
+    "mtc": 39.19,
+    "unit": "un",
+    "packageSize": 210
+  },
+  {
+    "id": "outros-master-1130",
+    "category": "outros",
+    "name": "PAPEL HIGIENICO GDR 300M",
+    "masterCode": "1130",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-924",
+    "category": "outros",
+    "name": "PAPEL TOALHA INTERFOLHADO",
+    "masterCode": "924",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1592",
+    "category": "outros",
+    "name": "PEITO DE FRANGO C/ LEGUMES PAT",
+    "masterCode": "1592",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-121",
+    "category": "outros",
+    "name": "PEPINO FATIADO",
+    "masterCode": "121",
+    "mtc": 3.1,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1761",
+    "category": "outros",
+    "name": "POTE MOLHO",
+    "masterCode": "1761",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 5000
+  },
+  {
+    "id": "outros-master-587",
+    "category": "outros",
+    "name": "POTE P/ KETCHUP",
+    "masterCode": "587",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-746",
+    "category": "outros",
+    "name": "POTE SIDE SALAD",
+    "masterCode": "746",
+    "mtc": 17.97,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1632",
+    "category": "outros",
+    "name": "PRATO MCCAFE",
+    "masterCode": "1632",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 600
+  },
+  {
+    "id": "outros-master-520",
+    "category": "outros",
+    "name": "PRATO/TAMPA GREEN SALADA",
+    "masterCode": "520",
+    "mtc": 1.75,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1701",
+    "category": "outros",
+    "name": "PREPARADO PINK LEMONADE",
+    "masterCode": "1701",
+    "mtc": 0.09,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1287",
+    "category": "outros",
+    "name": "PTFE 2 PLATENS GARLAND",
+    "masterCode": "1287",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1407",
+    "category": "outros",
+    "name": "PÃO CLUBHOUSE",
+    "masterCode": "1407",
+    "mtc": 106.83,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1675",
+    "category": "outros",
+    "name": "QSR SAB LIQUIDO ANTISSEPT",
+    "masterCode": "1675",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-076",
+    "category": "outros",
+    "name": "QUEIJO CHEDDAR FATIADO",
+    "masterCode": "076",
+    "mtc": 1014.47,
+    "unit": "un"
+  },
+  {
+    "id": "outros-master-374",
+    "category": "outros",
+    "name": "QUEIJO EMENTAL FATIADO",
+    "masterCode": "374",
+    "mtc": 312.05,
+    "unit": "un"
+  },
+  {
+    "id": "outros-master-1695",
+    "category": "outros",
+    "name": "RED BULL ENERGY DRINK",
+    "masterCode": "1695",
+    "mtc": 4.86,
+    "unit": "un"
+  },
+  {
+    "id": "outros-master-2020",
+    "category": "outros",
+    "name": "SABONETE LIQUIDO BB5L",
+    "masterCode": "2020",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-208",
+    "category": "outros",
+    "name": "SACHET DE SAL",
+    "masterCode": "208",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-207",
+    "category": "outros",
+    "name": "SACHET KETCHUP MOSTARDA",
+    "masterCode": "207",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-725",
+    "category": "outros",
+    "name": "SACO A",
+    "masterCode": "725",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-726",
+    "category": "outros",
+    "name": "SACO B",
+    "masterCode": "726",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-727",
+    "category": "outros",
+    "name": "SACO C",
+    "masterCode": "727",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1631",
+    "category": "outros",
+    "name": "SACO MCCAFÉ",
+    "masterCode": "1631",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-179",
+    "category": "outros",
+    "name": "SACO MCNUGGETS 4",
+    "masterCode": "179",
+    "mtc": 92.56,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-530",
+    "category": "outros",
+    "name": "SACO PAO DE QUEIJO MCCAFE",
+    "masterCode": "530",
+    "mtc": 4.32,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1031",
+    "category": "outros",
+    "name": "SAL CISNE",
+    "masterCode": "1031",
+    "mtc": 0,
+    "unit": "kg",
+    "packageSize": 10
+  },
+  {
+    "id": "outros-master-1155",
+    "category": "outros",
+    "name": "SAL E PIMENTA 86/14",
+    "masterCode": "1155",
+    "mtc": 0,
+    "unit": "kg",
+    "packageSize": 6.066
+  },
+  {
+    "id": "outros-master-258",
+    "category": "outros",
+    "name": "SELETA DE LEGUMES EM",
+    "masterCode": "258",
+    "mtc": 0.05,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1742",
+    "category": "outros",
+    "name": "SLEEVE CASQUINHA",
+    "masterCode": "1742",
+    "mtc": 28.82,
+    "unit": "un",
+    "packageSize": 648
+  },
+  {
+    "id": "outros-master-1175",
+    "category": "outros",
+    "name": "SPRITE ZERO MB",
+    "masterCode": "1175",
+    "mtc": 7.44,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1020",
+    "category": "outros",
+    "name": "STROGONOFF DE FRANGO",
+    "masterCode": "1020",
+    "mtc": 0.34,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-333",
+    "category": "outros",
+    "name": "SUCO DE UVA",
+    "masterCode": "333",
+    "mtc": 37.63,
+    "unit": "un",
+    "packageSize": 27
+  },
+  {
+    "id": "outros-master-842",
+    "category": "outros",
+    "name": "SUCO LARANJA",
+    "masterCode": "842",
+    "mtc": 0.62,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-844",
+    "category": "outros",
+    "name": "SUCO UVA",
+    "masterCode": "844",
+    "mtc": 1.44,
+    "unit": "lt"
+  },
+  {
+    "id": "outros-master-141",
+    "category": "outros",
+    "name": "TAMPA 360ML CAFE DA MANHA",
+    "masterCode": "141",
+    "mtc": 3.2,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1001",
+    "category": "outros",
+    "name": "TAMPA 550 ML CBB",
+    "masterCode": "1001",
+    "mtc": 98.56,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1694",
+    "category": "outros",
+    "name": "TAMPA 89.7MM",
+    "masterCode": "1694",
+    "mtc": 1010.25,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1584",
+    "category": "outros",
+    "name": "TAMPA CAFE 110ML",
+    "masterCode": "1584",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-100",
+    "category": "outros",
+    "name": "TAMPA CAFE DA MANHA",
+    "masterCode": "100",
+    "mtc": 9.91,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1704",
+    "category": "outros",
+    "name": "TAMPA CLEAR CUP",
+    "masterCode": "1704",
+    "mtc": 4.08,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-571",
+    "category": "outros",
+    "name": "TAMPA PARA COPO 550 ML",
+    "masterCode": "571",
+    "mtc": 54.32,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-747",
+    "category": "outros",
+    "name": "TAMPA SIDE SALAD",
+    "masterCode": "747",
+    "mtc": 17.97,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-633",
+    "category": "outros",
+    "name": "TOMATE SWEET GRAPE",
+    "masterCode": "633",
+    "mtc": 22.48,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1697",
+    "category": "outros",
+    "name": "TRUFA LINGUA DE GATO DUO",
+    "masterCode": "1697",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1090",
+    "category": "outros",
+    "name": "VINAGRE SACHET PAT",
+    "masterCode": "1090",
+    "mtc": 1.85,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1749",
+    "category": "outros",
+    "name": "XAROPE BLUE RASPBERRY",
+    "masterCode": "1749",
+    "mtc": 0.09,
+    "unit": "lt",
+    "packageSize": 0.9
+  },
+  {
+    "id": "outros-master-375",
+    "category": "outros",
+    "name": "XAROPE DE MACADAMIA",
+    "masterCode": "375",
+    "mtc": 0.01,
+    "unit": "lt"
+  },
+  {
+    "id": "outros-master-1727",
+    "category": "outros",
+    "name": "XAROPE DE MAPLE",
+    "masterCode": "1727",
+    "mtc": 0.01,
+    "unit": "lt"
+  },
+  {
+    "id": "outros-master-1635",
+    "category": "outros",
+    "name": "XAROPE MAÇA VERDE - BAUNILHA",
+    "masterCode": "1635",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
+  },
+  {
+    "id": "outros-master-1747",
+    "category": "outros",
+    "name": "XAROPE TROPICAL FRUIT",
+    "masterCode": "1747",
+    "mtc": 0,
+    "unit": "un",
+    "packageSize": 500
   }
 ]
