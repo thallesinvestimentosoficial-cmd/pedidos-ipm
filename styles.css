@@ -1632,4 +1632,4 @@ body{background:#e9eef2}
 /* Exclusão rápida de produto na tela Pedidos */
 .count-product-delete{align-self:center;flex:0 0 34px;width:34px;height:34px;margin:0 6px;border-radius:9px}
 
-.other-cart-tiles{margin-top:12px}.other-cart-tiles .count-category-tile{min-height:76px}.other-cart-tiles .count-category-tile small{display:block;color:#718096;font-size:10px;margin-top:3px}
+.other-cart-tiles{margin-top:8px;gap:8px}.other-cart-tiles .count-category-tile{min-height:50px;padding:7px 10px;gap:8px;border-radius:11px;font-size:12px;box-shadow:0 2px 7px #15243b06}.other-cart-tiles .count-category-tile .count-category-symbol{width:27px;height:27px;flex-basis:27px;font-size:15px;border-radius:8px}.other-cart-tiles .count-category-tile small{display:block;color:#718096;font-size:9px;margin-top:2px}@media(max-width:700px){.other-cart-tiles{gap:6px}.other-cart-tiles .count-category-tile{min-height:48px;padding:6px 5px;gap:4px;font-size:10px}.other-cart-tiles .count-category-tile .count-category-symbol{width:25px;height:25px;flex-basis:25px;font-size:14px}}
