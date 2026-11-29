@@ -50,7 +50,20 @@ async function buildReportPdf(html,filename){
   return blob;
  }finally{host.remove()}
 }
-async function printReportPdf(html,filename){let preview=null;try{preview=window.open("","_blank");if(!preview){toast("Permita pop-ups para abrir o PDF.");return}preview.document.write('<!doctype html><title>Preparando PDF</title><body style="font:16px Arial;padding:28px;color:#19283e">Preparando seu PDF IPM…</body>');const blob=await buildReportPdf(html,filename),url=URL.createObjectURL(blob);preview.location.href=url;preview.focus();setTimeout(()=>URL.revokeObjectURL(url),120000)}catch(e){if(preview&&!preview.closed)preview.close();toast(e.message||"Não foi possível preparar o PDF para impressão.")}}
+async function printReportPdf(html,filename){
+ let preview=null;
+ try{
+  preview=window.open("","_blank");
+  if(!preview){toast("Permita pop-ups para abrir a impressão.");return}
+  preview.document.open();
+  preview.document.write(html.replace("</head>",'<style>@page{size:A4 portrait;margin:5mm}html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important}.sheet{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:10px!important;box-sizing:border-box!important}.summary-grid{width:100%!important;table-layout:fixed!important}.summary-grid td{width:50%!important}.combined-log{width:100%!important;max-width:100%!important}.combined-log table{width:100%!important;table-layout:fixed!important}*{box-sizing:border-box!important}@media print{.sheet{padding:0!important}.combined-log thead{display:table-header-group}.combined-log tr{break-inside:avoid;page-break-inside:avoid}}</style></head>'));
+  preview.document.close();
+  preview.focus();
+  const doPrint=()=>{try{preview.focus();preview.print()}catch(error){console.error("Falha ao abrir impressão:",error)}};
+  if(preview.document.readyState==="complete")setTimeout(doPrint,150);
+  else preview.addEventListener("load",()=>setTimeout(doPrint,150),{once:true});
+ }catch(e){if(preview&&!preview.closed)preview.close();toast(e.message||"Não foi possível abrir a impressão.")}
+}
 async function downloadReportPdf(html,filename){try{const blob=await buildReportPdf(html,filename),file=new File([blob],filename,{type:"application/pdf"});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:filename.replace(/\\.pdf$/i,""),files:[file]});toast("PDF pronto para salvar. Escolha Salvar em Arquivos.");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.type="application/pdf";a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast("Arquivo PDF gerado para download.")}catch(e){if(e.name!=="AbortError")toast(e.message||"Não foi possível gerar o PDF.")}}
 async function shareReportPdf(html,filename,title,summary){try{const blob=await buildReportPdf(html,filename),file=new File([blob],filename,{type:"application/pdf"});const canShareFiles=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));if(canShareFiles){await navigator.share({title:title||filename.replace(/\\.pdf$/i,""),text:summary||title||"",files:[file]});return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.type="application/pdf";a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast("PDF gerado. Este navegador não permite compartilhar arquivos diretamente.")}catch(e){if(e.name!=="AbortError")toast(e.message||"Não foi possível gerar ou compartilhar o PDF.")}}
 
