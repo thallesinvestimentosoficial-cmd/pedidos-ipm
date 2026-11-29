@@ -74,7 +74,8 @@
     "category": "congelados",
     "name": "CHICKEN CRISPY 10,12KG",
     "mtc": 42.39,
-    "unit": "un"
+    "unit": "un",
+    "packageSize": 13
   },
   {
     "id": "ipm-congelados-bacon-3-00mm-resf-brf",
@@ -233,7 +234,8 @@
     "name": "COPO CORTESIA",
     "mtc": null,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 3000
   },
   {
     "id": "ipm-aereo-copo-mcflurry-generico-1000un",
@@ -313,7 +315,8 @@
     "name": "EMB CHICKEN CRISPY DELUXE",
     "mtc": 39.09,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 13
   },
   {
     "id": "ipm-aereo-emb-duplo-quarteirao-c-600und",
@@ -393,7 +396,8 @@
     "name": "TAMPA 200 ML MCCAFE",
     "mtc": null,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 1100
   },
   {
     "id": "ipm-aereo-tampa-300-ml-mccafe",
@@ -401,7 +405,8 @@
     "name": "TAMPA 300 ML MCCAFE",
     "mtc": null,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 1100
   },
   {
     "id": "ipm-aereo-tampa-89mm-plast-cl-4050un-cx",
@@ -544,8 +549,9 @@
     "category": "outros",
     "name": "LEITE EM PO 9KG",
     "mtc": 0.42,
-    "unit": "un",
-    "otherCart": "cart1"
+    "unit": "kg",
+    "otherCart": "cart1",
+    "packageSize": 750
   },
   {
     "id": "ipm-cart1-mc-mix",
@@ -625,7 +631,8 @@
     "name": "SAL SACHET",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 1000
   },
   {
     "id": "ipm-cart1-vinagre-de-vinho-tinto-240x6ml",
@@ -712,8 +719,9 @@
     "category": "outros",
     "name": "CEBOLA MOLHO SHOYU 12X1,05KG",
     "mtc": null,
-    "unit": "un",
-    "otherCart": "cart1"
+    "unit": "kg",
+    "otherCart": "cart1",
+    "packageSize": 1.05
   },
   {
     "id": "ipm-cart1-seleta-de-legumes-2x250gr-pat",
@@ -800,8 +808,9 @@
     "category": "outros",
     "name": "KETCHUP POUCH 16 X 1,15KG",
     "mtc": null,
-    "unit": "un",
-    "otherCart": "cart2"
+    "unit": "kg",
+    "otherCart": "cart2",
+    "packageSize": 1.15
   },
   {
     "id": "ipm-cart2-ketchup-sachet-8g",
@@ -905,7 +914,8 @@
     "name": "MOLHO PAT CAESAR 180U/18G",
     "mtc": 6.99,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart2-mostarda-bag-2x6-kg",
@@ -1033,7 +1043,8 @@
     "name": "HMB GENERICO",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 25
   },
   {
     "id": "ipm-cart3-lamina-2-1-duplo-chicken-lemon",
@@ -1057,7 +1068,8 @@
     "name": "LAMINA CAFE DA MANHA C/3000UND",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-lamina-mcnifico-cx-3000-und",
@@ -1081,7 +1093,8 @@
     "name": "LAMINA UHC",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 6000
   },
   {
     "id": "ipm-cart3-prato-salada-grande-150un",
@@ -1121,7 +1134,8 @@
     "name": "SACO DELIVERY",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 250
   },
   {
     "id": "ipm-cart3-saco-generico",
@@ -1193,7 +1207,8 @@
     "name": "BOX ADULT",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 150
   },
   {
     "id": "ipm-cart4-canudo-papel-refri-3-000un",
@@ -1217,7 +1232,8 @@
     "name": "COLHER SUNDAE CX C/ 2000UN",
     "mtc": 196.87,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart4-colher-sweet",
@@ -1265,7 +1281,8 @@
     "name": "GARFO MADEIRA - 1000UN/CX",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 100
   },
   {
     "id": "ipm-cart4-mexedor-madeira-cx15pct-c-1000",
