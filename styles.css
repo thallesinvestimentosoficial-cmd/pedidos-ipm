@@ -1623,3 +1623,7 @@ body{background:#e9eef2}
 .product-delete-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .product-row-actions .btn{white-space:nowrap}
 @media(max-width:650px){.product-row-actions{gap:6px}.product-delete-btn{width:40px;height:40px;flex-basis:40px}}
+
+
+/* Data da última atualização no catálogo de produtos */
+.product-updated-at{display:inline-flex;align-items:center;color:var(--muted,#718096);font-size:11px;line-height:1.35;white-space:nowrap;margin-right:8px}.product-updated-at b{color:var(--text,#344256);font-weight:750;margin-left:4px}@media(max-width:760px){.product-row-actions{flex-wrap:wrap;justify-content:flex-end}.product-updated-at{width:100%;justify-content:flex-end;margin:0 0 4px;white-space:normal}}
