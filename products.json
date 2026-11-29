@@ -1409,5 +1409,61 @@
     "mtc": null,
     "unit": "un",
     "breadGroup": "fresco"
+  },
+  {
+    "id": "ipm-coca-mix-coca-cola-master-878",
+    "category": "coca_cola",
+    "name": "MIX COCA COLA",
+    "mtc": 31.32,
+    "unit": "un",
+    "masterCode": "878"
+  },
+  {
+    "id": "ipm-coca-mix-coca-cola-zero-master-108",
+    "category": "coca_cola",
+    "name": "MIX COCA COLA ZERO",
+    "mtc": 6.45,
+    "unit": "un",
+    "masterCode": "108"
+  },
+  {
+    "id": "ipm-coca-mix-fanta-master-840",
+    "category": "coca_cola",
+    "name": "MIX FANTA",
+    "mtc": 6.16,
+    "unit": "un",
+    "masterCode": "840"
+  },
+  {
+    "id": "ipm-coca-fanta-guarana-master-1467",
+    "category": "coca_cola",
+    "name": "FANTA GUARANA",
+    "mtc": 4.61,
+    "unit": "un",
+    "masterCode": "1467"
+  },
+  {
+    "id": "ipm-coca-sprite-zero-mb-master-1175",
+    "category": "coca_cola",
+    "name": "SPRITE ZERO MB",
+    "mtc": 7.44,
+    "unit": "un",
+    "masterCode": "1175"
+  },
+  {
+    "id": "ipm-coca-agua-mineral-copo-master-236",
+    "category": "coca_cola",
+    "name": "AGUA MINERAL - COPO",
+    "mtc": 4.5,
+    "unit": "un",
+    "masterCode": "236"
+  },
+  {
+    "id": "ipm-coca-agua-sem-gas-500ml-master-733",
+    "category": "coca_cola",
+    "name": "AGUA S/ GAS 500 ML",
+    "mtc": 20.84,
+    "unit": "un",
+    "masterCode": "733"
   }
 ]
