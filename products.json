@@ -1306,5 +1306,108 @@
     "mtc": 0,
     "unit": "un",
     "otherCart": "cart4"
+  },
+  {
+    "id": "ipm-paes-pao-bb-bigmac-cong-bj-30un",
+    "category": "paes",
+    "name": "PAO BB BIGMAC CONG BJ/30UN",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado",
+    "packageSize": 30
+  },
+  {
+    "id": "ipm-paes-pao-bb-quarterao-cong-bj-60un",
+    "category": "paes",
+    "name": "PAO BB QUARTERAO CONG BJ/60UN",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado",
+    "packageSize": 60
+  },
+  {
+    "id": "ipm-paes-pao-bb-regular-cong-bj-60un",
+    "category": "paes",
+    "name": "PAO BB REGULAR CONG BJ/60UN",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado",
+    "packageSize": 60
+  },
+  {
+    "id": "ipm-paes-pao-brioche-c-bat-cx12kg",
+    "category": "paes",
+    "name": "PAO BRIOCHE C/BAT CX12KG",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado"
+  },
+  {
+    "id": "ipm-paes-pao-integral-congelado-fsb",
+    "category": "paes",
+    "name": "PAO INTEGRAL CONGELADO FSB",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado"
+  },
+  {
+    "id": "ipm-paes-pao-tasty-cong-fsb",
+    "category": "paes",
+    "name": "PAO TASTY CONG.FSB",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado"
+  },
+  {
+    "id": "ipm-paes-pao-tip-brioche-192un-cx14-1kg",
+    "category": "paes",
+    "name": "PAO TIP BRIOCHE 192UN CX14,1KG",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "congelado",
+    "packageSize": 192
+  },
+  {
+    "id": "ipm-paes-pao-bb-big-mac-fresco-bj-30un",
+    "category": "paes",
+    "name": "PAO BB BIG MAC FRESCO BJ/30UN",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "fresco",
+    "packageSize": 30
+  },
+  {
+    "id": "ipm-paes-pao-bb-quarterao-fresco-bj60un",
+    "category": "paes",
+    "name": "PAO BB QUARTERAO FRESCO BJ60UN",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "fresco",
+    "packageSize": 60
+  },
+  {
+    "id": "ipm-paes-pao-bb-regular-fresco-bj-60un",
+    "category": "paes",
+    "name": "PAO BB REGULAR FRESCO BJ/60UN",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "fresco",
+    "packageSize": 60
+  },
+  {
+    "id": "ipm-paes-pao-integral-seco-fsb",
+    "category": "paes",
+    "name": "PAO INTEGRAL SECO - FSB",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "fresco"
+  },
+  {
+    "id": "ipm-paes-pao-tasty-seco-fsb-bj-c",
+    "category": "paes",
+    "name": "PAO TASTY - SECO - FSB BJ. C/",
+    "mtc": null,
+    "unit": "un",
+    "breadGroup": "fresco"
   }
 ]
