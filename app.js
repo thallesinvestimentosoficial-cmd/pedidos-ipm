@@ -351,11 +351,36 @@ function waterLightPage(){
  const trendText=report.trend==="Dados insuficientes"?"Aguardando mais registros para identificar a tendência.":"Tendência recente: "+report.trend.toLowerCase()+".";
  return '<div class="wl-wrap"><div class="wl-choice"><button type="button" class="'+(type==="agua"?"active":"")+'" data-wl-type="agua">Água <small>Metros cúbicos</small></button><button type="button" class="'+(type==="luz"?"active":"")+'" data-wl-type="luz">Luz <small>Quilowatts</small></button></div><section class="card wl-entry"><div class="wl-entry-head"><div><span class="eyebrow">CONTROLE DIÁRIO</span><h2>Leitura de '+cfg.label+'</h2></div><label>Data da leitura<input id="wl-date" type="date" value="'+waterLightDate+'"></label></div><form id="wl-form"><div class="wl-fields"><label>Leitura anterior automática ('+cfg.unit+')<input name="previous" type="number" min="0" step="0.001" value="'+previous+'" readonly required><small>Preenchida pela leitura atual do dia anterior ('+fmtDate(prevDate)+').</small></label><label>Leitura atual ('+cfg.unit+')<input name="current" type="number" min="0" step="0.001" value="'+current+'" required></label></div><div class="wl-form-actions"><button class="btn primary" type="submit">'+(entry?"Atualizar leitura":"Salvar leitura")+'</button></div></form>'+daily+'</section><div class="wl-reports"><article class="card wl-report"><span class="eyebrow">RELATÓRIO DA SEMANA</span><small>'+fmtDate(weekStart)+' a '+fmtDate(weekEnd)+'</small><strong>'+waterLightFormat(weekly)+' <small>'+cfg.unit+'</small></strong><span>Consumo total da semana</span></article><article class="card wl-report"><span class="eyebrow">ACUMULADO DO MÊS</span><small>'+report.month+'</small><strong>'+waterLightFormat(monthly)+' <small>'+cfg.unit+'</small></strong><span>Consumo acumulado no mês</span></article></div><section class="card wl-analysis"><div class="wl-analysis-head"><div><span class="eyebrow">ANÁLISE DO MÊS</span><h3>Consumo diário de '+cfg.label+'</h3><p>Gráfico de consumo, média diária e comparação dos registros.</p></div><div class="wl-report-actions"><button type="button" class="btn secondary" data-wl-print>Imprimir</button><button type="button" class="btn secondary" data-wl-download>Baixar PDF</button><button type="button" class="btn primary" data-wl-share>Compartilhar PDF</button></div></div>'+chart+'<div class="wl-highlights"><article><small>Dia de maior consumo</small><strong>'+(report.max?fmtDate(new Date(report.max.key+"T12:00:00")):"—")+'</strong><span>'+(report.max?waterLightFormat(report.max.value)+" "+cfg.unit:"Sem dados")+'</span></article><article><small>Dia de menor consumo</small><strong>'+(report.min?fmtDate(new Date(report.min.key+"T12:00:00")):"—")+'</strong><span>'+(report.min?waterLightFormat(report.min.value)+" "+cfg.unit:"Sem dados")+'</span></article><article><small>Média diária registrada</small><strong>'+waterLightFormat(report.avg)+' '+cfg.unit+'</strong><span>'+trendText+'</span></article></div></section><p class="wl-note">O relatório inclui as datas das leituras, consumo diário, média, acumulado, gráfico e destaques do período.</p></div>';
 }
+let waterLightPdfActionsBound=false;
+function bindWaterLightPdfActions(){
+ const root=document.querySelector("#content");
+ if(!root||waterLightPdfActionsBound)return;
+ waterLightPdfActionsBound=true;
+ root.addEventListener("click",async event=>{
+  const button=event.target.closest("[data-wl-print],[data-wl-download],[data-wl-share]");
+  if(!button||!root.contains(button))return;
+  event.preventDefault();
+  event.stopPropagation();
+  const filename="relatorio-completo-agua-e-luz-ipm.pdf";
+  try{
+   if(button.matches("[data-wl-print]"))await printReportPdf(waterLightFullReportHtml(),filename);
+   else if(button.matches("[data-wl-download]"))await downloadReportPdf(waterLightFullReportHtml(),filename);
+   else{
+    const r=waterLightReportData(waterLightType);
+    const summary="Relatório de consumo de "+r.cfg.label+" · "+r.month+" · Acumulado: "+waterLightFormat(r.total)+" "+r.cfg.unit+" · Média diária: "+waterLightFormat(r.avg)+" "+r.cfg.unit;
+    await shareReportPdf(waterLightFullReportHtml(),filename,"Relatório completo de Água e Luz · "+r.month,summary);
+   }
+  }catch(error){
+   console.error("Falha na ação de PDF de Água e Luz:",error);
+   toast("Não foi possível executar a ação: "+(error?.message||"erro inesperado"));
+  }
+ },true);
+}
 function wireWaterLight(){
  document.querySelectorAll("[data-wl-type]").forEach(b=>b.onclick=()=>{waterLightType=b.dataset.wlType;render()});
- document.querySelector("[data-wl-print]")?.addEventListener("click",()=>{printReportPdf(waterLightFullReportHtml(),"relatorio-completo-agua-e-luz-ipm.pdf")});
- document.querySelector("[data-wl-share]")?.addEventListener("click",async()=>{const r=waterLightReportData(waterLightType),summary="Relatório de consumo de "+r.cfg.label+" · "+r.month+" · Acumulado: "+waterLightFormat(r.total)+" "+r.cfg.unit+" · Média diária: "+waterLightFormat(r.avg)+" "+r.cfg.unit;await shareReportPdf(waterLightFullReportHtml(),"relatorio-completo-agua-e-luz-ipm.pdf","Relatório completo de Água e Luz · "+r.month,summary)});
-  document.querySelector("[data-wl-download]")?.addEventListener("click",()=>downloadReportPdf(waterLightFullReportHtml(),"relatorio-completo-agua-e-luz-ipm.pdf"));
+ // Os três comandos de PDF são tratados por delegação no #content, evitando
+ // perder os cliques quando a tela é reconstruída pelo render().
+ bindWaterLightPdfActions();
  $("#wl-date")?.addEventListener("change",e=>{if(!e.target.value)return;waterLightDate=e.target.value;render()});
  $("#wl-form")?.addEventListener("submit",e=>{e.preventDefault();if(!isGun()&&!isGp()&&!isPorter())return;const f=new FormData(e.currentTarget),current=Number(f.get("current")),entries=waterLightEntries(waterLightType),selected=new Date(waterLightDate+"T12:00:00"),previousDate=new Date(selected);previousDate.setDate(previousDate.getDate()-1);const previousEntry=entries[dateKey(previousDate)],previous=entries[waterLightDate]?.previous??previousEntry?.current;if(previous===undefined||previous===null||previous==="")return toast("Não existe leitura registrada no dia anterior. É necessário cadastrar a leitura inicial desse medidor.");if(!Number.isFinite(current)||!Number.isFinite(Number(previous))||current<Number(previous))return toast("Confira a leitura atual. Ela não pode ser menor que a leitura anterior automática.");audit("Leitura de "+waterLightConfig(waterLightType).label+" registrada",waterLightDate+" · "+waterLightFormat(waterLightConsumption(waterLightType,entries[waterLightDate]))+" "+waterLightConfig(waterLightType).unit);save();toast("Leitura salva com sucesso.");render()});
 }
