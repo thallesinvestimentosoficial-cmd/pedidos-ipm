@@ -1599,3 +1599,15 @@ body{background:#e9eef2}
 .porter-avatar-option strong{font-size:12px;font-weight:800}
 .porter-user-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 @media(max-width:480px){.porter-avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Gráficos compactos de Água e Luz na Visão geral */
+.wl-overview-mini{padding:13px 15px!important;min-width:0;overflow:hidden}
+.wl-overview-mini-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wl-overview-mini-head .eyebrow{font-size:8px;letter-spacing:1px}
+.wl-overview-mini-head h3{margin:3px 0 0;font-size:15px}
+.wl-overview-mini-head>strong{font-size:16px;white-space:nowrap;color:#203246}
+.wl-overview-mini-head>strong small{font-size:9px;color:#7b8798}
+.wl-overview-mini svg{display:block;width:100%;height:78px;margin-top:5px;overflow:visible}
+.wl-overview-open{display:flex;justify-content:space-between;align-items:center;width:100%;padding:7px 0 0;border:0;border-top:1px solid #edf0f4;background:transparent;color:#168ba2;font-size:10px;font-weight:800;cursor:pointer}
+.wl-overview-open span{font-size:16px}
