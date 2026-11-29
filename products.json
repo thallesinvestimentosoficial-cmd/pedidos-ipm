@@ -8,7 +8,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "07.701",
-    "re10Order": 0
+    "re10Order": 0,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-733",
@@ -49,7 +50,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "07.645",
-    "re10Order": 4
+    "re10Order": 4,
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-220",
@@ -60,7 +62,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "10.008",
-    "re10Order": 6
+    "re10Order": 6,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-168",
@@ -71,7 +74,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "04.758",
-    "re10Order": 7
+    "re10Order": 7,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1593",
@@ -82,7 +86,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "08.890",
-    "re10Order": 11
+    "re10Order": 11,
+    "otherCart": "cart1"
   },
   {
     "id": "resfriados-19",
@@ -103,7 +108,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "01.836",
-    "re10Order": 16
+    "re10Order": 16,
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-381",
@@ -114,7 +120,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "10.480",
-    "re10Order": 19
+    "re10Order": 19,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1755",
@@ -230,7 +237,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "03.214",
-    "re10Order": 29
+    "re10Order": 29,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-632",
@@ -241,7 +249,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "07.605",
-    "re10Order": 30
+    "re10Order": 30,
+    "otherCart": "cart2"
   },
   {
     "id": "resfriados-5",
@@ -312,7 +321,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "08.133",
-    "re10Order": 46
+    "re10Order": 46,
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1019",
@@ -323,7 +333,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "07.603",
-    "re10Order": 47
+    "re10Order": 47,
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1741",
@@ -375,7 +386,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "10.280",
-    "re10Order": 60
+    "re10Order": 60,
+    "otherCart": "cart2"
   },
   {
     "id": "resfriados-23",
@@ -396,7 +408,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "08.894",
-    "re10Order": 64
+    "re10Order": 64,
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1551",
@@ -428,7 +441,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "10.175",
-    "re10Order": 67
+    "re10Order": 67,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-372",
@@ -439,7 +453,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "08.497",
-    "re10Order": 68
+    "re10Order": 68,
+    "otherCart": "cart2"
   },
   {
     "id": "resfriados-11",
@@ -460,7 +475,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "10.241",
-    "re10Order": 72
+    "re10Order": 72,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1057",
@@ -471,7 +487,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "10.241",
-    "re10Order": 72
+    "re10Order": 72,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1151",
@@ -482,7 +499,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "07.707",
-    "re10Order": 73
+    "re10Order": 73,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1150",
@@ -493,7 +511,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "07.708",
-    "re10Order": 74
+    "re10Order": 74,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1153",
@@ -526,7 +545,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "01.212",
-    "re10Order": 78
+    "re10Order": 78,
+    "otherCart": "cart2"
   },
   {
     "id": "resfriados-24",
@@ -547,7 +567,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "08.429",
-    "re10Order": 81
+    "re10Order": 81,
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1583",
@@ -569,7 +590,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "08.892",
-    "re10Order": 88
+    "re10Order": 88,
+    "otherCart": "cart1"
   },
   {
     "id": "resfriados-14",
@@ -645,7 +667,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "07.710",
-    "re10Order": 101
+    "re10Order": 101,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1155",
@@ -656,7 +679,8 @@
     "unit": "kg",
     "re10Group": "Alimentos",
     "re10Code": "04.398",
-    "re10Order": 102
+    "re10Order": 102,
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-208",
@@ -667,7 +691,8 @@
     "unit": "un",
     "re10Group": "Alimentos",
     "re10Code": "07.711",
-    "re10Order": 103
+    "re10Order": 103,
+    "otherCart": "cart2"
   },
   {
     "id": "coca_cola-4",
@@ -1179,7 +1204,8 @@
     "name": "AMENDOIM GRANULADO",
     "masterCode": "186",
     "mtc": 0.69,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1111",
@@ -1240,7 +1266,8 @@
     "name": "BANDEJA",
     "masterCode": "634",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-036",
@@ -1278,7 +1305,8 @@
     "name": "BRINDE MC LANCHE FELIZ",
     "masterCode": "800",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "smart-3",
@@ -1292,7 +1320,8 @@
     "name": "CAFE TORRADO",
     "masterCode": "151",
     "mtc": 0.12,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1633",
@@ -1316,7 +1345,8 @@
     "name": "CANUDO SUPER",
     "masterCode": "943",
     "mtc": 101.69,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "congelados-8",
@@ -1384,7 +1414,8 @@
     "name": "CEBOLA CRISPY",
     "masterCode": "484",
     "mtc": 1.46,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-062",
@@ -1423,7 +1454,8 @@
     "name": "CHOCOLATE",
     "masterCode": "287",
     "mtc": 0.17,
-    "unit": "lt"
+    "unit": "lt",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1380",
@@ -1461,7 +1493,8 @@
     "name": "COBERTURA P/ SUNDAE",
     "masterCode": "851",
     "mtc": 6.42,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-852",
@@ -1469,7 +1502,8 @@
     "name": "COBERTURA P/ SUNDAE CARAMELO",
     "masterCode": "852",
     "mtc": 1.28,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-853",
@@ -1477,7 +1511,8 @@
     "name": "COBERTURA P/ SUNDAE MORANGO",
     "masterCode": "853",
     "mtc": 4.57,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "coca_cola-6",
@@ -1491,7 +1526,8 @@
     "name": "COPO 200ML MCCAFE",
     "masterCode": "129",
     "mtc": 11.12,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-132",
@@ -1499,7 +1535,8 @@
     "name": "COPO 300ML MCCAFE",
     "masterCode": "132",
     "mtc": 3.3,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-500",
@@ -1560,7 +1597,8 @@
     "name": "COPO MILKSHAKE 440ML",
     "masterCode": "1423",
     "mtc": 99.05,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-509",
@@ -1568,7 +1606,8 @@
     "name": "COPO PARA SUNDAE",
     "masterCode": "509",
     "mtc": 87.14,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "estoque-10",
@@ -1660,7 +1699,8 @@
     "name": "EMBALAGEM BATATA CHEDDAR",
     "masterCode": "1371",
     "mtc": 248.14,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-640",
@@ -1668,7 +1708,8 @@
     "name": "EMBALAGEM BIG MAC",
     "masterCode": "640",
     "mtc": 368.86,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-1687",
@@ -1676,7 +1717,8 @@
     "name": "EMBALAGEM CLAMSHELL TASTY",
     "masterCode": "1687",
     "mtc": 103.68,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-1408",
@@ -1684,7 +1726,8 @@
     "name": "EMBALAGEM CLUBHOUSE DRIVE",
     "masterCode": "1408",
     "mtc": 106.35,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "outros-master-647",
@@ -1692,7 +1735,8 @@
     "name": "EMBALAGEM DE FRITAS GDE",
     "masterCode": "647",
     "mtc": 326.96,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-649",
@@ -1700,7 +1744,8 @@
     "name": "EMBALAGEM DE FRITAS MED.",
     "masterCode": "649",
     "mtc": 433.5,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-648",
@@ -1708,7 +1753,8 @@
     "name": "EMBALAGEM DE FRITAS PEQ.",
     "masterCode": "648",
     "mtc": 254.12,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-646",
@@ -1716,7 +1762,8 @@
     "name": "EMBALAGEM DE NUGGETS 6",
     "masterCode": "646",
     "mtc": 17,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-641",
@@ -1724,7 +1771,8 @@
     "name": "EMBALAGEM DE QUARTEIRAO",
     "masterCode": "641",
     "mtc": 54.68,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-644",
@@ -1740,7 +1788,8 @@
     "name": "EMBALAGEM NUGGETS 10",
     "masterCode": "222",
     "mtc": 22.53,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-1743",
@@ -1756,7 +1805,8 @@
     "name": "EMBALAGEM SANDUICHE DUPLO",
     "masterCode": "693",
     "mtc": 12.19,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-1526",
@@ -1764,7 +1814,8 @@
     "name": "ETIQUETA GENERICA",
     "masterCode": "1526",
     "mtc": 0.62,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "outros-master-1512",
@@ -1772,7 +1823,8 @@
     "name": "ETIQUETA LACRE",
     "masterCode": "1512",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "coca_cola-3",
@@ -1800,7 +1852,8 @@
     "name": "FAROFA SABOR BACON",
     "masterCode": "1229",
     "mtc": 0.07,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1615",
@@ -1816,7 +1869,8 @@
     "name": "FILME SELADORA C FURO",
     "masterCode": "1585",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "outros-master-521",
@@ -1824,7 +1878,8 @@
     "name": "GARFO/FACA GREEN SALADA",
     "masterCode": "521",
     "mtc": 3.16,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "outros-master-2019",
@@ -1856,7 +1911,8 @@
     "name": "GUARDANAPO",
     "masterCode": "721",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "outros-master-824",
@@ -1864,7 +1920,8 @@
     "name": "GUARDANAPO CAFE EMBALADO",
     "masterCode": "824",
     "mtc": 5.78,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart4"
   },
   {
     "id": "outros-master-1119",
@@ -1928,7 +1985,8 @@
     "name": "KETCHUP",
     "masterCode": "136",
     "mtc": 3.49,
-    "unit": "kg"
+    "unit": "kg",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-391",
@@ -1936,7 +1994,8 @@
     "name": "KETCHUP SACHET BAG",
     "masterCode": "391",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1611",
@@ -1960,7 +2019,8 @@
     "name": "LEITE INTEGRAL",
     "masterCode": "152",
     "mtc": 2.15,
-    "unit": "lt"
+    "unit": "lt",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-348",
@@ -1976,7 +2036,8 @@
     "name": "MAIONESE CBO",
     "masterCode": "557",
     "mtc": 2.97,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1767",
@@ -2089,7 +2150,8 @@
     "name": "MOLHO MAIOCREME",
     "masterCode": "084",
     "mtc": 4.85,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1750",
@@ -2170,7 +2232,8 @@
     "name": "OVOMALTINE FLOCOS CROCANTE",
     "masterCode": "716",
     "mtc": 3.72,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-982",
@@ -2178,7 +2241,8 @@
     "name": "PACOCA",
     "masterCode": "982",
     "mtc": 0.82,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-979",
@@ -2249,7 +2313,8 @@
     "name": "PEPINO FATIADO",
     "masterCode": "121",
     "mtc": 3.1,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "congelados-13",
@@ -2270,7 +2335,8 @@
     "name": "POTE P/ KETCHUP",
     "masterCode": "587",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-746",
@@ -2278,7 +2344,8 @@
     "name": "POTE SIDE SALAD",
     "masterCode": "746",
     "mtc": 17.97,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-520",
@@ -2360,7 +2427,8 @@
     "name": "SACHET KETCHUP MOSTARDA",
     "masterCode": "207",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-727",
@@ -2368,7 +2436,8 @@
     "name": "SACO C",
     "masterCode": "727",
     "mtc": 0,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart3"
   },
   {
     "id": "outros-master-530",
@@ -2384,7 +2453,8 @@
     "name": "SELETA DE LEGUMES EM",
     "masterCode": "258",
     "mtc": 0.05,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-1742",
@@ -2408,7 +2478,8 @@
     "name": "STROGONOFF DE FRANGO",
     "masterCode": "1020",
     "mtc": 0.34,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart1"
   },
   {
     "id": "outros-master-333",
@@ -2447,7 +2518,8 @@
     "name": "TAMPA 360ML CAFE DA MANHA",
     "masterCode": "141",
     "mtc": 3.2,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-1001",
@@ -2455,7 +2527,8 @@
     "name": "TAMPA 550 ML CBB",
     "masterCode": "1001",
     "mtc": 98.56,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-1694",
@@ -2463,7 +2536,8 @@
     "name": "TAMPA 89.7MM",
     "masterCode": "1694",
     "mtc": 1010.25,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "outros-master-100",
@@ -2471,7 +2545,8 @@
     "name": "TAMPA CAFE DA MANHA",
     "masterCode": "100",
     "mtc": 9.91,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "estoque-4",
@@ -2486,7 +2561,8 @@
     "name": "TAMPA CLEAR CUP",
     "masterCode": "1704",
     "mtc": 4.08,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "estoque-20",
@@ -2515,7 +2591,8 @@
     "name": "TAMPA PARA COPO 550 ML",
     "masterCode": "571",
     "mtc": 54.32,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "aereo"
   },
   {
     "id": "estoque-2",
@@ -2576,7 +2653,8 @@
     "name": "VINAGRE SACHET PAT",
     "masterCode": "1090",
     "mtc": 1.85,
-    "unit": "un"
+    "unit": "un",
+    "otherCart": "cart2"
   },
   {
     "id": "outros-master-1635",
