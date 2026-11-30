@@ -2149,3 +2149,7 @@ body{background:#e9eef2}
 .equipment-delete-button:hover{background:#ffe8e8;border-color:#e6a5a5;transform:translateY(-1px)}
 .equipment-delete-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.equipment-delete-button{flex:0 0 42px;width:42px;height:42px}}
+
+.equipment-export-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin:0 0 16px}
+.equipment-export-actions .btn{min-height:40px;padding:9px 15px;font-size:12px;font-weight:800}
+@media(max-width:700px){.equipment-export-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.equipment-export-actions .btn{min-height:44px}.equipment-export-actions .btn:last-child{grid-column:1/-1}}
