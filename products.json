@@ -60,7 +60,7 @@
     "category": "congelados",
     "name": "BACON 3,00MM RESF. BRF",
     "mtc": 12.3,
-    "unit": "un"
+    "unit": "kg"
   },
   {
     "id": "ipm-congelados-carne-mcchicken",
@@ -219,7 +219,7 @@
     "category": "outros",
     "name": "AMENDOIM 12 PCTS C/ 1,050KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -227,7 +227,7 @@
     "category": "outros",
     "name": "ARROZ TIPO 1 PAT",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -235,7 +235,7 @@
     "category": "outros",
     "name": "AZEITE SACHET PAT 180X 6ML",
     "mtc": 5.1,
-    "unit": "un",
+    "unit": "CX",
     "otherCart": "cart1"
   },
   {
@@ -259,7 +259,7 @@
     "category": "outros",
     "name": "BATATA COM TEMPERO 14X500G PAT",
     "mtc": 0.12,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -267,7 +267,7 @@
     "category": "outros",
     "name": "BATATA DOCE CUBADA 14X500G PAT",
     "mtc": 0.06,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -291,7 +291,7 @@
     "category": "outros",
     "name": "CALDA DE PISTACHE 12KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -315,7 +315,7 @@
     "category": "outros",
     "name": "CARNE MOIDA 20X0,5KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -323,7 +323,7 @@
     "category": "outros",
     "name": "CARNE SUÍNA PAT 8X1,2KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -331,7 +331,7 @@
     "category": "outros",
     "name": "CEBOLA MOLHO SHOYU 12X1,05KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -339,7 +339,7 @@
     "category": "outros",
     "name": "CHOCOLATE EM PO 6X1,05KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -467,7 +467,7 @@
     "category": "outros",
     "name": "CREME CROCANTE OVOM 3,6KG",
     "mtc": 0.66,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -595,7 +595,7 @@
     "category": "outros",
     "name": "ERVILHA PAT 24X0,5KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -603,7 +603,7 @@
     "category": "outros",
     "name": "ESTROGONOFE DE FRANGO 8X1KGPAT",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -635,7 +635,7 @@
     "category": "outros",
     "name": "FANTA GUARANA 18L",
     "mtc": 4.61,
-    "unit": "un",
+    "unit": "L",
     "otherCart": "cart1"
   },
   {
@@ -643,7 +643,7 @@
     "category": "outros",
     "name": "FAROFA SABOR BACON PAT",
     "mtc": 0.07,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -651,7 +651,7 @@
     "category": "outros",
     "name": "FEIJAO CARIOC 8X1,5KG PAT",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -667,7 +667,7 @@
     "category": "outros",
     "name": "FEIJOADA 8BG X 1,2 KG PAT",
     "mtc": 0.29,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -683,7 +683,7 @@
     "category": "outros",
     "name": "FRAN.C/LEGUMES PAT 8X1KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -699,7 +699,7 @@
     "category": "outros",
     "name": "GELEIA AGRIDOCE DEFUMADA 6KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -747,7 +747,7 @@
     "category": "outros",
     "name": "KETCHUP BAG CX C/ 02 BAGS",
     "mtc": 3.49,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -755,7 +755,7 @@
     "category": "outros",
     "name": "KETCHUP POUCH 16 X 1,15KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -819,7 +819,7 @@
     "category": "outros",
     "name": "LEITE EM PO 9KG",
     "mtc": 0.42,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -827,7 +827,7 @@
     "category": "outros",
     "name": "LEITE INTEGRAL 12X1L",
     "mtc": 2.15,
-    "unit": "un",
+    "unit": "L",
     "otherCart": "cart1"
   },
   {
@@ -843,7 +843,7 @@
     "category": "outros",
     "name": "MAIONESE 26 POUCHES X 0,5KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -851,7 +851,7 @@
     "category": "outros",
     "name": "MAIONESE DEFUMADA 12X500G",
     "mtc": 3.22,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -859,7 +859,7 @@
     "category": "outros",
     "name": "MAIONESE VERDE V2 6KG",
     "mtc": 0,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -867,7 +867,7 @@
     "category": "outros",
     "name": "MC MIX",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -883,7 +883,7 @@
     "category": "outros",
     "name": "MILHO 12PCTS X 500G PAT",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -891,7 +891,7 @@
     "category": "outros",
     "name": "MOLHO BIG MAC 27X0,5KG FLEX",
     "mtc": 10.35,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -899,7 +899,7 @@
     "category": "outros",
     "name": "MOLHO BIG TASTY 26X500G",
     "mtc": 5.03,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -907,7 +907,7 @@
     "category": "outros",
     "name": "MOLHO CBO",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -955,7 +955,7 @@
     "category": "outros",
     "name": "MOSTARDA BAG 2X6 KG",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -963,7 +963,7 @@
     "category": "outros",
     "name": "MOSTARDA POUCH CX C/12X907GR",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart2"
   },
   {
@@ -987,7 +987,7 @@
     "category": "outros",
     "name": "OLEO COMPOSTO SACHET 180X8ML",
     "mtc": null,
-    "unit": "un",
+    "unit": "CX",
     "otherCart": "cart1"
   },
   {
@@ -995,7 +995,7 @@
     "category": "outros",
     "name": "OLEO FRITURA ALTO OLEICO",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1003,7 +1003,7 @@
     "category": "outros",
     "name": "OVOMALTINE FLOCOS 5MM 12X750",
     "mtc": 3.72,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1011,7 +1011,7 @@
     "category": "outros",
     "name": "OVOMALTINE ROCKS 6UN X 2,3KG",
     "mtc": 0.83,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1019,7 +1019,7 @@
     "category": "outros",
     "name": "PEPINO FATIADO IMPORTADO",
     "mtc": 3.1,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1131,7 +1131,7 @@
     "category": "outros",
     "name": "SAL E PIMENTA 86/14",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1139,7 +1139,7 @@
     "category": "outros",
     "name": "SAL PACOTE 20X500G",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1155,7 +1155,7 @@
     "category": "outros",
     "name": "SELETA DE LEGUMES 2X250GR PAT",
     "mtc": null,
-    "unit": "un",
+    "unit": "kg",
     "otherCart": "cart1"
   },
   {
@@ -1251,7 +1251,7 @@
     "category": "outros",
     "name": "VINAGRE DE VINHO TINTO 240X6ML",
     "mtc": null,
-    "unit": "un",
+    "unit": "CX",
     "otherCart": "cart1"
   },
   {
@@ -1267,7 +1267,7 @@
     "category": "outros",
     "name": "XAROPE DE MAPLE 750MLX6",
     "mtc": 0.01,
-    "unit": "un",
+    "unit": "L",
     "otherCart": "cart1"
   },
   {
@@ -1275,7 +1275,7 @@
     "category": "outros",
     "name": "XAROPE MACA VERDE - BAUNILHA",
     "mtc": 0,
-    "unit": "un",
+    "unit": "L",
     "otherCart": "cart1"
   },
   {
@@ -1283,7 +1283,7 @@
     "category": "outros",
     "name": "XPE MACADAMIA CX C/6 GRS 750ML",
     "mtc": 0.01,
-    "unit": "un",
+    "unit": "L",
     "otherCart": "cart1"
   },
   {
@@ -1361,14 +1361,14 @@
     "category": "resfriados",
     "name": "BEB LACTEA BAUNILHA PAST.",
     "mtc": null,
-    "unit": "un"
+    "unit": "L"
   },
   {
     "id": "ipm-resfriados-beb-lactea-chocolate-past",
     "category": "resfriados",
     "name": "BEB LACTEA CHOCOLATE PAST.",
     "mtc": null,
-    "unit": "un"
+    "unit": "L"
   },
   {
     "id": "ipm-resfriados-cascao-mcd-cx-4-08kg",
@@ -1389,35 +1389,35 @@
     "category": "resfriados",
     "name": "CHANTILLY CX 12UN X 250G",
     "mtc": 0,
-    "unit": "un"
+    "unit": "kg"
   },
   {
     "id": "ipm-resfriados-conc-suco-laranja-del-val-4l",
     "category": "resfriados",
     "name": "CONC SUCO LARANJA DEL VAL 4L",
     "mtc": null,
-    "unit": "un"
+    "unit": "BG"
   },
   {
     "id": "ipm-resfriados-conc-suco-uva-del-valle-4x4l",
     "category": "resfriados",
     "name": "CONC SUCO UVA DEL VALLE 4X4L",
     "mtc": null,
-    "unit": "un"
+    "unit": "BG"
   },
   {
     "id": "ipm-resfriados-del-valle-pink-lemonade-4l",
     "category": "resfriados",
     "name": "DEL VALLE PINK LEMONADE 4L",
     "mtc": null,
-    "unit": "un"
+    "unit": "L"
   },
   {
     "id": "ipm-resfriados-gota-choc-leite-kop-2bags-3kg",
     "category": "resfriados",
     "name": "GOTA CHOC LEITE/KOP/2BAGS/3KG",
     "mtc": null,
-    "unit": "un"
+    "unit": "kg"
   },
   {
     "id": "ipm-resfriados-kit-kat-tradicional-96un",
