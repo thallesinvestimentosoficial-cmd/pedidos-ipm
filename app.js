@@ -19,11 +19,11 @@ async function buildReportPdf(html,filename){
  const target=parsed.querySelector(".sheet")||parsed.querySelector("main")||parsed.body;
  if(!target||!target.children.length)throw new Error("O conteúdo do relatório não foi encontrado.");
  const isProjectionReport=/projecoes-completas-ipm/i.test(filename||"");
- const pageWidth=isProjectionReport?1123:794;
+ const pageWidth=794;
  const host=document.createElement("div");
  host.id="ipm-pdf-render-host";
  host.setAttribute("aria-hidden","true");
- host.style.cssText="position:fixed;left:0;top:0;width:"+pageWidth+"px;min-height:"+(isProjectionReport?794:1123)+"px;background:#fff;z-index:2147483000;overflow:visible;pointer-events:none;box-shadow:0 0 0 100vmax rgba(15,30,45,.18)";
+ host.style.cssText="position:fixed;left:0;top:0;width:"+pageWidth+"px;min-height:"+(isProjectionReport?1123:1123)+"px;background:#fff;z-index:2147483000;overflow:visible;pointer-events:none;box-shadow:0 0 0 100vmax rgba(15,30,45,.18)";
  const style=document.createElement("style");
  style.textContent=Array.from(parsed.querySelectorAll("style")).map(x=>x.textContent).join("\n")+String.raw`
   #ipm-pdf-render-host,#ipm-pdf-render-host *{box-sizing:border-box}
@@ -46,7 +46,7 @@ async function buildReportPdf(html,filename){
    filename,
    image:{type:"jpeg",quality:.96},
    html2canvas:{scale:isProjectionReport?1.5:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0},
-   jsPDF:{unit:"mm",format:"a4",orientation:isProjectionReport?"landscape":"portrait",compress:true},
+   jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
    pagebreak:{mode:["css","legacy"],avoid:["tr"]}
   }).from(clone).outputPdf("blob");
   if(!(blob instanceof Blob)||blob.size<1000)throw new Error("O PDF gerado está vazio.");
@@ -269,7 +269,7 @@ async function downloadProjectionExcel(){
 function projectionOverviewReportHtml(rows){
  const d=projectionExportData(),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const table=(title,items,keys)=>{items=Array.isArray(items)?items:[];return '<section class="detail"><h2>'+title+'</h2>'+(items.length?'<table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join("")+'</tr></thead><tbody>'+items.map(x=>'<tr>'+keys.map(k=>'<td>'+esc(x[k]??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table>':'<p>Nenhum registro cadastrado.</p>')+'</section>'};
- const css='*{box-sizing:border-box}body{font:8px Arial;color:#19283e;margin:0;padding:7px;background:#eef2f6}.sheet{background:white;padding:10px;max-width:1400px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d92732;padding-bottom:6px}.head h1{margin:3px 0;font-size:16px}.head small,.head span{font-size:7px}.brand{background:#172d43;color:white;padding:6px 9px;border-radius:7px;font-weight:900;font-size:10px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:7px 0}.metric{padding:5px;background:#f2f5f8;border:1px solid #e0e7ef;border-radius:5px;break-inside:avoid}.metric small,.metric span{font-size:7px}.metric b{display:block;font-size:11px;margin:2px 0}.detail{margin:8px 0;break-inside:auto}.detail h2{font-size:10px;margin:0 0 4px;border-left:3px solid #d92732;padding-left:5px}.detail table{width:100%;border-collapse:collapse;table-layout:auto}.detail th{background:#172d43;color:white;text-align:left;padding:3px 4px;font-size:7px}.detail td{padding:2px 4px;border-bottom:1px solid #e1e7ed;font-size:7px;line-height:1.15;overflow-wrap:anywhere}.detail tr:nth-child(even){background:#f4f6f8}@page{size:A4 landscape;margin:4mm}@media print{body{padding:0;background:white}.sheet{padding:0;max-width:none}.pdf-backbar{display:none!important}}.pdf-backbar{max-width:1400px;margin:0 auto 6px;display:flex;align-items:center;justify-content:flex-start}.pdf-backbar button{border:0;border-radius:7px;background:#172d43;color:#fff;font-weight:700;font-size:11px;padding:7px 10px;cursor:pointer}';
+ const css='*{box-sizing:border-box}body{font:8px Arial;color:#19283e;margin:0;padding:7px;background:#eef2f6}.sheet{background:white;padding:10px;max-width:1400px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d92732;padding-bottom:6px}.head h1{margin:3px 0;font-size:16px}.head small,.head span{font-size:7px}.brand{background:#172d43;color:white;padding:6px 9px;border-radius:7px;font-weight:900;font-size:10px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}.metric{padding:4px;background:#f2f5f8;border:1px solid #e0e7ef;border-radius:5px;break-inside:avoid;min-width:0}.metric small,.metric span{font-size:6px;line-height:1.15}.metric b{display:block;font-size:9px;margin:2px 0}.detail{margin:6px 0;break-inside:auto}.detail h2{font-size:9px;margin:0 0 3px;border-left:3px solid #d92732;padding-left:5px}.detail table{width:100%;border-collapse:collapse;table-layout:fixed}.detail th{background:#172d43;color:white;text-align:left;padding:2px;font-size:6px;overflow-wrap:anywhere}.detail td{padding:2px;border-bottom:1px solid #e1e7ed;font-size:6px;line-height:1.1;overflow-wrap:anywhere}.detail tr:nth-child(even){background:#f4f6f8}@page{size:A4 portrait;margin:5mm}@media print{body{padding:0;background:white}.sheet{padding:0;max-width:none}.pdf-backbar{display:none!important}}.pdf-backbar{max-width:1400px;margin:0 auto 6px;display:flex;align-items:center;justify-content:flex-start}.pdf-backbar button{border:0;border-radius:7px;background:#172d43;color:#fff;font-weight:700;font-size:11px;padding:7px 10px;cursor:pointer}';
  const cards=rows.map(x=>'<article class="metric"><small>'+esc(x.name)+'</small><b>'+esc(x.value)+'</b><span>'+esc(x.detail)+' · '+esc(x.status)+'</span></article>').join("");
  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Projeções completas IPM</title><style>'+css+'</style></head><body><div class="pdf-backbar"><button type="button" onclick="if(window.opener){window.close()}else{history.back()}">← Voltar</button></div><main class="sheet"><header class="head"><div><small>RESTAURANTE IPM · GESTÃO ADMINISTRATIVA</small><h1>Relatório completo de projeções</h1><span>Emitido em '+new Date().toLocaleString("pt-BR")+'</span></div><div class="brand">IPM 2.0</div></header><section><h2>Visão geral</h2><div class="summary">'+cards+'</div></section>'+
  table("Uniformes",d.uniform,["Projeção","Item","Tamanho","Código","Fornecedor","Quantidade","Valor unitário (R$)","Total (R$)"])+
@@ -981,7 +981,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.133";
+const APP_VERSION="2.0.134";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
