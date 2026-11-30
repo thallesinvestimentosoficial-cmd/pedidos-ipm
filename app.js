@@ -844,5 +844,28 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
-let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#install-btn").hidden=false});$("#install-btn").onclick=async()=>{if(deferred){deferred.prompt();deferred=null}};
+const APP_VERSION="2.0.109";
+let appSwRegistration=null;
+function showAppUpdate(){const tag=$("#app-update-tag"),badge=$("#app-version-badge");if(tag)tag.hidden=false;if(badge){badge.classList.add("has-update");badge.title="Nova atualização disponível. Toque para atualizar.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}}
+if("serviceWorker"in navigator){
+ navigator.serviceWorker.register("./sw.js").then(reg=>{
+  appSwRegistration=reg;
+  const checkWaiting=()=>{if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();};
+  checkWaiting();
+  reg.addEventListener("updatefound",()=>{
+   const installing=reg.installing;
+   if(!installing)return;
+   installing.addEventListener("statechange",()=>{
+    if(installing.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();
+   });
+  });
+  reg.update().catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{});});
+ }).catch(()=>{});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(window.__ipmUpdateReloading)return;window.__ipmUpdateReloading=true;location.reload();});
+}
+$("#app-version-badge")?.addEventListener("click",()=>{
+ const waiting=appSwRegistration?.waiting;
+ if(waiting){waiting.postMessage({type:"SKIP_WAITING"});return;}
+ if(appSwRegistration)appSwRegistration.update().then(()=>{if(appSwRegistration.waiting)showAppUpdate();}).catch(()=>{});
+});
