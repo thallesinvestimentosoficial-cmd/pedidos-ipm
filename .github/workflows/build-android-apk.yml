@@ -8,7 +8,7 @@ on:
       - ".github/workflows/build-android-apk.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -28,10 +28,15 @@ jobs:
       - name: Build installable debug APK
         run: gradle --no-daemon :app:assembleDebug
         working-directory: android
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: pedidos-ipm-android-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish APK download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "android-build-${{ github.run_number }}" android/app/build/outputs/apk/debug/app-debug.apk --repo "${{ github.repository }}" --title "Pedidos IPM Android ${{ github.run_number }}" --notes "Instalador Android do Pedidos IPM. Aplicativo conectado a https://pedidos-ipm.pages.dev/." 
