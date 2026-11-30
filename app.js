@@ -481,6 +481,7 @@ function render(){
  if((page==="admin_projections"||page.startsWith("admin_"))&&!isGun()&&!isPorter()&&!(isGp()&&page==="admin_agua_luz"))page="overview";
  if((page==="password_generator"&&!isGun())||!pageViews[page]||(isSupervisor()&&deniedSupervisor)||(isGp()&&deniedGp)||(!isGun()&&!isGp()&&["products","orders"].includes(page)))page="overview";
  $("#app-shell").classList.toggle("admin-mode",page==="admin_projections"||(page.startsWith("admin_")&&page!=="admin_agua_luz"));
+ $("#app-shell").classList.toggle("password-mode",page==="password_generator");
  $("#page-title").textContent=pageTitles[page]||(visibleNav.find(x=>x[0]===page)?.[1]||"Visão geral");
  document.querySelectorAll(".header-shortcut").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
  $("#today-label").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"});
