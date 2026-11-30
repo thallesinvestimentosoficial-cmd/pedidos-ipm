@@ -204,13 +204,16 @@ function projectionNormalizeSharedFormulas(wb){
    row.eachCell({includeEmpty:false},cell=>{
     const value=cell.value;
     if(!value||typeof value!=="object"||!value.sharedFormula)return;
+    // Shared-formula dependents can be orphaned in user-supplied templates.
+    // Keep Excel's cached result and remove the broken shared-formula link so
+    // ExcelJS can serialize the workbook without requiring a missing master.
+    const cached=value.result;
     try{
-     const formula=cell.formula;
-     if(formula) {cell.value={formula,result:value.result};repaired.push(ws.name+"!"+cell.address);}
-     else {cell.value=null;invalid.push(ws.name+"!"+cell.address);}
+     cell.value=(cached!==undefined&&cached!==null)?cached:null;
+     repaired.push(ws.name+"!"+cell.address);
     }catch(error){
-     cell.value=null;
      invalid.push(ws.name+"!"+cell.address);
+     try{cell.value=null}catch(_){}
     }
    });
   });
@@ -970,7 +973,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.127";
+const APP_VERSION="2.0.129";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
