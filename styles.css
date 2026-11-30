@@ -1700,3 +1700,19 @@ body{background:#e9eef2}
 .password-bottom-note span{color:#25a879;font-size:14px}
 @media(max-width:760px){.password-config-grid{grid-template-columns:1fr;gap:16px}.password-studio{border-radius:19px;padding:19px}.password-studio-head{padding-bottom:17px}.password-preview-panel{padding:14px}}
 @media(max-width:420px){.password-options{gap:7px}.password-option{gap:7px;padding:9px 7px}.password-option-icon{width:27px;height:27px;flex-basis:27px}.password-option b{font-size:9px}.password-option small{font-size:8px}.password-local-badge{font-size:8px;padding:8px 10px}}
+
+/* Tema escuro exclusivo do Gerador de Senhas */
+#app-shell.password-mode{min-height:100vh;background:#0b1523;color:#e8f0fb}
+#app-shell.password-mode .main-area{min-height:100vh;background:radial-gradient(ellipse at 80% 15%,#18344c 0,transparent 35%),linear-gradient(145deg,#0b1523,#101e30 65%,#0b1726)}
+#app-shell.password-mode .topbar{background:linear-gradient(100deg,#101d2eec,#172b40ed)!important;border-bottom:1px solid #29415b!important;color:#eaf2fb!important;backdrop-filter:blur(18px)}
+#app-shell.password-mode .topbar h1{color:#f3f7fd!important}
+#app-shell.password-mode .topbar .eyebrow{color:#70d8c1!important}
+#app-shell.password-mode .content{background:transparent!important;color:#e8f0fb!important}
+#app-shell.password-mode .page-intro h2{color:#f1f6fd!important}
+#app-shell.password-mode .page-intro p{color:#9db0c7!important}
+#app-shell.password-mode .password-page-intro{padding:4px 2px 22px}
+#app-shell.password-mode .password-bottom-note{color:#8da2bb}
+#app-shell.password-mode .top-profile{background:#14263a!important;border-color:#2d4662!important;color:#edf5ff!important}
+#app-shell.password-mode .top-profile strong,#app-shell.password-mode .top-profile b{color:#f3f7fd!important}
+#app-shell.password-mode .top-profile small{color:#9db0c7!important}
+@media(max-width:700px){#app-shell.password-mode .content{background:transparent!important;padding-top:17px}#app-shell.password-mode .topbar{background:linear-gradient(100deg,#101d2e,#172b40)!important}}
