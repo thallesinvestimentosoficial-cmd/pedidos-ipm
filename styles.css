@@ -2544,14 +2544,14 @@ body{background:#e9eef2}
  .primary-day{display:block!important;width:100%!important;min-height:0!important;padding:11px 12px!important;border:1px solid #dce8f1!important;border-radius:13px!important;background:#fff!important;box-sizing:border-box}
  .primary-day:nth-child(7n+6){background:#f1f7ff!important;border-color:#d6e5fa!important}
  .primary-day:nth-child(7n){background:#fff6ed!important;border-color:#f2dfce!important}
- .primary-day.has-items{background:linear-gradient(110deg,#fff8e7,#fff)!important;border:1.5px solid #edc65e!important}
+ .primary-day.has-items{background:linear-gradient(110deg,#dff5ef,#f7fffc)!important;border:1.5px solid #35aa9b!important}
  .primary-day-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 7px!important}
  .primary-day-date{display:flex!important;align-items:center!important;gap:9px!important;min-width:0}
  .primary-day-weekday{display:inline!important;color:#526b83!important;font-size:13px!important;font-weight:800!important;letter-spacing:.1px!important}
  .primary-day-head>b{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:10px!important;background:#e5f0fa!important;color:#234b6d!important;font-size:14px!important}
  .primary-day:nth-child(7n+6) .primary-day-head>b{background:#dceaff!important;color:#315f9a!important}
  .primary-day:nth-child(7n) .primary-day-head>b{background:#ffe7d4!important;color:#a65c25!important}
- .primary-day.has-items .primary-day-head>b{background:#ffd978!important;color:#79510a!important}
+ .primary-day.has-items .primary-day-head>b{background:#bcebe1!important;color:#12665f!important}
  .primary-add-day{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-width:38px!important;height:34px!important;padding:0 10px!important;border-radius:9px!important;background:#dff4f1!important;color:#087e79!important;font-size:16px!important;font-weight:800!important}
  .primary-add-day span{display:inline!important;font-size:11px!important}
  .primary-day-items{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
