@@ -560,7 +560,7 @@ function usersSettingsPage(){
  '<form id="user-create-form" class="user-create-form">'+
  '<label>Nome completo<input name="display_name" maxlength="80" required placeholder="Nome da pessoa"></label>'+
  '<label>Nome de usuário<input name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" required autocomplete="off" placeholder="ex.: maria.silva"></label>'+
- '<label>Senha inicial<input name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password" placeholder="Mínimo de 8 caracteres"></label>'+
+ '<label class="user-password-field">Senha inicial<div class="user-password-generator"><input name="password" type="text" inputmode="numeric" minlength="16" maxlength="16" pattern="[0-9]{16}" required readonly autocomplete="new-password" placeholder="Gerando senha segura..."><button type="button" id="generate-user-password" class="btn secondary">↻ Gerar</button><button type="button" id="copy-user-password" class="btn secondary">Copiar</button></div><small>Senha automática de 16 dígitos numéricos, gerada com aleatoriedade criptográfica.</small></label>'+
  '<label>Cargo<select name="role" required>'+USER_ROLE_OPTIONS.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join("")+'</select></label>'+
  '<button class="btn primary" type="submit">＋ Criar usuário</button></form></section>'+
  '<section class="card user-admin-card"><div class="user-admin-heading"><div><span class="user-admin-kicker">EQUIPE</span><h3>Usuários ativos</h3><p>Contas liberadas para entrar no IPM 2.0.</p></div><span class="pill green" id="active-users-count">Carregando</span></div>'+
@@ -591,6 +591,11 @@ async function loadActiveUsers(){
 function wireUsers(){
  const form=$("#user-create-form");
  if(!form)return;
+ const passwordInput=form.querySelector('[name="password"]');
+ const generateUserPassword=()=>{const digits=[];while(digits.length<16){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);for(const byte of bytes){if(byte<250){digits.push(String(byte%10));if(digits.length===16)break;}}}if(passwordInput)passwordInput.value=digits.join("");};
+ generateUserPassword();
+ $("#generate-user-password")?.addEventListener("click",generateUserPassword);
+ $("#copy-user-password")?.addEventListener("click",()=>{const value=passwordInput?.value||"";if(!value)return toast("Gere uma senha primeiro.");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast("Senha copiada.")).catch(()=>toast("Não foi possível copiar a senha."));else{passwordInput.select();document.execCommand("copy");toast("Senha copiada.");}});
  loadActiveUsers();
  form.addEventListener("submit",async event=>{
   event.preventDefault();
