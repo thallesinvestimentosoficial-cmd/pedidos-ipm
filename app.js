@@ -151,6 +151,8 @@ function expensesPage(){
 }
 
 function adminShell(content){return '<div class="admin-module-shell">'+content+'</div>'}
+function adminOverviewPage(){return projectionOverviewPage()}
+function wireAdmin(){}
 function projectionIcon(id){
  const icons={uniform:"▤",utensils:"♨",intermitentes:"◷",mercado_livre:"🛒",manutencao:"🔧",gastos:"R$",projecao_agua_luz:"▥",consumo:"↗"};
  return icons[id]||"▦";
