@@ -578,7 +578,7 @@ function usersSettingsPage(){
  '<form id="user-create-form" class="user-create-form">'+
  '<label>Nome completo<input name="display_name" maxlength="80" required placeholder="Nome da pessoa"></label>'+
  '<label>Nome de usuário<input name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" required autocomplete="off" placeholder="ex.: maria.silva"></label>'+
- '<label class="user-password-field">Senha inicial<div class="user-password-generator"><input name="password" type="text" inputmode="numeric" minlength="16" maxlength="16" pattern="[0-9]{16}" required readonly autocomplete="new-password" placeholder="Gerando senha segura..."><button type="button" id="generate-user-password" class="btn secondary">↻ Gerar</button><button type="button" id="copy-user-password" class="btn secondary">Copiar</button></div><small>Senha automática de 16 dígitos numéricos, gerada com aleatoriedade criptográfica.</small></label>'+
+ '<label class="user-password-field">Senha inicial<div class="user-password-generator"><input name="password" type="text" inputmode="text" minlength="16" maxlength="16" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{16}" required readonly autocomplete="new-password" placeholder="Gerando senha segura..."><button type="button" id="generate-user-password" class="btn secondary">↻ Gerar</button><button type="button" id="copy-user-password" class="btn secondary">Copiar</button></div><small>Senha forte de 16 caracteres, com letras maiúsculas e minúsculas, números e símbolos especiais.</small></label>'+
  '<label>Cargo<select name="role" required>'+USER_ROLE_OPTIONS.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join("")+'</select></label>'+
  '<button class="btn primary" type="submit">＋ Criar usuário</button></form></section>'+
  '<section class="card user-admin-card"><div class="user-admin-heading"><div><span class="user-admin-kicker">EQUIPE</span><h3>Usuários ativos</h3><p>Contas liberadas para entrar no IPM 2.0.</p></div><span class="pill green" id="active-users-count">Carregando</span></div>'+
@@ -610,7 +610,16 @@ function wireUsers(){
  const form=$("#user-create-form");
  if(!form)return;
  const passwordInput=form.querySelector('[name="password"]');
- const generateUserPassword=()=>{const digits=[];while(digits.length<16){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);for(const byte of bytes){if(byte<250){digits.push(String(byte%10));if(digits.length===16)break;}}}if(passwordInput)passwordInput.value=digits.join("");};
+ const generateUserPassword=()=>{
+  const groups=["ABCDEFGHJKLMNPQRSTUVWXYZ","abcdefghijkmnopqrstuvwxyz","23456789","!@#$%&*+-_=.?"];
+  const all=groups.join("");
+  const pick=chars=>{const limit=Math.floor(256/chars.length)*chars.length;let b;do{b=crypto.getRandomValues(new Uint8Array(1))[0];}while(b>=limit);return chars[b%chars.length];};
+  const chars=groups.map(pick);
+  while(chars.length<16)chars.push(pick(all));
+  for(let i=chars.length-1;i>0;i--){const j=pickIndex(i+1);[chars[i],chars[j]]=[chars[j],chars[i]];}
+  if(passwordInput)passwordInput.value=chars.join("");
+ };
+ const pickIndex=max=>{const limit=Math.floor(256/max)*max;let b;do{b=crypto.getRandomValues(new Uint8Array(1))[0];}while(b>=limit);return b%max;};
  generateUserPassword();
  $("#generate-user-password")?.addEventListener("click",generateUserPassword);
  $("#copy-user-password")?.addEventListener("click",()=>{const value=passwordInput?.value||"";if(!value)return toast("Gere uma senha primeiro.");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast("Senha copiada.")).catch(()=>toast("Não foi possível copiar a senha."));else{passwordInput.select();document.execCommand("copy");toast("Senha copiada.");}});
@@ -621,7 +630,7 @@ function wireUsers(){
   const payload={display_name:String(data.get("display_name")||"").trim(),username:String(data.get("username")||"").trim().toLowerCase(),password:String(data.get("password")||""),role:String(data.get("role")||"")};
   if(payload.display_name.length<2)return toast("Informe o nome completo.");
   if(!/^[a-z0-9._-]{3,32}$/.test(payload.username))return toast("Use de 3 a 32 caracteres no usuário: letras, números, ponto, hífen ou sublinhado.");
-  if(payload.password.length<8)return toast("A senha inicial precisa ter pelo menos 8 caracteres.");
+  if(payload.password.length!==16||!/[A-Z]/.test(payload.password)||!/[a-z]/.test(payload.password)||!/[0-9]/.test(payload.password)||!/[!@#$%&*+\-_=.?]/.test(payload.password))return toast("Gere uma senha de 16 caracteres com maiúscula, minúscula, número e símbolo.");
   button.disabled=true;button.textContent="Criando usuário...";
   try{await userAdmin("create",payload);form.reset();toast("Usuário criado com sucesso.");await loadActiveUsers()}
   catch(error){toast(error.message)}
@@ -862,7 +871,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.115";
+const APP_VERSION="2.0.116";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
