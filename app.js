@@ -656,7 +656,20 @@ function wireEquipmentReport(){
   audit("Ocorrência de manutenção excluída",item.equipment+" · "+item.sector);
   save();toast("Ocorrência excluída.");render();
  }));
- document.querySelectorAll("[data-equipment-edit]").forEach(button=>button.addEventListener("click",()=>{if(!isGun()&&!isGp())return;equipmentEditingId=button.dataset.equipmentEdit;render()}));
+ const equipmentContent=$("#content");
+ if(equipmentContent)equipmentContent.onclick=event=>{
+  const button=event.target.closest("[data-equipment-edit]");
+  if(!button)return;
+  event.preventDefault();event.stopPropagation();
+  if(!isGun()&&!isGp()){toast("Seu perfil não tem permissão para editar este registro.");return;}
+  const id=button.getAttribute("data-equipment-edit");
+  const item=data.equipmentReports?.find(x=>String(x.id)===String(id));
+  if(!item){toast("Não foi possível localizar este registro. Atualize a lista e tente novamente.");return;}
+  equipmentEditingId=id;
+  render();
+  requestAnimationFrame(()=>{const form=$("#equipment-report-form");if(form){form.scrollIntoView({behavior:"smooth",block:"start"});form.querySelector('input[name="equipment"]')?.focus({preventScroll:true});}});
+  toast("Edição carregada. Altere os campos e salve.");
+ };
  document.querySelectorAll("[data-equipment-status]").forEach(select=>select.addEventListener("change",()=>{if(!isGun()&&!isGp())return;const item=data.equipmentReports?.find(x=>x.id===select.dataset.equipmentStatus);if(!item)return;item.status=select.value;item.updatedAt=new Date().toISOString();audit("Status de manutenção atualizado",item.equipment+" · "+select.options[select.selectedIndex].text);save();toast("Status atualizado.");render()}));
  document.querySelectorAll("[data-equipment-notified]").forEach(button=>button.addEventListener("click",()=>{if(!isGun()&&!isGp())return;const item=data.equipmentReports?.find(x=>x.id===button.dataset.equipmentNotified);if(!item)return;item.notified=!item.notified;item.updatedAt=new Date().toISOString();audit(item.notified?"Manutenção comunicada":"Aviso de manutenção desmarcado",item.equipment);save();render()}));
  document.querySelectorAll("[data-equipment-export]").forEach(button=>button.addEventListener("click",async()=>{
@@ -1099,7 +1112,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.143";
+const APP_VERSION="2.0.144";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
