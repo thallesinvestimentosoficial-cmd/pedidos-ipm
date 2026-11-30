@@ -1,4 +1,4 @@
-const CACHE='pedidos-ipm-v161';
+const CACHE='pedidos-ipm-v162';
 const ASSETS=['./','./index.html','./styles.css','./startup.css','./startup.js','./auth.js','./app.js','./products.json','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 const NETWORK_FIRST=['./','./index.html','./styles.css','./startup.css','./startup.js','./auth.js','./app.js','./products.json','./manifest.webmanifest'];
 
@@ -6,7 +6,6 @@ self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     await cache.addAll(ASSETS);
-    await self.skipWaiting();
   })());
 });
 
