@@ -1809,3 +1809,78 @@ body{background:#e9eef2}
 #side-nav .admin-nav-item{font-size:12px}
 #side-nav .admin-nav-item .nav-icon{color:#20a6a5}
 #side-nav .admin-nav-item.active{background:linear-gradient(90deg,#e5f7f5,#f1f8fb);color:#087d79;border-left:3px solid #16aaa3}
+
+/* Projeções administrativas: adaptação completa para celular */
+@media(max-width:650px){
+ .admin-inline-workspace,.admin-inline-workspace *{box-sizing:border-box}
+ .admin-inline-workspace .page-intro{margin:0 0 14px;padding:0 2px}
+ .admin-inline-workspace .page-intro h2{font-size:21px;line-height:1.2}
+ .admin-inline-workspace .page-intro p{font-size:12px;line-height:1.45}
+ .admin-inline-workspace .card{border-radius:14px}
+ .admin-inline-workspace .utensil-editor-head{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+ .admin-inline-workspace .utensil-period-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}
+ .admin-inline-workspace .utensil-period-fields label{min-width:0}
+ .admin-inline-workspace .utensil-period-fields select,.admin-inline-workspace .utensil-period-fields input{width:100%;min-width:0;max-width:100%;height:44px}
+ .admin-inline-workspace .utensil-editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ .admin-inline-workspace .utensil-editor-actions button{width:100%;min-width:0;min-height:43px;padding:9px 7px;font-size:12px}
+ .admin-inline-workspace .utensil-editor-actions [data-utensil-save]{grid-column:1/-1}
+ .admin-inline-workspace .utensil-search{display:grid;grid-template-columns:1fr;gap:7px;margin:12px 0}
+ .admin-inline-workspace .utensil-search input{width:100%;min-width:0;height:46px}
+ .admin-inline-workspace .utensil-search span{font-size:11px}
+ .admin-inline-workspace .utensil-supplier-section{padding:0;margin:12px 0;overflow:hidden}
+ .admin-inline-workspace .utensil-supplier-section>header{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:12px 14px;align-items:center}
+ .admin-inline-workspace .utensil-supplier-section>header h3{grid-column:1;font-size:15px}
+ .admin-inline-workspace .utensil-supplier-section>header small{grid-column:1;font-size:10px}
+ .admin-inline-workspace .utensil-supplier-section>header strong{grid-column:2;grid-row:1/3;font-size:16px}
+ .admin-inline-workspace .utensil-table-wrap{overflow:visible;width:100%}
+ .admin-inline-workspace .utensil-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0}
+ .admin-inline-workspace .utensil-table colgroup{display:none}
+ .admin-inline-workspace .utensil-table thead{display:none}
+ .admin-inline-workspace .utensil-table tbody{display:block;width:100%}
+ .admin-inline-workspace .utensil-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:5px 10px;padding:11px 12px;border-bottom:1px solid #e8edf3;background:#fff}
+ .admin-inline-workspace .utensil-table tbody tr:last-child{border-bottom:0}
+ .admin-inline-workspace .utensil-table td{display:block;min-width:0;padding:0;border:0;text-align:left!important;white-space:normal!important}
+ .admin-inline-workspace .utensil-table td.utensil-product-name{grid-column:1/-1;grid-row:1}
+ .admin-inline-workspace .utensil-table td.utensil-product-name b{display:block;font-size:12px;line-height:1.35;color:#34465e;overflow-wrap:anywhere}
+ .admin-inline-workspace .utensil-table td.utensil-price-cell{grid-column:1;grid-row:2;display:flex;align-items:center;gap:5px;color:#64758b;font-size:11px}
+ .admin-inline-workspace .utensil-table td.utensil-price-cell:before{content:"Valor:";font-size:10px;color:#8996a7}
+ .admin-inline-workspace .utensil-table td:nth-child(3){grid-column:2;grid-row:1/3;align-self:center}
+ .admin-inline-workspace .utensil-table td:nth-child(3):before{content:"Quantidade";display:block;margin-bottom:4px;color:#8996a7;font-size:9px;font-weight:800}
+ .admin-inline-workspace .utensil-qty{width:100%;height:37px;padding:0 5px;font-size:13px}
+ .admin-inline-workspace .utensil-table td:nth-child(4){grid-column:1;grid-row:3;color:#147e79;font-size:11px;font-weight:850}
+ .admin-inline-workspace .utensil-table td:nth-child(4):before{content:"Total: ";color:#8996a7;font-weight:600}
+ .admin-inline-workspace .utensil-price-edit{width:25px;height:25px;flex:0 0 25px}
+ .admin-inline-workspace .utensil-price-input{width:100px;max-width:100%}
+ .admin-inline-workspace .utensil-freight{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;padding:12px}
+ .admin-inline-workspace .utensil-freight label{min-width:0}
+ .admin-inline-workspace .utensil-freight input{width:100%;max-width:150px}
+ .admin-inline-workspace .utensil-grand-total{margin:14px 0;padding:16px;gap:8px}
+ .admin-inline-workspace .utensil-grand-total span{font-size:10px}
+ .admin-inline-workspace .utensil-grand-total small{font-size:9px;line-height:1.4}
+ .admin-inline-workspace .utensil-grand-total strong{font-size:21px;white-space:nowrap}
+ .admin-inline-workspace .uniform-period{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .admin-inline-workspace .uniform-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .admin-inline-workspace .uniform-fields .uniform-description{grid-column:1/-1}
+ .admin-inline-workspace .uniform-fields label{min-width:0}
+ .admin-inline-workspace .uniform-fields input,.admin-inline-workspace .uniform-period input,.admin-inline-workspace .uniform-period select{min-width:0;width:100%}
+ .admin-inline-workspace .uniform-item{padding:12px}
+ .admin-inline-workspace .uniform-editor-heading{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .admin-inline-workspace .uniform-editor-heading>div{flex:1;min-width:0}
+ .admin-inline-workspace .uniform-editor-heading .btn{flex:0 0 auto}
+ .admin-inline-workspace .uniform-total-panel{padding:14px;gap:8px}
+ .admin-inline-workspace .uniform-total-panel strong{font-size:19px}
+ .admin-inline-workspace .utensil-product-fields{grid-template-columns:1fr!important}
+ .admin-inline-workspace .utensil-add-form form{display:grid;gap:12px}
+ .admin-inline-workspace .utensil-add-form form .btn{width:100%}
+ .admin-inline-workspace .utensil-projection-card{min-width:0;padding:14px}
+ .admin-inline-workspace .utensil-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .admin-inline-workspace .utensil-card-actions button{min-width:0;padding:9px 5px;font-size:11px}
+ .admin-inline-workspace .expense-summary{grid-template-columns:1fr 1fr!important}
+ .admin-inline-workspace .admin-module-grid{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ .admin-inline-workspace .utensil-period-fields{grid-template-columns:1fr}
+ .admin-inline-workspace .utensil-editor-actions{grid-template-columns:1fr 1fr}
+ .admin-inline-workspace .uniform-fields{grid-template-columns:1fr}
+ .admin-inline-workspace .uniform-fields .uniform-description{grid-column:auto}
+}
