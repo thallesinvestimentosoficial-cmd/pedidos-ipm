@@ -1727,3 +1727,28 @@ body{background:#e9eef2}
 #app-shell.password-mode .content{padding-top:10px!important}
 #app-shell.password-mode .password-page-intro{padding-top:0!important;padding-bottom:16px!important;margin-top:0!important}
 @media(max-width:700px){#app-shell.password-mode .pagebar{min-height:76px;padding:12px 16px!important}#app-shell.password-mode .content{padding-top:8px!important}}
+
+/* Security Center: título e status integrados ao cabeçalho */
+#app-shell.password-mode .pagebar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:88px!important;padding:13px clamp(16px,3vw,30px)!important}
+#app-shell.password-mode .pagebar-title{display:flex!important;align-items:center!important;gap:0!important;min-width:0!important}
+#app-shell.password-mode .pagebar-title .pagebar-symbol{display:none!important}
+#app-shell.password-mode .pagebar-title h1{margin:0!important;color:#f4f8ff!important;font-size:clamp(18px,2.6vw,24px)!important;line-height:1.2!important}
+#app-shell.password-mode .pagebar-title p{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin:6px 0 0!important;color:#a8bdd3!important;font-size:9px!important}
+#app-shell.password-mode .password-header-kicker{color:#7bdcc8!important;font-size:9px!important;font-weight:900!important;letter-spacing:.15em!important}
+#app-shell.password-mode .password-header-local{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:4px 8px!important;border:1px solid #2a715f!important;border-radius:99px!important;background:#123c38!important;color:#7ce4bc!important;font-size:8px!important;font-weight:850!important;letter-spacing:.08em!important}
+#app-shell.password-mode .password-header-local i{width:6px;height:6px;border-radius:50%;background:#35d399;box-shadow:0 0 9px #35d399;display:inline-block}
+#app-shell.password-mode .password-page-intro{display:none!important}
+#app-shell.password-mode .content{padding-top:14px!important}
+#app-shell.password-mode .password-studio{margin-top:0!important}
+@media(max-width:700px){
+ #app-shell.password-mode .pagebar{min-height:84px!important;padding:10px 13px!important}
+ #app-shell.password-mode .pagebar-title{flex:1 1 auto!important}
+ #app-shell.password-mode .pagebar-title h1{font-size:18px!important}
+ #app-shell.password-mode .pagebar-title p{gap:7px!important;margin-top:5px!important}
+ #app-shell.password-mode .password-header-kicker{font-size:8px!important}
+ #app-shell.password-mode .password-header-local{font-size:7px!important;padding:3px 6px!important}
+ #app-shell.password-mode .top-profile{max-width:145px!important;padding:6px 8px!important}
+ #app-shell.password-mode .top-profile strong{font-size:10px!important}
+ #app-shell.password-mode .top-profile small{font-size:9px!important}
+ #app-shell.password-mode .content{padding-top:10px!important}
+}
