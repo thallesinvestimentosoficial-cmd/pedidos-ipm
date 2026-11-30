@@ -1154,7 +1154,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.148";
+const APP_VERSION="2.0.149";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
@@ -1167,9 +1167,22 @@ async function installIPMApp(){
  const state=$("#about-install-state");
  if(isAppInstalled()){if(state)state.textContent="O IPM já está instalado neste dispositivo.";toast("O IPM 2.0 já está instalado.");return;}
  if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(state)state.textContent=choice?.outcome==="accepted"?"Instalação confirmada.":"Instalação não concluída. Você pode tentar novamente.";return;}
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- if(state)state.textContent=ios?"No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.":"Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.";
- toast(ios?"Use Compartilhar > Adicionar à Tela de Início.":"Use o menu do navegador para instalar o IPM.");
+ const ua=navigator.userAgent||"";
+ const ios=/iphone|ipad|ipod/i.test(ua);
+ const samsung=/SamsungBrowser/i.test(ua);
+ const android=/android/i.test(ua);
+ if(samsung){
+  if(state)state.textContent="Samsung Internet: abra o menu ☰ na parte inferior, toque em “Adicionar página a” e escolha “Tela inicial”. Se aparecer “Instalar aplicativo”, você também pode escolher essa opção.";
+  toast("Samsung Internet: Menu ☰ > Adicionar página a > Tela inicial.");
+  return;
+ }
+ if(ios){
+  if(state)state.textContent="No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.";
+  toast("Safari: Compartilhar > Adicionar à Tela de Início.");
+  return;
+ }
+ if(state)state.textContent=android?"Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.":"Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.";
+ toast("Use o menu do navegador para instalar o IPM.");
 }
 function showAppUpdate(){const tag=$("#app-update-tag"),badge=$("#app-version-badge");if(tag)tag.hidden=false;if(badge){badge.classList.add("has-update");badge.title="Nova versão disponível. Toque para verificar ou aplicar manualmente.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}}
 function setAppVersionChecking(active){const badge=$("#app-version-badge");if(!badge)return;badge.classList.toggle("is-checking",active);badge.setAttribute("aria-busy",active?"true":"false");badge.disabled=active;badge.title=active?"Verificando atualizações manualmente...":badge.classList.contains("has-update")?"Nova atualização disponível. Toque para aplicar.":"Toque para verificar atualizações manualmente.";}
