@@ -1716,3 +1716,14 @@ body{background:#e9eef2}
 #app-shell.password-mode .top-profile strong,#app-shell.password-mode .top-profile b{color:#f3f7fd!important}
 #app-shell.password-mode .top-profile small{color:#9db0c7!important}
 @media(max-width:700px){#app-shell.password-mode .content{background:transparent!important;padding-top:17px}#app-shell.password-mode .topbar{background:linear-gradient(100deg,#101d2e,#172b40)!important}}
+
+/* Ajuste do cabeçalho no Security Center */
+#app-shell.password-mode .topbar{background:#101d2e!important;border-bottom:1px solid #2a425d!important}
+#app-shell.password-mode .pagebar{background:linear-gradient(105deg,#122238 0%,#172d45 58%,#102035 100%)!important;border-bottom:1px solid #2a425d!important;color:#f2f7fd!important;box-shadow:0 8px 24px #07132135}
+#app-shell.password-mode .pagebar-title{display:none!important}
+#app-shell.password-mode .top-profile{background:#1a3049!important;border:1px solid #38536f!important;color:#eef5ff!important}
+#app-shell.password-mode .top-profile strong{color:#f3f7fd!important}
+#app-shell.password-mode .top-profile small{color:#9db4ce!important}
+#app-shell.password-mode .content{padding-top:10px!important}
+#app-shell.password-mode .password-page-intro{padding-top:0!important;padding-bottom:16px!important;margin-top:0!important}
+@media(max-width:700px){#app-shell.password-mode .pagebar{min-height:76px;padding:12px 16px!important}#app-shell.password-mode .content{padding-top:8px!important}}
