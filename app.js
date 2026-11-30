@@ -1184,7 +1184,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.153";;
+const APP_VERSION="2.0.154";;
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
@@ -1258,6 +1258,6 @@ function applyIPMUpdate(setStatus){
 }
 if("serviceWorker"in navigator){
  navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{appSwRegistration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();});});}).catch(error=>console.warn("Service worker indisponível:",error));
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!manualUpdateRequested)return;manualUpdateRequested=false;if(window.__ipmUpdateReloading)return;window.__ipmUpdateReloading=true;location.reload();});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!manualUpdateRequested)return;manualUpdateRequested=false;window.__ipmUpdateReloading=true;location.reload();});
 }
 $("#app-version-badge")?.addEventListener("click",async()=>{const badge=$("#app-version-badge");if(badge?.classList.contains("is-checking"))return;setAppVersionChecking(true);try{if(appSwRegistration?.waiting&&navigator.serviceWorker.controller){showAppUpdate();toast("Atualização pronta. Toque novamente para aplicar.");return;}const result=await checkIPMUpdate();if(result==="available"){showAppUpdate();toast("Nova versão encontrada. Toque novamente para aplicar.");}else if(result==="installing")toast("Nova versão sendo baixada. Verifique novamente em instantes.");else if(result==="server-behind")toast("A versão publicada parece ser anterior à versão aberta. Aguarde a publicação terminar e tente novamente.");else toast("Consulta concluída: a versão publicada ("+APP_VERSION+") é a mesma que está aberta.");}catch(error){console.error("Falha ao verificar atualização:",error);toast("Não foi possível verificar atualizações. Confira sua conexão.");}finally{setAppVersionChecking(false);}});
