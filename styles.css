@@ -2099,3 +2099,48 @@ body{background:#e9eef2}
   .utensil-table th,.utensil-table td{padding:10px 12px;font-size:12px}
   .utensil-qty{width:90px;height:40px;font-size:14px}
 }
+
+
+/* IPM 2.0.138 · Relatório de equipamentos */
+.equipment-page{max-width:1120px;margin:0 auto}
+.equipment-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;padding:22px 24px;border:1px solid #dce6ef;border-radius:20px;background:linear-gradient(120deg,#fff,#f2f7fa)}
+.equipment-hero h2{margin:6px 0;color:#172b43;font-size:clamp(22px,3vw,29px)}
+.equipment-hero p{margin:0;color:#718198;font-size:13px}
+.equipment-hero-count{flex:0 0 auto;min-width:90px;padding:13px 17px;border-radius:15px;background:#172f49;color:#fff;text-align:center}
+.equipment-hero-count b,.equipment-hero-count small{display:block}.equipment-hero-count b{font-size:27px}.equipment-hero-count small{color:#c5d5e2;font-size:10px}
+.equipment-form-card{margin-bottom:22px;padding:22px;border:1px solid #dce6ef;border-radius:19px}
+.equipment-form-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.equipment-form-heading h2,.equipment-list-heading h2{margin:4px 0;color:#1b3048;font-size:19px}
+.equipment-form-heading p{margin:0;color:#8291a2;font-size:12px}
+.equipment-form-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#eaf2f7;color:#31536b;font-size:23px}
+.equipment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.equipment-fields label{display:flex;flex-direction:column;gap:6px;color:#50647a;font-size:11px;font-weight:800}
+.equipment-fields input:not([type=checkbox]),.equipment-fields textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #d8e2eb;border-radius:10px;background:#fff;color:#20364d;font:inherit;font-size:14px;font-weight:500;outline:none}
+.equipment-fields input:focus,.equipment-fields textarea:focus{border-color:#4c91a5;box-shadow:0 0 0 3px rgba(76,145,165,.12)}
+.equipment-fields textarea{resize:vertical;line-height:1.45}
+.equipment-field-wide{grid-column:1/-1}
+.equipment-notified-field{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;padding:12px 13px;border:1px solid #dce6ef;border-radius:11px;background:#f7fafc}
+.equipment-notified-field input{width:18px;height:18px;accent-color:#167b79}
+.equipment-notified-field span b,.equipment-notified-field span small{display:block}.equipment-notified-field span b{color:#29445b;font-size:12px}.equipment-notified-field span small{margin-top:3px;color:#8291a2;font-size:10px;font-weight:500}
+.equipment-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+.equipment-list-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 12px}
+.equipment-list-heading>span{padding:7px 10px;border-radius:20px;background:#edf3f7;color:#476276;font-size:11px;font-weight:800}
+.equipment-report-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.equipment-report-card{min-width:0;padding:17px;border:1px solid #dce5ee;border-radius:17px;background:#fff;box-shadow:0 5px 18px rgba(20,43,67,.04)}
+.equipment-report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.equipment-overline{color:#71899a;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.equipment-report-top h3{margin:4px 0;color:#1d344a;font-size:16px}
+.equipment-status{flex:0 0 auto;padding:6px 8px;border-radius:20px;background:#fff2d9;color:#9a6615;font-size:9px;font-weight:900}
+.equipment-status.status-awaiting{background:#eaf2ff;color:#35629c}.equipment-status.status-repair{background:#e7f5f2;color:#167b70}.equipment-status.status-done{background:#e8f5e9;color:#27733d}
+.equipment-problem{margin:10px 0 14px;color:#5c6f82;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.equipment-report-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;border-radius:12px;background:#f5f8fa}
+.equipment-report-details small,.equipment-report-details b{display:block}.equipment-report-details small{margin-bottom:4px;color:#8191a1;font-size:8px;font-weight:900;letter-spacing:.5px}.equipment-report-details b{color:#31495e;font-size:11px;overflow-wrap:anywhere}
+.equipment-notified{color:#168064!important}.equipment-not-notified{color:#a36a16!important}
+.equipment-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid #e9eef3}
+.equipment-card-actions .btn{padding:8px 10px;font-size:11px}
+.equipment-status-control{display:flex;align-items:center;gap:6px;color:#6d8091;font-size:10px;font-weight:800}
+.equipment-status-control select{max-width:145px;padding:8px;border:1px solid #d8e2eb;border-radius:9px;background:#fff;color:#30475d;font-size:11px}
+.equipment-empty{padding:34px 20px;border:1px dashed #cbd8e3;border-radius:17px;background:#fbfcfd;text-align:center}
+.equipment-empty>span{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:#e8f5ef;color:#25835b;font-size:20px}
+.equipment-empty h3{margin:0 0 6px;color:#2a4055}.equipment-empty p{margin:0;color:#8291a2;font-size:12px}
+@media(max-width:700px){.equipment-hero{padding:16px;border-radius:16px}.equipment-hero h2{font-size:21px}.equipment-hero p{font-size:11px}.equipment-hero-count{min-width:72px;padding:10px}.equipment-hero-count b{font-size:22px}.equipment-form-card{padding:15px;border-radius:16px}.equipment-fields{grid-template-columns:1fr;gap:11px}.equipment-field-wide,.equipment-notified-field{grid-column:auto}.equipment-form-actions{display:grid;grid-template-columns:1fr 1fr}.equipment-form-actions .btn{min-height:43px;padding:9px 7px;font-size:12px}.equipment-report-list{grid-template-columns:1fr;gap:10px}.equipment-report-card{padding:14px}.equipment-card-actions{align-items:stretch}.equipment-card-actions .btn{flex:1}.equipment-status-control{width:100%;justify-content:space-between}.equipment-status-control select{flex:1;max-width:none}.equipment-list-heading h2{font-size:17px}}
