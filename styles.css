@@ -1772,6 +1772,10 @@ body{background:#e9eef2}
 .app-version-badge strong{font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}
 .app-update-tag{padding:3px 5px;border-radius:5px;background:#f2a52d;color:#251600;font-size:8px;font-weight:950;letter-spacing:.08em;animation:appUpdatePulse 1.5s ease-in-out infinite}
 .app-version-badge.has-update{border-color:#e4a33b;background:#3a2b18;box-shadow:0 0 0 2px #e4a33b1c}
+.app-version-badge.is-checking{cursor:wait;opacity:.9}
+.app-version-badge.is-checking:after{content:"";width:11px;height:11px;flex:0 0 11px;border:2px solid #8fded255;border-top-color:#8fded2;border-radius:50%;animation:appVersionSpin .7s linear infinite}
+@keyframes appVersionSpin{to{transform:rotate(360deg)}}
+
 @keyframes appUpdatePulse{50%{opacity:.58}}
 @media(max-width:600px){.app-version-badge{gap:5px;min-height:32px;padding:6px 8px}.app-version-badge strong{font-size:10px}.app-version-label{font-size:8px}}
 
