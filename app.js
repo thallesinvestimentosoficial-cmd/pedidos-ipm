@@ -1184,7 +1184,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.152";;
+const APP_VERSION="2.0.153";;
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
@@ -1229,7 +1229,11 @@ function setAppVersionChecking(active){const badge=$("#app-version-badge");if(!b
 async function ensureAppServiceWorker(){if(!("serviceWorker"in navigator))throw new Error("Este navegador não oferece suporte ao modo de instalação.");if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.getRegistration("./");if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});return appSwRegistration;}
 async function checkIPMUpdate(){
  const localVersion=APP_VERSION;
- const response=await fetch("./app.js?manual_update_check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+ const reg=await ensureAppServiceWorker();
+ try{await reg.update();}catch(error){console.warn("Não foi possível consultar o Service Worker agora:",error);}
+ if(reg.waiting&&navigator.serviceWorker.controller){showAppUpdate();return "available";}
+ if(reg.installing)return "installing";
+ const response=await fetch("./app.js?manual_update_check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
  if(!response.ok)throw new Error("Não foi possível consultar a versão publicada (HTTP "+response.status+").");
  const source=await response.text();
  const match=source.match(/const APP_VERSION=["']([^"']+)["']/);
@@ -1240,7 +1244,18 @@ async function checkIPMUpdate(){
  if(compare(remoteVersion,localVersion)<0)return "server-behind";
  return "current";
 }
-function applyIPMUpdate(setStatus){if(setStatus)setStatus("Atualizando para a versão "+(window.__ipmRemoteVersion||"mais recente")+". O aplicativo será recarregado.");manualUpdateRequested=true;window.__ipmUpdateReloading=true;location.reload();}
+function applyIPMUpdate(setStatus){
+ const reg=appSwRegistration;
+ if(setStatus)setStatus("Preparando a atualização "+(window.__ipmRemoteVersion||"mais recente")+". Aguarde a ativação.");
+ if(reg?.waiting){
+  manualUpdateRequested=true;
+  window.__ipmUpdateReloading=true;
+  reg.waiting.postMessage({type:"SKIP_WAITING"});
+  return;
+ }
+ if(reg?.installing){setStatus?.("A nova versão ainda está sendo baixada. Aguarde e verifique novamente.");return;}
+ location.reload();
+}
 if("serviceWorker"in navigator){
  navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{appSwRegistration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();});});}).catch(error=>console.warn("Service worker indisponível:",error));
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!manualUpdateRequested)return;manualUpdateRequested=false;if(window.__ipmUpdateReloading)return;window.__ipmUpdateReloading=true;location.reload();});
