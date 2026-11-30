@@ -197,6 +197,26 @@ function projectionNormalizeItem(value){return String(value??"").normalize("NFD"
 function projectionLatest(rows){return (rows||[]).slice().sort((a,b)=>(b.year||0)-(a.year||0)||(b.month||0)-(a.month||0))[0]||null}
 function projectionFindRow(ws,descriptionCol,description,startRow=1,endRow=ws.rowCount){const target=projectionNormalizeItem(description);if(!target)return 0;for(let r=startRow;r<=endRow;r++){const v=projectionNormalizeItem(ws.getCell(r,descriptionCol).value);if(v&&v===target)return r}return 0}
 function projectionAppendReview(ws,columns,values){const row=ws.rowCount+1;columns.forEach((col,i)=>{if(values[i]!==undefined&&values[i]!==null)ws.getCell(row,col).value=values[i]});const end=Math.max(...columns);for(let c=1;c<=end;c++){const cell=ws.getCell(row,c);cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFD966"}};cell.font={...(cell.font||{}),bold:true,color:{argb:"7F6000"}};cell.border={bottom:{style:"thin",color:{argb:"D6A400"}}}}ws.getCell(row,end+1).value="REVISAR INCLUSÃO";ws.getCell(row,end+1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFD966"}};ws.getCell(row,end+1).font={bold:true,color:{argb:"7F6000"}};return row}
+function projectionNormalizeSharedFormulas(wb){
+ const repaired=[],invalid=[];
+ wb.eachSheet(ws=>{
+  ws.eachRow({includeEmpty:false},row=>{
+   row.eachCell({includeEmpty:false},cell=>{
+    const value=cell.value;
+    if(!value||typeof value!=="object"||!value.sharedFormula)return;
+    try{
+     const formula=cell.formula;
+     if(formula) {cell.value={formula,result:value.result};repaired.push(ws.name+"!"+cell.address);}
+     else {cell.value=null;invalid.push(ws.name+"!"+cell.address);}
+    }catch(error){
+     cell.value=null;
+     invalid.push(ws.name+"!"+cell.address);
+    }
+   });
+  });
+ });
+ return {repaired,invalid};
+}
 function projectionFillTemplateWorkbook(wb){
  const monthNames=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
  const uniform=projectionLatest(data.adminUniformProjections),utensil=projectionLatest(data.adminUtensilProjections),inter=projectionLatest(data.adminIntermitenteProjections);
@@ -227,10 +247,11 @@ async function downloadProjectionExcel(){
   const template=await getStoredProjectionTemplate();
   if(!template){toast("Antes de baixar, toque em “Selecionar modelo original” e escolha o arquivo Orçamento IPM (.xlsx).");return}
   const wb=new ExcelJS.Workbook();await wb.xlsx.load(template);
+  const formulaRepair=projectionNormalizeSharedFormulas(wb);
   const missing=projectionFillTemplateWorkbook(wb);
   const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),file=new File([blob],"orcamento-ipm-projecoes.xlsx",{type:blob.type});
   if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"Orçamento IPM · Projeções",files:[file]});else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-  const total=Object.values(missing).reduce((sum,arr)=>sum+arr.length,0);if(total)toast(total+" item(ns) sem correspondência foram destacados para revisão no Excel.");else toast("Excel gerado usando o modelo original.");
+  const total=Object.values(missing).reduce((sum,arr)=>sum+arr.length,0);if(formulaRepair.invalid.length)toast("Excel gerado, mas "+formulaRepair.invalid.length+" fórmula(s) compartilhada(s) inválida(s) foram removidas do modelo para evitar erro.");else if(total)toast(total+" item(ns) sem correspondência foram destacados para revisão no Excel.");else toast("Excel gerado usando o modelo original.");
  }catch(e){console.error(e);toast(e.message||"Não foi possível gerar o Excel do modelo original")}
 }
 
