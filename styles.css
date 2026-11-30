@@ -2014,3 +2014,9 @@ body{background:#e9eef2}
 .content > .page-intro .eyebrow,
 .content > .page-intro .password-kicker{display:none!important}
 .content > .page-intro.coca-intro{display:none!important}
+
+
+/* Remoção definitiva do antigo desenho decorativo do cabeçalho */
+.pagebar-symbol{display:none!important}
+.topbar .pagebar-title{gap:0!important}
+.topbar .pagebar-heading-group{gap:10px!important}
