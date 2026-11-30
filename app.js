@@ -231,10 +231,11 @@ async function downloadProjectionExcel(){
   sheets.forEach(([name,items,headers])=>projectionExcelStyleSheet(wb.addWorksheet(name),name,headers,items));
   const buffer=await wb.xlsx.writeBuffer();
   const blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-  const file=new File([blob],"projecoes-completas-ipm.xlsx",{type:blob.type});
-  if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"Projeções completas · IPM",files:[file]});
-  else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-  toast("Novo Excel gerado com abas independentes, sem depender do modelo antigo.");
+  const fileName="projecoes-completas-ipm.xlsx";
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=fileName;link.style.display="none";document.body.appendChild(link);
+  link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
+  toast("Excel novo gerado. No iPhone, se abrir a prévia, use Compartilhar > Salvar em Arquivos.");
  }catch(e){console.error(e);toast(e.message||"Não foi possível gerar o novo Excel.");}
 }
 
@@ -273,7 +274,7 @@ function wireProjectionOverview(){
  const report=async()=>{if(!data.adminUtensilsCatalog)await loadUtensilCatalog();return projectionOverviewReportHtml(projectionOverviewRows())};
  $("#projection-overview-print")?.addEventListener("click",()=>printProjectionOverviewReport(report));
  $("#projection-overview-share")?.addEventListener("click",async()=>shareReportPdf(await report(),"projecoes-completas-ipm.pdf","Projeções completas · IPM 2.0","Relatório consolidado com detalhamento de todos os itens e períodos cadastrados."));
- $("#projection-overview-template")?.addEventListener("click",()=>{chooseProjectionTemplate().then(buffer=>{if(buffer)toast("Modelo original salvo neste aparelho. Agora toque em Baixar Excel.");}).catch(e=>{console.error(e);toast(e.message||"Não foi possível selecionar o modelo.")})});
+
  $("#projection-overview-excel")?.addEventListener("click",downloadProjectionExcel);
  document.querySelectorAll("[data-projection-open]").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.projectionOpen;render()}));
 }
@@ -953,7 +954,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.130";
+const APP_VERSION="2.0.131";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
