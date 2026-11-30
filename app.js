@@ -862,7 +862,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.110";
+const APP_VERSION="2.0.111";
 let appSwRegistration=null;
 function showAppUpdate(){const tag=$("#app-update-tag"),badge=$("#app-version-badge");if(tag)tag.hidden=false;if(badge){badge.classList.add("has-update");badge.title="Nova atualização disponível. Toque para atualizar.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}}
 if("serviceWorker"in navigator){
