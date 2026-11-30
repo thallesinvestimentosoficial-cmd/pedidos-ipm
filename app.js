@@ -483,6 +483,7 @@ function render(){
  $("#app-shell").classList.toggle("admin-mode",page==="admin_projections"||(page.startsWith("admin_")&&page!=="admin_agua_luz"));
  $("#app-shell").classList.toggle("password-mode",page==="password_generator");
  $("#page-title").textContent=pageTitles[page]||(visibleNav.find(x=>x[0]===page)?.[1]||"Visão geral");
+ const pageSubtitle=document.querySelector(".pagebar-title p");if(pageSubtitle){pageSubtitle.innerHTML=page==="password_generator"?'<span class="password-header-kicker">IPM 2.0 · SECURITY CENTER</span><span class="password-header-local"><i></i> PROCESSAMENTO LOCAL</span>':"Resumo da operação e pedidos";}
  document.querySelectorAll(".header-shortcut").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
  $("#today-label").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"});
  const links=visibleNav.map(([id,title,ico])=>'<button class="nav-item '+(page===id?"active":"")+'" data-page="'+id+'"><span class="nav-icon">'+navIcon(ico)+'</span><span>'+title+'</span></button>').join("");
