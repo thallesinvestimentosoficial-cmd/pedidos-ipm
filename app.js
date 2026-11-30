@@ -752,7 +752,8 @@ function primaryCalendarPage(){
   const day=i-offset+1;if(day<1||day>total)return '<div class="primary-day empty" aria-hidden="true"></div>';
   const key=primaryCalendarYear+"-"+String(primaryCalendarMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
   const items=data.primaryCalendar.filter(x=>x.date===key);
-  return '<div class="primary-day '+(items.length?'has-items':'')+'"><div class="primary-day-head"><b>'+String(day).padStart(2,"0")+'</b><button type="button" class="primary-add-day" data-primary-add="'+key+'" aria-label="Adicionar produto em '+key+'">＋</button></div><div class="primary-day-items">'+items.map(x=>'<div class="primary-product-chip"><span>'+escPrimary(x.product)+'</span>'+(x.giro!==undefined&&x.giro!==""?'<small>Giro: '+escPrimary(x.giro)+'</small>':'')+(x.note?'<small>'+escPrimary(x.note)+'</small>':'')+'<button type="button" data-primary-edit="'+x.id+'" aria-label="Editar '+escPrimary(x.product)+'">✎</button><button type="button" data-primary-delete="'+x.id+'" aria-label="Excluir '+escPrimary(x.product)+'">×</button></div>').join("")+'</div></div>';
+  const weekdayName=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"][new Date(primaryCalendarYear,primaryCalendarMonth,day).getDay()];
+  return '<div class="primary-day '+(items.length?'has-items':'')+'"><div class="primary-day-head"><div class="primary-day-date"><span class="primary-day-weekday">'+weekdayName+'</span><b>'+String(day).padStart(2,"0")+'</b></div><button type="button" class="primary-add-day" data-primary-add="'+key+'" aria-label="Adicionar produto em '+key+'">＋ <span>Adicionar</span></button></div><div class="primary-day-items">'+items.map(x=>'<div class="primary-product-chip"><span>'+escPrimary(x.product)+'</span>'+(x.giro!==undefined&&x.giro!==""?'<small>Giro: '+escPrimary(x.giro)+'</small>':'')+(x.note?'<small>'+escPrimary(x.note)+'</small>':'')+'<button type="button" data-primary-edit="'+x.id+'" aria-label="Editar '+escPrimary(x.product)+'">✎</button><button type="button" data-primary-delete="'+x.id+'" aria-label="Excluir '+escPrimary(x.product)+'">×</button></div>').join("")+'</div></div>';
  }).join("");
  const options=monthNames.map((m,i)=>'<option value="'+i+'" '+(i===primaryCalendarMonth?'selected':'')+'>'+m+'</option>').join("");
  const years=Array.from({length:7},(_,i)=>primaryCalendarYear-3+i).map(y=>'<option value="'+y+'" '+(y===primaryCalendarYear?'selected':'')+'>'+y+'</option>').join("");
@@ -1196,7 +1197,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.159";;
+const APP_VERSION="2.0.160";;
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
