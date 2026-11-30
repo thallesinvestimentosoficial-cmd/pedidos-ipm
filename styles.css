@@ -2487,3 +2487,49 @@ body{background:#e9eef2}
  .primary-product-chip button{display:none!important}
  .primary-calendar-legend{margin-top:5px!important;font-size:7pt!important}
 }
+
+/* Calendário de Datas Primárias · visual compacto e colorido */
+@media screen{
+ .primary-calendar-page{max-width:1180px}
+ .primary-calendar-hero{background:linear-gradient(115deg,#e8f7fb 0%,#f4f0ff 52%,#fff4df 100%);border-color:#d8e8f0;padding:17px 21px}
+ .primary-calendar-hero .eyebrow{color:#078c99}
+ .primary-calendar-toolbar{padding:10px 14px;background:linear-gradient(90deg,#fff,#f5f9ff);border-color:#dce8f1}
+ .primary-calendar-sheet{padding:11px;border-color:#dce7f0;background:linear-gradient(180deg,#fff,#fbfdff)}
+ .primary-weekdays,.primary-calendar-grid{gap:4px}
+ .primary-weekdays div{padding:7px 3px;background:linear-gradient(135deg,#244d70,#287d89);font-size:9px}
+ .primary-day{min-height:82px;padding:5px;border-color:#e0e9f1;border-radius:8px;background:#fff}
+ .primary-day:nth-child(7n+6){background:#f1f7ff;border-color:#d8e6f8}
+ .primary-day:nth-child(7n){background:#fff6ed;border-color:#f3e0ce}
+ .primary-day.empty{background:#f4f7fa}
+ .primary-day.has-items{background:linear-gradient(145deg,#fff7df,#fff);border-color:#efcb70}
+ .primary-day-head{margin-bottom:4px}
+ .primary-day-head>b{width:23px;height:23px;background:#e7f1fb;color:#285b83;font-size:11px}
+ .primary-day:nth-child(7n+6) .primary-day-head>b{background:#dceaff;color:#315f9a}
+ .primary-day:nth-child(7n) .primary-day-head>b{background:#ffe7d4;color:#a65c25}
+ .primary-day.has-items .primary-day-head>b{background:#ffd978;color:#79510a}
+ .primary-add-day{width:25px;height:25px;background:#dff4f1;color:#087e79;font-weight:800}
+ .primary-add-day:active{transform:scale(.94)}
+ .primary-day-items{gap:3px}
+ .primary-product-chip{grid-template-columns:minmax(0,1fr) 17px 17px;padding:4px 5px;border-color:#cde9e4;background:#e8f7f4;color:#185f5c;font-size:9px}
+ .primary-product-chip small{color:#427d78;font-size:8px}
+ .primary-product-chip button:nth-of-type(2){background:#d7eee9;color:#176c65}
+ .primary-calendar-legend{padding:7px 9px;border-radius:8px;background:#f1f7fb}
+}
+@media screen and (max-width:700px){
+ .primary-calendar-page{padding:7px}
+ .primary-calendar-hero{padding:13px 14px;gap:10px}
+ .primary-calendar-hero h2{font-size:20px}
+ .primary-calendar-hero p{font-size:11px}
+ .primary-calendar-toolbar{padding:9px 10px}
+ .primary-calendar-sheet{padding:5px}
+ .primary-weekdays,.primary-calendar-grid{gap:2px}
+ .primary-weekdays div{padding:6px 1px;font-size:7px}
+ .primary-day{min-height:74px;padding:3px;border-radius:5px}
+ .primary-day-head{margin-bottom:3px}
+ .primary-day-head>b,.primary-add-day{width:19px;height:19px;font-size:10px}
+ .primary-add-day{font-size:14px}
+ .primary-product-chip{grid-template-columns:minmax(0,1fr) 13px 13px;padding:3px 2px;font-size:7px;line-height:1.15}
+ .primary-product-chip small{font-size:6px}
+ .primary-product-chip button{width:13px;height:15px;font-size:10px}
+ .primary-calendar-legend{padding:6px 7px}
+}
