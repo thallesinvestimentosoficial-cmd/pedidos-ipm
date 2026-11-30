@@ -2020,3 +2020,13 @@ body{background:#e9eef2}
 .pagebar-symbol{display:none!important}
 .topbar .pagebar-title{gap:0!important}
 .topbar .pagebar-heading-group{gap:10px!important}
+
+
+/* Remoção total do desenho decorativo antigo do cabeçalho */
+.pagebar-symbol,
+.pagebar-symbol::before,
+.pagebar-symbol::after,
+.topbar .pagebar-symbol,
+.topbar .pagebar-symbol::before,
+.topbar .pagebar-symbol::after{display:none!important;content:none!important;width:0!important;height:0!important;min-width:0!important;max-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.topbar .pagebar-title,.topbar .pagebar-heading-group{gap:0!important}
