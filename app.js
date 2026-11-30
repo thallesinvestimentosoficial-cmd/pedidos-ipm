@@ -621,6 +621,20 @@ function ensureInitialEquipmentList(){
 }
 const conservationEquipmentNames=new Set(["Forro do Place","Forro do salão","Ralos","Tampa de bueiro","Mictórios","DML","Pisos externos","Casa de CO₂","Sala de resíduos","Sala de lixo","Passagem dos cabos dos dois links","Mop da preparação"]);
 function normalizeEquipmentGroups(){data.equipmentReports??=[];let changed=false;data.equipmentReports.forEach(item=>{if(!item.group){item.group=conservationEquipmentNames.has(item.equipment)?"conservation":"equipment";changed=true;}});if(changed)save();}
+function equipmentChecklistPage(){
+ data.equipmentReports??=[];normalizeEquipmentGroups();
+ const rows=[...data.equipmentReports].filter(x=>x.status!=="done").sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+ const canManage=isGun()||isGp();
+ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=value=>value?new Date(String(value).slice(0,10)+"T12:00:00").toLocaleDateString("pt-BR"):"Não definida";
+ const open=rows.filter(x=>x.status==="open"||!x.status).length,progress=rows.length-open;
+ const cards=rows.length?rows.map(item=>{
+  const group=(item.group||"equipment")==="conservation"?"Conservação e infraestrutura":"Equipamentos";
+  const status={open:"Pendente",awaiting:"Aguardando peça",repair:"Em conserto"};
+  return '<article class="checklist-equipment-card"><button class="checklist-equipment-toggle" type="button" data-checklist-toggle="'+esc(item.id)+'" aria-expanded="false"><span class="checklist-item-mark">!</span><span class="checklist-item-main"><b>'+esc(item.equipment)+'</b><small>'+esc(item.problem)+'</small></span><span class="checklist-item-arrow" aria-hidden="true">⌄</span></button><div class="checklist-equipment-details" data-checklist-details="'+esc(item.id)+'" hidden><div class="checklist-detail-source">'+group+'</div><div class="checklist-detail-grid"><div><small>SETOR</small><b>'+esc(item.sector||"Não informado")+'</b></div><div><small>STATUS</small><b>'+status[item.status||"open"]+'</b></div><div><small>PEÇA / MATERIAL</small><b>'+esc(item.part||"Não informado")+'</b></div><div><small>PREVISÃO</small><b>'+date(item.dueDate)+'</b></div><div><small>REGISTRADO EM</small><b>'+date(item.createdAt)+'</b></div><div><small>COMUNICAÇÃO</small><b>'+(item.notified?"Avisado":"Ainda não avisado")+'</b></div></div>'+(canManage?'<button class="btn primary checklist-resolve-btn" type="button" data-checklist-resolve="'+esc(item.id)+'">✓ Marcar como resolvido</button>':'')+'</div></article>';
+ }).join(""):'<div class="equipment-empty checklist-empty"><span>✓</span><h3>Tudo em dia!</h3><p>Não há equipamentos ou itens de conservação pendentes.</p></div>';
+ return '<div class="equipment-checklist-page"><section class="checklist-hero"><div><span class="eyebrow">MANUTENÇÃO · ACOMPANHAMENTO GERAL</span><h2>Checklist equipamentos</h2><p>Equipamentos e conservação reunidos em uma única lista de pendências.</p></div><div class="checklist-total"><b>'+rows.length+'</b><small>pendência(s)</small></div></section><div class="checklist-stats"><div><b>'+rows.length+'</b><span>Total pendente</span></div><div><b>'+open+'</b><span>Aguardando início</span></div><div><b>'+progress+'</b><span>Em andamento</span></div></div><div class="checklist-list-heading"><div><span class="eyebrow">ITENS QUE PRECISAM DE ATENÇÃO</span><h3>Lista de verificação</h3></div><span>'+rows.length+' item(ns)</span></div><div class="checklist-equipment-list">'+cards+'</div></div>';
+}
 function equipmentReportPage(group="equipment"){
  data.equipmentReports??=[];
  normalizeEquipmentGroups();const rows=[...data.equipmentReports].filter(x=>(x.group||"equipment")===group).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));const isConservation=group==="conservation";const moduleTitle=isConservation?"Conservação e infraestrutura":"Relatório de equipamentos";
@@ -658,6 +672,10 @@ function wireEquipmentReport(){
  }));
  const equipmentContent=$("#content");
  if(equipmentContent)equipmentContent.onclick=event=>{
+  const toggle=event.target.closest("[data-checklist-toggle]");
+  if(toggle){const id=toggle.getAttribute("data-checklist-toggle"),panel=equipmentContent.querySelector('[data-checklist-details="'+CSS.escape(id)+'"]');if(panel){const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",opening?"true":"false");toggle.classList.toggle("is-expanded",opening);}return;}
+  const resolve=event.target.closest("[data-checklist-resolve]");
+  if(resolve){if(!isGun()&&!isGp()){toast("Seu perfil não tem permissão para concluir este item.");return;}const id=resolve.getAttribute("data-checklist-resolve"),item=data.equipmentReports?.find(x=>String(x.id)===String(id));if(!item){toast("Não foi possível localizar esta ocorrência.");return;}item.status="done";item.resolvedAt=new Date().toISOString();item.updatedAt=item.resolvedAt;audit("Ocorrência marcada como resolvida",item.equipment+" · "+(item.sector||"")+" · "+(item.group==="conservation"?"Conservação":"Equipamentos"));save();toast("Item resolvido e removido do checklist.");render();return;}
   const button=event.target.closest("[data-equipment-edit]");
   if(!button)return;
   event.preventDefault();event.stopPropagation();
@@ -720,8 +738,8 @@ function adminModulePage(){
 function render(){
  const role=window.IPM_AUTH?.profile?.role||"viewer";
  const visibleNav=isPorter()?[["profile","Perfil","profile"]]:isGun()?nav:isGp()?nav.filter(x=>["overview","inputs","count","other_orders","analysis","water_light","settings","profile"].includes(x[0])):nav.filter(x=>["overview","count","other_orders","analysis","profile"].includes(x[0]));
- const pageTitles={water_light:"Controle de Água e Luz",equipment_report:"Equipamentos",conservation_report:"Conservação e infraestrutura",password_generator:"Gerador de senhas",admin_overview:"Visão geral",admin_projections:"Projeções",admin_agua_luz:"Controle de Água e Luz",admin_gastos:"Outros Gastos",products:"Produtos",orders:"Pedidos",history:"Log de ocorrência",users:"Gerenciar usuários",profile:"Perfil",settings:"Configurações",about_app:"Sobre o app",other_orders:"Coca-Cola"};
- const pageViews={equipment_report:()=>equipmentReportPage("equipment"),conservation_report:()=>equipmentReportPage("conservation"),admin_overview:adminModulePage,admin_projections:adminPanel,admin_projecao_agua_luz:adminModulePage,admin_uniform:adminModulePage,admin_utensils:adminModulePage,admin_intermitentes:adminModulePage,admin_mercado_livre:adminModulePage,admin_agua_luz:adminModulePage,admin_manutencao:adminModulePage,admin_gastos:adminModulePage,water_light:waterLightPage,password_generator:passwordGeneratorPage,overview,products:productsPage,inputs,count:countPage,other_orders:otherOrders,analysis,orders,history,settings:settingsPage,about_app:aboutAppPage,profile:profilePage,users:usersSettingsPage};
+ const pageTitles={equipment_checklist:"Checklist equipamentos",water_light:"Controle de Água e Luz",equipment_report:"Equipamentos",conservation_report:"Conservação e infraestrutura",password_generator:"Gerador de senhas",admin_overview:"Visão geral",admin_projections:"Projeções",admin_agua_luz:"Controle de Água e Luz",admin_gastos:"Outros Gastos",products:"Produtos",orders:"Pedidos",history:"Log de ocorrência",users:"Gerenciar usuários",profile:"Perfil",settings:"Configurações",about_app:"Sobre o app",other_orders:"Coca-Cola"};
+ const pageViews={equipment_checklist:equipmentChecklistPage,equipment_report:()=>equipmentReportPage("equipment"),conservation_report:()=>equipmentReportPage("conservation"),admin_overview:adminModulePage,admin_projections:adminPanel,admin_projecao_agua_luz:adminModulePage,admin_uniform:adminModulePage,admin_utensils:adminModulePage,admin_intermitentes:adminModulePage,admin_mercado_livre:adminModulePage,admin_agua_luz:adminModulePage,admin_manutencao:adminModulePage,admin_gastos:adminModulePage,water_light:waterLightPage,password_generator:passwordGeneratorPage,overview,products:productsPage,inputs,count:countPage,other_orders:otherOrders,analysis,orders,history,settings:settingsPage,about_app:aboutAppPage,profile:profilePage,users:usersSettingsPage};
  const deniedSupervisor=["inputs","settings","products","orders","history","users"].includes(page);
  const deniedGp=["history","users"].includes(page);
  if(isPorter()&&!["admin_agua_luz","profile"].includes(page))page="admin_agua_luz";
@@ -746,7 +764,7 @@ function render(){
  const adminLinks=isGun()?'<div class="nav-section-label admin-nav-section">ADMINISTRAÇÃO</div>'+[["admin_overview","Visão geral","home"],["admin_projections","Projeções","layers"],["admin_uniform","Projeção de uniformes","package"],["admin_utensils","Projeção de insumos","package"],["admin_intermitentes","Projeção de intermitentes","profile"],["admin_mercado_livre","Projeção de Mercado Livre","truck"],["admin_manutencao","Projeção de itens de manutenção","settings"],["admin_gastos","Outros Gastos","wallet"],["admin_projecao_agua_luz","Projeção de Água e Luz","water"],["admin_consumo","Consumo","activity"]].map(([id,title,ico])=>'<button class="nav-item admin-nav-item '+(page===id?"active":"")+'" data-page="'+id+'"><span class="nav-icon">'+navIcon(ico)+'</span><span>'+title+'</span></button>').join(""):"";
  $("#side-nav").innerHTML=links+adminLinks;
  $("#side-nav").innerHTML=links+(isGun()?'<div class="nav-section-label">ADMINISTRAÇÃO</div><button class="nav-item nav-admin-item '+(page==="admin_projections"||page.startsWith("admin_")?"active":"")+'" data-page="admin_projections"><span class="nav-icon">'+navIcon("layers")+'</span><span>Administração</span></button>':"");
- if(isGun()||isGp()||isSupervisor())$("#side-nav").insertAdjacentHTML("beforeend","<div class='nav-section-label'>MANUTENÇÃO</div><button class='nav-item maintenance-nav-item' data-page='equipment_report'><span class='nav-icon'>"+navIcon("settings")+"</span><span>Equipamentos</span></button><button class='nav-item maintenance-nav-item' data-page='conservation_report'><span class='nav-icon'>"+navIcon("home")+"</span><span>Conservação e infraestrutura</span></button>");
+ if(isGun()||isGp()||isSupervisor())$("#side-nav").insertAdjacentHTML("beforeend","<div class='nav-section-label'>MANUTENÇÃO</div><button class='nav-item maintenance-nav-item "+(page==="equipment_checklist"?"active":"")+"' data-page='equipment_checklist'><span class='nav-icon'>✓</span><span>Checklist equipamentos</span></button><button class='nav-item maintenance-nav-item "+(page==="equipment_report"?"active":"")+"' data-page='equipment_report'><span class='nav-icon'>"+navIcon("settings")+"</span><span>Equipamentos</span></button><button class='nav-item maintenance-nav-item "+(page==="conservation_report"?"active":"")+"' data-page='conservation_report'><span class='nav-icon'>"+navIcon("home")+"</span><span>Conservação e infraestrutura</span></button>");
  let pageMarkup="";
  try{pageMarkup=pageViews[page]();if(typeof pageMarkup!=="string"||!pageMarkup.trim())throw new Error("A página "+page+" não retornou conteúdo.");}
  catch(error){console.error("Falha ao montar a página do IPM:",page,error);const message=String(error?.message||error||"Erro desconhecido").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));$("#content").innerHTML='<section class="card" style="margin:20px;padding:20px"><h2>Não foi possível carregar esta tela</h2><p>O aplicativo está conectado, mas ocorreu uma falha ao montar o conteúdo.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+message+'</pre><button class="btn primary" onclick="location.reload()">Tentar novamente</button></section>';return}
@@ -1120,7 +1138,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.145";
+const APP_VERSION="2.0.146";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
