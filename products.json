@@ -184,7 +184,8 @@
     "name": "4IN1 LAM CHED NIFICO 3000UN",
     "mtc": 177.97,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-4in1-lam-du-tri-burgers-3000un",
@@ -192,7 +193,8 @@
     "name": "4IN1 LAM DU/TRI BURGERS 3000UN",
     "mtc": 49,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-4in1-lam-ham-cheeseb-3000un",
@@ -200,7 +202,8 @@
     "name": "4IN1 LAM HAM/CHEESEB 3000UN",
     "mtc": 170.2,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-4in1-lam-mcchicken-3000un",
@@ -208,7 +211,8 @@
     "name": "4IN1 LAM MCCHICKEN 3000UN",
     "mtc": 198.42,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart4-adesivo-transferivel-cx-4",
@@ -222,17 +226,19 @@
     "id": "ipm-cart1-amendoim-12-pcts-c-1-050kg",
     "category": "outros",
     "name": "AMENDOIM 12 PCTS C/ 1,050KG",
-    "mtc": null,
+    "mtc": 0.69,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 12.6
   },
   {
     "id": "ipm-cart1-arroz-tipo-1-pat",
     "category": "outros",
     "name": "ARROZ TIPO 1 PAT",
-    "mtc": null,
+    "mtc": 2.38,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 10
   },
   {
     "id": "ipm-cart1-azeite-sachet-pat-180x-6ml",
@@ -240,7 +246,8 @@
     "name": "AZEITE SACHET PAT 180X 6ML",
     "mtc": 5.1,
     "unit": "CX",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart4-bandeja-de-torta-verde-12un",
@@ -264,7 +271,8 @@
     "name": "BATATA COM TEMPERO 14X500G PAT",
     "mtc": 0.12,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 7
   },
   {
     "id": "ipm-cart1-batata-doce-cubada-14x500g-pat",
@@ -272,7 +280,8 @@
     "name": "BATATA DOCE CUBADA 14X500G PAT",
     "mtc": 0.06,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 7
   },
   {
     "id": "ipm-cart1-biju-baunilha-wafer-mcd-cx-1kg",
@@ -294,57 +303,64 @@
     "id": "ipm-cart1-calda-de-pistache-12kg",
     "category": "outros",
     "name": "CALDA DE PISTACHE 12KG",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 12
   },
   {
     "id": "ipm-cart4-canudo-papel-refri-3-000un",
     "category": "outros",
     "name": "CANUDO PAPEL REFRI 3.000UN",
-    "mtc": null,
+    "mtc": 101.69,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart4-canudo-papelmilkshake-3-000un",
     "category": "outros",
     "name": "CANUDO PAPELMILKSHAKE 3.000UN",
-    "mtc": null,
+    "mtc": 101.69,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart1-carne-moida-20x0-5kg",
     "category": "outros",
     "name": "CARNE MOIDA 20X0,5KG",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 10
   },
   {
     "id": "ipm-cart1-carne-suina-pat-8x1-2kg",
     "category": "outros",
     "name": "CARNE SUÍNA PAT 8X1,2KG",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 10.6
   },
   {
     "id": "ipm-cart1-cebola-molho-shoyu-12x1-05kg",
     "category": "outros",
     "name": "CEBOLA MOLHO SHOYU 12X1,05KG",
-    "mtc": null,
+    "mtc": 2.55,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 12.6
   },
   {
     "id": "ipm-cart1-chocolate-em-po-6x1-05kg",
     "category": "outros",
     "name": "CHOCOLATE EM PO 6X1,05KG",
-    "mtc": null,
+    "mtc": 0.17,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 6.3
   },
   {
     "id": "ipm-cart4-colher-sundae-cx-c-2000un",
@@ -352,7 +368,8 @@
     "name": "COLHER SUNDAE CX C/ 2000UN",
     "mtc": 196.87,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart4-colher-sweet",
@@ -360,13 +377,14 @@
     "name": "COLHER SWEET",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 5000
   },
   {
     "id": "ipm-aereo-copo-12oz-br-1800un-cx",
     "category": "outros",
     "name": "COPO 12OZ BR 1800UN/CX",
-    "mtc": null,
+    "mtc": 326.57,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -391,7 +409,7 @@
     "id": "ipm-aereo-copo-21oz-br-1320un-cx",
     "category": "outros",
     "name": "COPO 21OZ BR 1320UN/CX",
-    "mtc": null,
+    "mtc": 38.26,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -416,7 +434,7 @@
     "id": "ipm-aereo-copo-cortesia",
     "category": "outros",
     "name": "COPO CORTESIA",
-    "mtc": null,
+    "mtc": 10,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -432,7 +450,7 @@
     "id": "ipm-aereo-copo-mcflurry-ovomaltine1000un",
     "category": "outros",
     "name": "COPO MCFLURRY OVOMALTINE1000UN",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -456,7 +474,7 @@
     "id": "ipm-aereo-copo-sundae-promo-1000un-cx",
     "category": "outros",
     "name": "COPO SUNDAE PROMO 1000UN/CX",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -474,7 +492,8 @@
     "name": "CREME CROCANTE OVOM 3,6KG",
     "mtc": 0.66,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 3.6
   },
   {
     "id": "ipm-cart3-emb-batata-grande-dynamic1600u",
@@ -482,7 +501,8 @@
     "name": "EMB BATATA GRANDE DYNAMIC1600U",
     "mtc": 326.96,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 1600
   },
   {
     "id": "ipm-cart3-emb-batata-media-dynamic-1600u",
@@ -490,7 +510,8 @@
     "name": "EMB BATATA MEDIA DYNAMIC 1600U",
     "mtc": 433.5,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 1600
   },
   {
     "id": "ipm-aereo-emb-batata-premium",
@@ -506,15 +527,17 @@
     "name": "EMB BIG MAC DYNAMIC 600UN",
     "mtc": 368.86,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-big-mac-promo-600un",
     "category": "outros",
     "name": "EMB BIG MAC PROMO 600UN",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-chicken-crispy-deluxe",
@@ -523,7 +546,8 @@
     "mtc": 39.09,
     "unit": "un",
     "otherCart": "aereo",
-    "masterCode": "1579"
+    "masterCode": "1579",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-duplo-quarteirao-c-600und",
@@ -531,7 +555,8 @@
     "name": "EMB DUPLO QUARTEIRAO C/600UND",
     "mtc": 54.68,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-nuggets-4-6-und",
@@ -539,7 +564,8 @@
     "name": "EMB NUGGETS 4/6 UND",
     "mtc": 17,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-nuggets-c-10-unid",
@@ -547,7 +573,8 @@
     "name": "EMB NUGGETS C/ 10 UNID",
     "mtc": 22.53,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-quarterao-dynamic-600un",
@@ -555,7 +582,8 @@
     "name": "EMB QUARTERAO DYNAMIC 600UN",
     "mtc": 6.75,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-emb-signature-drive-thru-600un",
@@ -563,23 +591,26 @@
     "name": "EMB SIGNATURE DRIVE THRU 600UN",
     "mtc": 106.35,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-cart3-emb-torta-unificada-2100un",
     "category": "outros",
     "name": "EMB TORTA UNIFICADA 2100UN",
-    "mtc": null,
+    "mtc": 70,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 2100
   },
   {
     "id": "ipm-cart3-emb-combo-familia-150und",
     "category": "outros",
     "name": "EMB.COMBO FAMILIA 150UND",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 150
   },
   {
     "id": "ipm-cart3-embalagem-batata-pequena-gqp",
@@ -587,7 +618,8 @@
     "name": "EMBALAGEM BATATA PEQUENA - GQP",
     "mtc": 254.12,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 5000
   },
   {
     "id": "ipm-aereo-embalagem-tasty-600un",
@@ -595,23 +627,26 @@
     "name": "EMBALAGEM TASTY 600UN",
     "mtc": 103.68,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-cart1-ervilha-pat-24x0-5kg",
     "category": "outros",
     "name": "ERVILHA PAT 24X0,5KG",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 5
   },
   {
     "id": "ipm-cart1-estrogonofe-de-frango-8x1kgpat",
     "category": "outros",
     "name": "ESTROGONOFE DE FRANGO 8X1KGPAT",
-    "mtc": null,
+    "mtc": 0.1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 8
   },
   {
     "id": "ipm-cart4-etiqueta-gen-amarela-3000un",
@@ -619,15 +654,17 @@
     "name": "ETIQUETA GEN. AMARELA 3000UN",
     "mtc": 0.62,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart4-etiqueta-mc-delivery",
     "category": "outros",
     "name": "ETIQUETA MC DELIVERY",
-    "mtc": null,
+    "mtc": 2,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart4-faca-madeira-1000un-cx",
@@ -635,7 +672,8 @@
     "name": "FACA MADEIRA - 1000UN/CX",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 1000
   },
   {
     "id": "ipm-cart1-fanta-guarana-18l",
@@ -643,7 +681,8 @@
     "name": "FANTA GUARANA 18L",
     "mtc": 4.61,
     "unit": "L",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 18
   },
   {
     "id": "ipm-cart1-farofa-sabor-bacon-pat",
@@ -657,17 +696,19 @@
     "id": "ipm-cart1-feijao-carioc-8x1-5kg-pat",
     "category": "outros",
     "name": "FEIJAO CARIOC 8X1,5KG PAT",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 12
   },
   {
     "id": "ipm-cart1-feijao-preto-8unx1-5kg",
     "category": "outros",
     "name": "FEIJAO PRETO 8UNX1,5KG",
-    "mtc": null,
+    "mtc": 0.1,
     "unit": "un",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 12
   },
   {
     "id": "ipm-cart1-feijoada-8bg-x-1-2-kg-pat",
@@ -675,7 +716,8 @@
     "name": "FEIJOADA 8BG X 1,2 KG PAT",
     "mtc": 0.29,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 9.6
   },
   {
     "id": "ipm-cart4-filme-seladora-2000-un-cx-c-2",
@@ -683,15 +725,17 @@
     "name": "FILME SELADORA 2000 UN-CX C/2",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart1-fran-c-legumes-pat-8x1kg",
     "category": "outros",
     "name": "FRAN.C/LEGUMES PAT 8X1KG",
-    "mtc": null,
+    "mtc": 0.1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 8
   },
   {
     "id": "ipm-cart4-garfo-madeira-1000un-cx",
@@ -699,15 +743,17 @@
     "name": "GARFO MADEIRA - 1000UN/CX",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 1000
   },
   {
     "id": "ipm-cart2-geleia-agridoce-defumada-6kg",
     "category": "outros",
     "name": "GELEIA AGRIDOCE DEFUMADA 6KG",
-    "mtc": null,
+    "mtc": 1.26,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 6
   },
   {
     "id": "ipm-cart3-guardanapo-casquinha",
@@ -716,21 +762,23 @@
     "mtc": 393.66,
     "unit": "un",
     "otherCart": "cart3",
-    "masterCode": "720"
+    "masterCode": "720",
+    "packageSize": 5000
   },
   {
     "id": "ipm-cart3-guardanapo-embalado-40x15",
     "category": "outros",
     "name": "GUARDANAPO EMBALADO 40X15",
-    "mtc": null,
+    "mtc": 5,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 5000
   },
   {
     "id": "ipm-cart3-guardanapo-folha-dupla",
     "category": "outros",
     "name": "GUARDANAPO FOLHA DUPLA",
-    "mtc": null,
+    "mtc": 5,
     "unit": "un",
     "otherCart": "cart3"
   },
@@ -738,7 +786,7 @@
     "id": "ipm-cart3-guardanapo-mc-cafe",
     "category": "outros",
     "name": "GUARDANAPO MC CAFE",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "cart3"
   },
@@ -746,9 +794,10 @@
     "id": "ipm-cart3-hmb-generico",
     "category": "outros",
     "name": "HMB GENERICO",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 500
   },
   {
     "id": "ipm-cart2-ketchup-bag-cx-c-02-bags",
@@ -756,71 +805,80 @@
     "name": "KETCHUP BAG CX C/ 02 BAGS",
     "mtc": 3.49,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 2
   },
   {
     "id": "ipm-cart2-ketchup-pouch-16-x-1-15kg",
     "category": "outros",
     "name": "KETCHUP POUCH 16 X 1,15KG",
-    "mtc": null,
+    "mtc": 3.49,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 18.4
   },
   {
     "id": "ipm-cart2-ketchup-sachet-8g",
     "category": "outros",
     "name": "KETCHUP SACHET 8G",
-    "mtc": 0,
+    "mtc": 50,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 1500
   },
   {
     "id": "ipm-cart3-lamina-2-1-duplo-chicken-lemon",
     "category": "outros",
     "name": "LAMINA 2 1 DUPLO CHICKEN/LEMON",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-lamina-bandeja-generica1000und",
     "category": "outros",
     "name": "LAMINA BANDEJA GENERICA1000UND",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-lamina-cafe-da-manha-c-3000und",
     "category": "outros",
     "name": "LAMINA CAFE DA MANHA C/3000UND",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-lamina-mcnifico-cx-3000-und",
     "category": "outros",
     "name": "LAMINA MCNIFICO CX 3000 UND",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart3-lamina-producao",
     "category": "outros",
     "name": "LAMINA PRODUCAO",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart3-lamina-uhc",
     "category": "outros",
     "name": "LAMINA UHC",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 3000
   },
   {
     "id": "ipm-cart1-leite-em-po-9kg",
@@ -828,7 +886,8 @@
     "name": "LEITE EM PO 9KG",
     "mtc": 0.42,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 9
   },
   {
     "id": "ipm-cart1-leite-integral-12x1l",
@@ -836,7 +895,8 @@
     "name": "LEITE INTEGRAL 12X1L",
     "mtc": 2.15,
     "unit": "L",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 12
   },
   {
     "id": "ipm-cart4-luva-azul-impt-4000un",
@@ -844,15 +904,17 @@
     "name": "LUVA AZUL IMPT 4000UN",
     "mtc": 0,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 4000
   },
   {
     "id": "ipm-cart2-maionese-26-pouches-x-0-5kg",
     "category": "outros",
     "name": "MAIONESE 26 POUCHES X 0,5KG",
-    "mtc": null,
+    "mtc": 4.85,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 13
   },
   {
     "id": "ipm-cart2-maionese-defumada-12x500g",
@@ -860,7 +922,8 @@
     "name": "MAIONESE DEFUMADA 12X500G",
     "mtc": 3.22,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 6
   },
   {
     "id": "ipm-cart2-maionese-verde-v2-6kg",
@@ -868,13 +931,14 @@
     "name": "MAIONESE VERDE V2 6KG",
     "mtc": 0,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 6
   },
   {
     "id": "ipm-cart1-mc-mix",
     "category": "outros",
     "name": "MC MIX",
-    "mtc": null,
+    "mtc": 0.82,
     "unit": "kg",
     "otherCart": "cart1"
   },
@@ -884,13 +948,14 @@
     "name": "MEXEDOR MADEIRA-CX15PCT C/1000",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 15000
   },
   {
     "id": "ipm-cart2-milho-12pcts-x-500g-pat",
     "category": "outros",
     "name": "MILHO 12PCTS X 500G PAT",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
     "otherCart": "cart2"
   },
@@ -900,7 +965,8 @@
     "name": "MOLHO BIG MAC 27X0,5KG FLEX",
     "mtc": 10.35,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 13.5
   },
   {
     "id": "ipm-cart2-molho-big-tasty-26x500g",
@@ -908,15 +974,17 @@
     "name": "MOLHO BIG TASTY 26X500G",
     "mtc": 5.03,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 6
   },
   {
     "id": "ipm-cart2-molho-cbo",
     "category": "outros",
     "name": "MOLHO CBO",
-    "mtc": null,
+    "mtc": 2.97,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 6
   },
   {
     "id": "ipm-cart2-molho-nuggets-barbecue",
@@ -925,7 +993,8 @@
     "mtc": 25.98,
     "unit": "un",
     "otherCart": "cart2",
-    "masterCode": "1151"
+    "masterCode": "1151",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart2-molho-nuggets-caipira",
@@ -934,15 +1003,17 @@
     "mtc": 6.31,
     "unit": "un",
     "otherCart": "cart2",
-    "masterCode": "1150"
+    "masterCode": "1150",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart2-molho-nuggets-ranch",
     "category": "outros",
     "name": "MOLHO NUGGETS RANCH",
-    "mtc": null,
+    "mtc": 37.83,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart2-molho-nuggets-sweet-sour",
@@ -951,7 +1022,8 @@
     "mtc": 5.54,
     "unit": "un",
     "otherCart": "cart2",
-    "masterCode": "1153"
+    "masterCode": "1153",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart2-molho-pat-caesar-180u-18g",
@@ -960,7 +1032,8 @@
     "mtc": 6.99,
     "unit": "un",
     "otherCart": "cart2",
-    "masterCode": "420"
+    "masterCode": "420",
+    "packageSize": 180
   },
   {
     "id": "ipm-cart2-mostarda-bag-2x6-kg",
@@ -968,23 +1041,26 @@
     "name": "MOSTARDA BAG 2X6 KG",
     "mtc": null,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 12
   },
   {
     "id": "ipm-cart2-mostarda-pouch-cx-c-12x907gr",
     "category": "outros",
     "name": "MOSTARDA POUCH CX C/12X907GR",
-    "mtc": null,
+    "mtc": 0.26,
     "unit": "kg",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 10.884
   },
   {
     "id": "ipm-cart2-mostarda-sachet-c-1500un-7gr",
     "category": "outros",
     "name": "MOSTARDA SACHET C/1500UN 7GR",
-    "mtc": null,
+    "mtc": 30,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "packageSize": 1500
   },
   {
     "id": "ipm-cart4-nova-colher-mcflurry-gra2000u",
@@ -992,7 +1068,8 @@
     "name": "NOVA COLHER MCFLURRY GRA2000U",
     "mtc": 114.16,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart1-oleo-composto-sachet-180x8ml",
@@ -1006,7 +1083,7 @@
     "id": "ipm-cart1-oleo-fritura-alto-oleico",
     "category": "outros",
     "name": "OLEO FRITURA ALTO OLEICO",
-    "mtc": null,
+    "mtc": 3,
     "unit": "kg",
     "otherCart": "cart1"
   },
@@ -1016,7 +1093,8 @@
     "name": "OVOMALTINE FLOCOS 5MM 12X750",
     "mtc": 3.72,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 20
   },
   {
     "id": "ipm-cart1-ovomaltine-rocks-6un-x-2-3kg",
@@ -1024,7 +1102,8 @@
     "name": "OVOMALTINE ROCKS 6UN X 2,3KG",
     "mtc": 0.83,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 13.8
   },
   {
     "id": "ipm-cart1-pepino-fatiado-importado",
@@ -1038,31 +1117,34 @@
     "id": "ipm-aereo-pote-generico-600un",
     "category": "outros",
     "name": "POTE GENERICO 600UN",
-    "mtc": null,
+    "mtc": 17.97,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 600
   },
   {
     "id": "ipm-aereo-pote-molho-250ml-arg-1000un",
     "category": "outros",
     "name": "POTE MOLHO 250ML ARG 1000UN",
-    "mtc": null,
+    "mtc": 30,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 1000
   },
   {
     "id": "ipm-aereo-pote-molho-ketchup-papel-5000u",
     "category": "outros",
     "name": "POTE MOLHO KETCHUP PAPEL 5000U",
-    "mtc": null,
+    "mtc": 30,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 5000
   },
   {
     "id": "ipm-cart3-prato-mccafe",
     "category": "outros",
     "name": "PRATO MCCAFE",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "cart3"
   },
@@ -1070,9 +1152,10 @@
     "id": "ipm-cart3-prato-salada-grande-150un",
     "category": "outros",
     "name": "PRATO SALADA GRANDE 150UN",
-    "mtc": null,
+    "mtc": 1.75,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 150
   },
   {
     "id": "ipm-cart4-protetor-pes-desc-100un",
@@ -1080,45 +1163,50 @@
     "name": "PROTETOR PES DESC 100UN",
     "mtc": null,
     "unit": "un",
-    "otherCart": "cart4"
+    "otherCart": "cart4",
+    "packageSize": 100
   },
   {
     "id": "ipm-cart3-saco-a-latam-2-000und",
     "category": "outros",
     "name": "SACO A LATAM 2.000UND",
-    "mtc": null,
+    "mtc": 3,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 2000
   },
   {
     "id": "ipm-cart3-saco-b-latam-1-000und",
     "category": "outros",
     "name": "SACO B LATAM 1.000UND",
-    "mtc": null,
+    "mtc": 3,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 1000
   },
   {
     "id": "ipm-cart3-saco-c-latam-500-und",
     "category": "outros",
     "name": "SACO C LATAM 500 UND",
-    "mtc": null,
+    "mtc": 3,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 500
   },
   {
     "id": "ipm-cart3-saco-delivery",
     "category": "outros",
     "name": "SACO DELIVERY",
-    "mtc": null,
+    "mtc": 3,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 250
   },
   {
     "id": "ipm-cart3-saco-generico",
     "category": "outros",
     "name": "SACO GENERICO",
-    "mtc": null,
+    "mtc": 3,
     "unit": "un",
     "otherCart": "cart3"
   },
@@ -1126,7 +1214,7 @@
     "id": "ipm-cart3-saco-mccafe-1000unds",
     "category": "outros",
     "name": "SACO MCCAFE - 1000UNDS",
-    "mtc": null,
+    "mtc": 3,
     "unit": "un",
     "otherCart": "cart3"
   },
@@ -1136,13 +1224,14 @@
     "name": "SACO MCNUGGETS 4 - GQP",
     "mtc": 92.56,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 5000
   },
   {
     "id": "ipm-cart1-sal-e-pimenta-86-14",
     "category": "outros",
     "name": "SAL E PIMENTA 86/14",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
     "otherCart": "cart1"
   },
@@ -1150,23 +1239,25 @@
     "id": "ipm-cart1-sal-pacote-20x500g",
     "category": "outros",
     "name": "SAL PACOTE 20X500G",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 10
   },
   {
     "id": "ipm-cart1-sal-sachet",
     "category": "outros",
     "name": "SAL SACHET",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 5000
   },
   {
     "id": "ipm-cart1-seleta-de-legumes-2x250gr-pat",
     "category": "outros",
     "name": "SELETA DE LEGUMES 2X250GR PAT",
-    "mtc": null,
+    "mtc": 1,
     "unit": "kg",
     "otherCart": "cart1"
   },
@@ -1174,15 +1265,16 @@
     "id": "ipm-cart3-suporte-de-copos-papel-c-500un",
     "category": "outros",
     "name": "SUPORTE DE COPOS PAPEL C/500UN",
-    "mtc": null,
+    "mtc": 300,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "packageSize": 500
   },
   {
     "id": "ipm-aereo-tampa-200-ml-mccafe",
     "category": "outros",
     "name": "TAMPA 200 ML MCCAFE",
-    "mtc": null,
+    "mtc": 9.91,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -1190,7 +1282,7 @@
     "id": "ipm-aereo-tampa-300-ml-mccafe",
     "category": "outros",
     "name": "TAMPA 300 ML MCCAFE",
-    "mtc": null,
+    "mtc": 3.2,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -1200,13 +1292,14 @@
     "name": "TAMPA 89MM PLAST CL 4050UN/CX",
     "mtc": 1010.25,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 4050
   },
   {
     "id": "ipm-aereo-tampa-cafe-110ml",
     "category": "outros",
     "name": "TAMPA CAFE 110ML",
-    "mtc": null,
+    "mtc": 10,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -1214,7 +1307,7 @@
     "id": "ipm-aereo-tampa-cafe-200ml-sundae-e-top",
     "category": "outros",
     "name": "TAMPA CAFE 200ML SUNDAE E TOP",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -1222,7 +1315,7 @@
     "id": "ipm-aereo-tampa-cafe-300ml-shake-papel",
     "category": "outros",
     "name": "TAMPA CAFE 300ML SHAKE PAPEL",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -1230,7 +1323,7 @@
     "id": "ipm-aereo-tampa-flurry-papel-shake-plast",
     "category": "outros",
     "name": "TAMPA FLURRY PAPEL SHAKE PLAST",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
     "otherCart": "aereo"
   },
@@ -1238,41 +1331,46 @@
     "id": "ipm-aereo-tampa-molho-papel-arg-500un",
     "category": "outros",
     "name": "TAMPA MOLHO PAPEL ARG 500UN",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 500
   },
   {
     "id": "ipm-aereo-tampa-molho-plast-arg-1000un",
     "category": "outros",
     "name": "TAMPA MOLHO PLAST ARG 1000UN",
-    "mtc": null,
+    "mtc": 1,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 1000
   },
   {
     "id": "ipm-aereo-tampa-side-salad-800un",
     "category": "outros",
     "name": "TAMPA SIDE SALAD 800UN",
-    "mtc": null,
+    "mtc": 17.97,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "packageSize": 800
   },
   {
     "id": "ipm-cart1-vinagre-de-vinho-tinto-240x6ml",
     "category": "outros",
     "name": "VINAGRE DE VINHO TINTO 240X6ML",
-    "mtc": null,
+    "mtc": 1,
     "unit": "CX",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 240
   },
   {
     "id": "ipm-cart1-xarope-berry-berry-750mlx6",
     "category": "outros",
     "name": "XAROPE BERRY BERRY 750MLX6",
-    "mtc": null,
+    "mtc": 0.01,
     "unit": "un",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 4.5
   },
   {
     "id": "ipm-cart1-xarope-de-maple-750mlx6",
@@ -1280,7 +1378,8 @@
     "name": "XAROPE DE MAPLE 750MLX6",
     "mtc": 0.01,
     "unit": "L",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 4.5
   },
   {
     "id": "ipm-cart1-xarope-maca-verde-baunilha",
@@ -1288,7 +1387,8 @@
     "name": "XAROPE MACA VERDE - BAUNILHA",
     "mtc": 0,
     "unit": "L",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 4.5
   },
   {
     "id": "ipm-cart1-xpe-macadamia-cx-c-6-grs-750ml",
@@ -1296,7 +1396,8 @@
     "name": "XPE MACADAMIA CX C/6 GRS 750ML",
     "mtc": 0.01,
     "unit": "L",
-    "otherCart": "cart1"
+    "otherCart": "cart1",
+    "packageSize": 4.5
   },
   {
     "id": "ipm-paes-mtc-007",
