@@ -1,0 +1,40 @@
+/* Inicialização holográfica — Pedidos IPM 2.0 */
+.ipm-startup{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#102d46 0%,#071523 43%,#030914 100%);color:#effaff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ipm-startup.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.startup-grid{position:absolute;inset:-30%;opacity:.18;background-image:linear-gradient(#39c9f522 1px,transparent 1px),linear-gradient(90deg,#39c9f522 1px,transparent 1px);background-size:38px 38px;transform:perspective(500px) rotateX(58deg) scale(1.5);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.startup-scanline{position:absolute;inset:-20% 0 auto;height:30%;background:linear-gradient(transparent,#31dfff0c,transparent);animation:startup-scan 3.4s linear infinite}
+.startup-content{position:relative;z-index:1;width:min(86vw,390px);display:flex;align-items:center;flex-direction:column;text-align:center}
+.robot-eye{position:relative;width:218px;height:218px;margin:0 auto 20px;display:grid;place-items:center;filter:drop-shadow(0 0 22px #17cfff55)}
+.robot-eye:before,.robot-eye:after{content:"";position:absolute;border-radius:50%;inset:8px;border:1px solid #50dfff55;box-shadow:inset 0 0 24px #1acfff18,0 0 24px #16cfff18}
+.robot-eye:after{inset:24px;border-style:dashed;border-color:#7deaff65;animation:eye-spin 18s linear infinite reverse}
+.eye-orbit{position:absolute;border-radius:50%;border:5px solid transparent}
+.orbit-a{inset:17px;border-top-color:#64efff;border-right-color:#168bbd;border-bottom-color:#1c5f8c;animation:eye-spin 3.2s linear infinite;box-shadow:0 0 13px #26cfff66}
+.orbit-b{inset:35px;border-width:3px;border-left-color:#b0f7ff;border-bottom-color:#258fb8;animation:eye-spin 2.2s linear infinite reverse}
+.orbit-c{inset:51px;border-width:2px;border-top-color:#31cfff;border-right-color:#31cfff66;animation:eye-spin 1.45s linear infinite}
+.eye-core{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#06243b 0 38%,#0d789d 40%,#39e5ff 45%,#075074 52%,#06192c 68%);border:2px solid #7beeff;box-shadow:0 0 18px #29dfff, inset 0 0 22px #31dfff88;animation:eye-open 2.7s ease-in-out infinite}
+.eye-pupil{width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eaffff 0 5%,#56eaff 18%,#087ca9 48%,#020b17 72%);box-shadow:0 0 17px #4deaff;animation:pupil-pulse 2.7s ease-in-out infinite}
+.eye-glint{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;filter:blur(1px);top:27px;left:32px;opacity:.9}
+.eye-cross{position:absolute;background:#4bdfff55;box-shadow:0 0 8px #32dfff55}
+.eye-cross-x{width:250px;height:1px}.eye-cross-y{height:250px;width:1px}
+.startup-brand{font-size:34px;font-weight:950;letter-spacing:5px;text-shadow:0 0 22px #30cfff66}
+.startup-brand span{color:#53e5ff}
+.startup-status{margin-top:18px;color:#72eaff;font-size:11px;font-weight:900;letter-spacing:3px}
+.startup-progress{width:min(76vw,300px);height:4px;margin-top:14px;overflow:hidden;border-radius:8px;background:#17374b;box-shadow:0 0 12px #1bcfff33}
+.startup-progress span{display:block;width:38%;height:100%;border-radius:8px;background:linear-gradient(90deg,#1687bb,#a5f8ff,#19bce8);box-shadow:0 0 12px #5deaff;animation:startup-progress 1.35s ease-in-out infinite}
+.startup-caption{margin-top:12px;color:#a9c6d8;font-size:12px;letter-spacing:.3px}
+.startup-telemetry{display:flex;align-items:center;gap:9px;margin-top:24px;color:#52778e;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.startup-telemetry i{width:5px;height:5px;border-radius:50%;background:#4df0ba;box-shadow:0 0 8px #4df0ba}
+.startup-welcome{display:flex;flex-direction:column;gap:7px;margin-top:24px;animation:welcome-rise .45s ease both}
+.startup-welcome[hidden]{display:none}
+.startup-welcome b{font-size:15px;color:#b5f7ff;letter-spacing:2px;text-transform:uppercase}
+.startup-welcome strong{font-size:clamp(23px,7vw,32px);font-weight:900;color:#fff;text-shadow:0 0 20px #29dfff88;overflow-wrap:anywhere}
+.startup-welcome small{color:#a9c6d8;font-size:11px}
+.ipm-startup.is-welcome .robot-eye{transform:scale(.88);transition:transform .4s ease}
+#login-submit.is-loading{opacity:.8;cursor:wait}
+@keyframes eye-spin{to{transform:rotate(360deg)}}
+@keyframes eye-open{0%,100%{transform:scaleY(.72)}45%,65%{transform:scaleY(1)}}
+@keyframes pupil-pulse{0%,100%{transform:scale(.8)}50%{transform:scale(1.12)}}
+@keyframes startup-progress{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@keyframes startup-scan{from{transform:translateY(-120%)}to{transform:translateY(500%)}}
+@keyframes welcome-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.robot-eye:after,.eye-orbit,.eye-core,.eye-pupil,.startup-progress span,.startup-scanline{animation-duration:8s!important}}
