@@ -1,19 +1,48 @@
-const CACHE='pedidos-ipm-v143';;
+const CACHE='pedidos-ipm-v144';
 const ASSETS=['./','./index.html','./styles.css','./auth.js','./app.js','./products.json','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
-const NETWORK_FIRST=['./index.html','./styles.css','./auth.js','./app.js','./products.json'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>{if(!self.registration.active)return self.skipWaiting();})));
-self.addEventListener("message",event=>{if(event.data?.type==="SKIP_WAITING")self.skipWaiting();});
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+const NETWORK_FIRST=['./','./index.html','./styles.css','./auth.js','./app.js','./products.json','./manifest.webmanifest'];
+
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await cache.addAll(ASSETS);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('message',event=>{
+  if(event.data?.type==='SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(key=>key.startsWith('pedidos-ipm-')&&key!==CACHE).map(key=>caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
 self.addEventListener('fetch',event=>{
- if(event.request.method!=='GET')return;
- const url=new URL(event.request.url),path=url.pathname;
- const networkFirst=NETWORK_FIRST.some(asset=>path.endsWith(asset.replace(/^\.\//,'')));
- if(networkFirst){
-  event.respondWith(fetch(event.request).then(response=>{
-   if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
-   return response;
-  }).catch(()=>caches.match(event.request).then(cached=>cached||caches.match('./index.html'))));
-  return;
- }
- event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request)));
+  if(event.request.method!=='GET') return;
+  const url=new URL(event.request.url);
+  if(url.origin!==self.location.origin) return;
+  const path=url.pathname;
+  const networkFirst=NETWORK_FIRST.some(asset=>path.endsWith(asset.replace(/^\.\//,''))||asset==='./'&&path.endsWith('/'));
+  if(networkFirst){
+    event.respondWith((async()=>{
+      try{
+        const response=await fetch(event.request,{cache:'no-store'});
+        if(response&&response.ok){
+          const cache=await caches.open(CACHE);
+          await cache.put(event.request,response.clone());
+        }
+        return response;
+      }catch(error){
+        const cached=await caches.match(event.request);
+        return cached||caches.match('./index.html');
+      }
+    })());
+    return;
+  }
+  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request)));
 });
