@@ -1758,3 +1758,10 @@ body{background:#e9eef2}
 .password-expiry[hidden]{display:none!important}
 .password-expiry span{font-size:8px;font-weight:900;letter-spacing:.13em}
 .password-expiry b{min-width:36px;color:#72ebce;font-family:ui-monospace,monospace;font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+
+/* Gerador de senha automática no cadastro de usuários */
+.user-password-generator{display:flex;align-items:center;gap:8px;margin-top:7px}
+.user-password-generator input{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:800;letter-spacing:.12em;color:#168b75!important;background:#effbf7!important;border-color:#9edbc9!important}
+.user-password-generator .btn{white-space:nowrap;padding:10px 12px}
+.user-password-field>small{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.45}
+@media(max-width:520px){.user-password-generator{flex-wrap:wrap}.user-password-generator input{flex-basis:100%}.user-password-generator .btn{flex:1}}
