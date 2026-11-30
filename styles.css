@@ -1952,3 +1952,10 @@ body{background:#e9eef2}
  .admin-inline-workspace .wl-total-panel>strong{font-size:20px}
  .admin-inline-workspace .wl-footnote p{font-size:9px}
 }
+
+/* Botão global de voltar ao lado do cabeçalho */
+.pagebar-heading-group{display:flex;align-items:center;gap:11px;min-width:0}
+.global-back-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--line,#dce4ed);border-radius:10px;background:var(--surface,#fff);color:var(--text,#26384b);font-size:21px;font-weight:700;line-height:1;cursor:pointer;transition:background .18s,border-color .18s,opacity .18s}
+.global-back-button:not(:disabled):active{transform:scale(.95);background:var(--surface-soft,#edf3f8)}
+.global-back-button:disabled,.global-back-button.is-disabled{opacity:.38;cursor:default}
+@media(max-width:600px){.pagebar-heading-group{gap:8px}.global-back-button{flex-basis:31px;width:31px;height:31px;border-radius:9px;font-size:19px}.pagebar-title h1{font-size:clamp(16px,4.2vw,21px)}}
