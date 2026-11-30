@@ -474,7 +474,7 @@ function adminModulePage(){
 function render(){
  const role=window.IPM_AUTH?.profile?.role||"viewer";
  const visibleNav=isPorter()?[["profile","Perfil","profile"]]:isGun()?nav:isGp()?nav.filter(x=>["overview","inputs","count","other_orders","analysis","water_light","settings","profile"].includes(x[0])):nav.filter(x=>["overview","count","other_orders","analysis","profile"].includes(x[0]));
- const pageTitles={water_light:"Controle de Água e Luz",password_generator:"Gerador de senhas",admin_overview:"Visão geral",admin_projections:"Projeções",admin_agua_luz:"Controle de Água e Luz",admin_gastos:"Gastos",products:"Produtos",orders:"Pedidos",history:"Histórico",users:"Gerenciar usuários",profile:"Perfil",settings:"Configurações",about_app:"Sobre o app",other_orders:"Coca-Cola"};
+ const pageTitles={water_light:"Controle de Água e Luz",password_generator:"Gerador de senhas",admin_overview:"Visão geral",admin_projections:"Projeções",admin_agua_luz:"Controle de Água e Luz",admin_gastos:"Gastos",products:"Produtos",orders:"Pedidos",history:"Log de ocorrência",users:"Gerenciar usuários",profile:"Perfil",settings:"Configurações",about_app:"Sobre o app",other_orders:"Coca-Cola"};
  const pageViews={admin_overview:adminModulePage,admin_projections:adminPanel,admin_projecao_agua_luz:adminModulePage,admin_uniform:adminModulePage,admin_utensils:adminModulePage,admin_intermitentes:adminModulePage,admin_mercado_livre:adminModulePage,admin_agua_luz:adminModulePage,admin_manutencao:adminModulePage,admin_gastos:adminModulePage,water_light:waterLightPage,password_generator:passwordGeneratorPage,overview,products:productsPage,inputs,count:countPage,other_orders:otherOrders,analysis,orders,history,settings:settingsPage,about_app:aboutAppPage,profile:profilePage,users:usersSettingsPage};
  const deniedSupervisor=["inputs","settings","products","orders","history","users"].includes(page);
  const deniedGp=["history","users"].includes(page);
@@ -522,7 +522,7 @@ function settingsPage(){
  '<div class="settings-grid">'+
  ((admin||gp)?'<button class="card settings-link" data-page="products"><span><b>Produtos</b><small>Editar produtos, MTC, embalagens e categorias</small></span><span>›</span></button>':'')+
  '<button class="card settings-link" data-page="orders"><span><b>Pedidos</b><small>Consultar e editar ciclos e pedidos</small></span><span>›</span></button>'+
- (admin?'<button class="card settings-link" data-page="history"><span><b>Histórico</b><small>Consultar pedidos e registros de alterações</small></span><span>›</span></button>':'')+
+ (admin?'<button class="card settings-link" data-page="history"><span><b>Log de ocorrência</b><small>Consultar registros e ocorrências do aplicativo</small></span><span>›</span></button>':'')+
  (admin?'<button class="card settings-link" data-page="users"><span><b>Gerenciar usuários</b><small>Criar, editar, ativar ou excluir usuários</small></span><span>›</span></button>':'')+
  '<button class="card settings-link" data-page="about_app"><span><b>Sobre o app</b><small>Versões, atualizações e termos de uso</small></span><span>›</span></button>'+
  '</div>';
@@ -531,7 +531,7 @@ function settingsPage(){
 function profilePage(){
  const p=window.IPM_AUTH?.profile||{},role=p.role||"viewer";
  const names={admin:"GUN",gun:"GUN",manager:"Gerente de Plantão",gp:"Gerente de Plantão",viewer:"Supervisor",supervisor_diaria:"Supervisor Diária",supervisor_quiosque:"Supervisor Quiosque",treinador:"Treinador",porteiro:"Porteiro"};
- const permissions=isPorter()?[]:isGun()?["Visão geral","Inputs","Pedidos","Coca-Cola","Análise","Configurações","Produtos","Pedidos","Histórico","Gerenciar usuários","Perfil"]:isGp()?["Visão geral","Inputs","Pedidos","Coca-Cola","Análise","Configurações","Produtos","Pedidos","Perfil"]:["Visão geral","Pedidos (somente visualizar)","Coca-Cola (somente visualizar)","Análise (somente visualizar)","Perfil"];
+ const permissions=isPorter()?[]:isGun()?["Visão geral","Inputs","Pedidos","Coca-Cola","Análise","Configurações","Produtos","Pedidos","Log de ocorrência","Gerenciar usuários","Perfil"]:isGp()?["Visão geral","Inputs","Pedidos","Coca-Cola","Análise","Configurações","Produtos","Pedidos","Perfil"]:["Visão geral","Pedidos (somente visualizar)","Coca-Cola (somente visualizar)","Análise (somente visualizar)","Perfil"];
  const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const avatar=p.avatar_url?'<img src="'+p.avatar_url+'" alt="Foto de perfil">':esc((p.display_name||p.username||"IP").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase());
  const photoLabel=p.avatar_url?"Trocar foto":"Incluir foto";
@@ -765,7 +765,7 @@ function analysis(){
  return '<div class="page-intro"><div><h2>Análise de estoque</h2><p>Todos os produtos cadastrados. Projetado = necessidade dos próximos 11 dias. Saldo = estoque + a receber − projetado.</p></div></div>'+legend+'<div class="table-wrap analysis-table-wrap"><table class="analysis-table"><thead><tr><th>Produto</th><th>Estoque</th><th>A receber</th><th>Projetado (11 dias)</th><th>Saldo</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function orders(){let c=cycles[cycle],list=products.filter(p=>c[2].includes(p.category));return '<div class="page-intro"><div><h2>Pedidos</h2><p>Escolha o ciclo e confira as quantidades sugeridas.</p></div></div><div class="section-tabs">'+Object.entries(cycles).map(([id,x])=>'<button class="category-tab '+(id===cycle?"active":"")+'" data-cycle="'+id+'">'+x[0]+'</button>').join("")+'</div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>MTC</th><th>Necessidade</th><th>Estoque</th><th>A receber</th><th>Sugerido</th></tr></thead><tbody>'+list.map(p=>'<tr><td>'+p.name+'</td><td><button class="mtc-link" data-mtc="'+p.id+'">'+(p.mtc==null?"Definir MTC":fmt(p.mtc)+" ✎")+'</button></td><td>'+fmt(need(p))+'</td><td>'+fmt(stock(p).stock)+'</td><td>'+fmt(stock(p).incoming)+'</td><td><b>'+(p.mtc==null?"—":fmt(qty(p)))+'</b></td></tr>').join("")+'</tbody></table></div><div class="card" style="margin-top:14px"><b>'+c[0]+' · '+c[1]+'</b> <button class="btn primary" id="save-order">Registrar pedido</button></div>'}
-function history(){return '<div class="page-intro"><div><h2>Histórico</h2><p>Pedidos e alterações registrados neste dispositivo.</p></div></div>'+(data.orders.length?data.orders.slice().reverse().map(o=>'<section class="card" style="margin-bottom:9px"><b>'+o.category+'</b><p>'+new Date(o.date).toLocaleString("pt-BR")+' · '+o.items+' produtos</p></section>').join(""):'<div class="card empty">Nenhum pedido registrado.</div>')+data.audit.slice(0,30).map(a=>'<section class="audit-row"><b>'+a.action+'</b><small>'+a.detail+' · '+new Date(a.date).toLocaleString("pt-BR")+'</small></section>').join("")}
+function history(){return '<div class="page-intro"><div><h2>Log de ocorrência</h2><p>Registros de atividades e ocorrências do aplicativo.</p></div></div>'+(data.orders.length?data.orders.slice().reverse().map(o=>'<section class="card" style="margin-bottom:9px"><b>'+o.category+'</b><p>'+new Date(o.date).toLocaleString("pt-BR")+' · '+o.items+' produtos</p></section>').join(""):'<div class="card empty">Nenhum pedido registrado.</div>')+data.audit.slice(0,30).map(a=>'<section class="audit-row"><b>'+a.action+'</b><small>'+a.detail+' · '+new Date(a.date).toLocaleString("pt-BR")+'</small></section>').join("")}
 function countRequiredCategories(){return countGroup==="regular"?["congelados","resfriados","outros_aereo","outros_cart1","outros_cart2","outros_cart3","outros_cart4","outros_unassigned","paes"]:[countGroup==="hortifruti"?"hortifruti":"smart"];}
 function countAllSaved(){return countRequiredCategories().every(id=>id==="paes"?(!!breadCycle&&data.countSaved["paes_"+breadCycle]===true):data.countSaved[id]===true);}
 function updateCountExportState(){const ready=countGroup!=="regular"||countSubcategory!=="paes"||!!breadCycle;["print-count","pdf-count","share-count"].forEach(id=>{const b=$("#"+id);if(b)b.disabled=!ready});const hint=$("#count-export-hint");if(hint)hint.textContent=!ready?"Selecione o ciclo dos pães para liberar a impressão.":"Impressão liberada: somente produtos com quantidades acima de zero serão incluídos.";}
@@ -862,7 +862,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.114";
+const APP_VERSION="2.0.115";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
