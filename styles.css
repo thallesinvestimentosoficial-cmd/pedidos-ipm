@@ -2032,3 +2032,66 @@ body{background:#e9eef2}
 .topbar .pagebar-title,.topbar .pagebar-heading-group{gap:0!important}
 
 .projection-overview-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px;padding:20px 22px;border:1px solid #dce6ef;border-radius:20px;background:linear-gradient(120deg,#fff,#f2f8fb)}.projection-overview-hero h2{margin:5px 0;color:#172b43;font-size:clamp(22px,3vw,30px)}.projection-overview-hero p{margin:0;color:#718198}.projection-overview-actions{display:flex;gap:9px;flex-wrap:wrap}.projection-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.projection-overview-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border:1px solid #dce5ee;border-radius:17px;background:#fff;box-shadow:0 5px 18px rgba(20,43,67,.045);min-width:0}.projection-overview-card-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}.projection-overview-count{font-size:10px;color:#718198;background:#f0f4f8;border-radius:20px;padding:5px 8px}.projection-overview-card h3{margin:3px 0 0;color:#1b3048;font-size:17px}.projection-overview-card p{margin:0;color:#718198;font-size:12px;min-height:30px}.projection-overview-card>strong{font-size:24px;color:#12334d;letter-spacing:-.5px}.projection-overview-card>small{color:#16858c;font-size:11px}.projection-overview-card .btn{margin-top:7px;width:100%}@media(max-width:650px){.projection-overview-hero{align-items:stretch;flex-direction:column;padding:16px}.projection-overview-actions{display:grid;grid-template-columns:1fr 1fr}.projection-overview-grid{grid-template-columns:1fr;gap:10px}.projection-overview-card{padding:15px}.projection-overview-card p{min-height:0}}
+
+
+/* IPM 2.0 — acabamento responsivo mobile-first */
+@media(max-width:700px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .main-area{width:100%;min-width:0}
+  .content{width:100%;max-width:100%;padding:16px 14px 42px}
+  .page-intro{align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .page-intro>div{min-width:0}
+  .page-intro h2{font-size:clamp(20px,5vw,25px);line-height:1.2}
+  .page-intro p{font-size:13px;line-height:1.45}
+  .card{min-width:0}
+  input,select,textarea,button{max-width:100%}
+  input,select,textarea{font-size:16px}
+  .utensil-editor-head{gap:12px}
+  .utensil-period-fields{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .utensil-period-fields label{min-width:0;font-size:12px}
+  .utensil-period-fields select,.utensil-period-fields input{width:100%;height:46px;font-size:16px;padding:0 12px}
+  .utensil-editor-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .utensil-editor-actions .btn{width:100%;min-height:46px;padding:10px 8px;font-size:13px}
+  .utensil-editor-actions .btn:last-child{grid-column:1/-1}
+  .utensil-search{width:100%;gap:7px}
+  .utensil-search input{width:100%;height:46px;font-size:16px}
+  .utensil-search span{font-size:11px}
+  .utensil-supplier-section{width:100%;margin:12px 0;border-radius:13px}
+  .utensil-supplier-section>header{padding:12px 14px;gap:8px;min-height:54px}
+  .utensil-supplier-section>header h3{font-size:14px}
+  .utensil-supplier-section>header small{font-size:11px}
+  .utensil-supplier-section>header>strong{font-size:14px;min-width:90px}
+  .utensil-table-wrap{overflow:visible}
+  .utensil-table{display:block;width:100%;min-width:0;table-layout:auto}
+  .utensil-table thead{display:none}
+  .utensil-table tbody{display:block;width:100%}
+  .utensil-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:7px 9px;padding:11px 12px;border-bottom:1px solid #e9eef4}
+  .utensil-table tbody tr:last-child{border-bottom:0}
+  .utensil-table td{display:block;min-width:0;padding:0;border:0;text-align:left!important;white-space:normal;font-size:12px;line-height:1.3}
+  .utensil-table td:first-child{grid-column:1/-1;padding-bottom:2px}
+  .utensil-table td:first-child b{display:block;font-size:13px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+  .utensil-table td:nth-child(2)::before{content:"VALOR UNIT.";display:block;margin-bottom:4px;color:#7b8798;font-size:9px;font-weight:800;letter-spacing:.3px}
+  .utensil-table td:nth-child(3)::before{content:"QUANTIDADE";display:block;margin-bottom:4px;color:#7b8798;font-size:9px;font-weight:800;letter-spacing:.3px}
+  .utensil-table td:nth-child(4)::before{content:"TOTAL";display:block;margin-bottom:4px;color:#7b8798;font-size:9px;font-weight:800;letter-spacing:.3px}
+  .utensil-table td.money{font-size:12px;white-space:normal;font-variant-numeric:tabular-nums;align-self:center}
+  .utensil-qty{width:100%;max-width:100%;height:44px;padding:0 8px;border-radius:9px;font-size:16px;text-align:center}
+  .utensil-price-edit{width:24px;height:24px;font-size:14px}
+  .utensil-price-input{width:calc(100% - 30px);height:38px;font-size:16px}
+  .utensil-grand-total{padding:16px;gap:10px;align-items:center}
+  .utensil-grand-total span{font-size:11px}
+  .utensil-grand-total small{font-size:10px;line-height:1.4}
+  .utensil-grand-total strong{font-size:clamp(18px,5vw,23px);white-space:nowrap}
+}
+@media(max-width:380px){
+  .content{padding-left:10px;padding-right:10px}
+  .utensil-table tbody tr{padding:10px 9px;gap:6px}
+  .utensil-table td:first-child b{font-size:12px}
+  .utensil-table td.money{font-size:11px}
+  .utensil-supplier-section>header{padding:10px}
+  .utensil-supplier-section>header>strong{min-width:78px;font-size:12px}
+}
+@media(min-width:701px){
+  .utensil-table{min-width:0}
+  .utensil-table th,.utensil-table td{padding:10px 12px;font-size:12px}
+  .utensil-qty{width:90px;height:40px;font-size:14px}
+}
