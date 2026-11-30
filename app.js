@@ -188,19 +188,52 @@ function projectionExportData(){
  ].filter(x=>x.items>0).map(({Projeção,Valor})=>({Projeção,["Valor total (R$)"]:Valor}));
  return {summaries,uniform,utensil,inter,mercado};
 }
+const IPM_PROJECTION_TEMPLATE_DB="ipm-projection-template-v1";
+function projectionTemplateDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(IPM_PROJECTION_TEMPLATE_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("files"))req.result.createObjectStore("files")};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function getStoredProjectionTemplate(){const db=await projectionTemplateDb();return new Promise((resolve,reject)=>{const req=db.transaction("files","readonly").objectStore("files").get("original");req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)})}
+async function storeProjectionTemplate(buffer){const db=await projectionTemplateDb();return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(buffer,"original");tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)})}
+async function chooseProjectionTemplate(){return new Promise((resolve,reject)=>{const input=document.createElement("input");input.type="file";input.accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";input.style.display="none";document.body.appendChild(input);input.onchange=async()=>{try{if(!input.files?.[0]){resolve(null);return}const file=input.files[0];if(!/\.xlsx$/i.test(file.name))throw new Error("Selecione o arquivo modelo .xlsx original.");const buffer=await file.arrayBuffer();await storeProjectionTemplate(buffer);resolve(buffer)}catch(e){reject(e)}finally{input.remove()}};input.oncancel=()=>{input.remove();resolve(null)};input.click()})}
+function projectionNormalizeItem(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ")}
+function projectionLatest(rows){return (rows||[]).slice().sort((a,b)=>(b.year||0)-(a.year||0)||(b.month||0)-(a.month||0))[0]||null}
+function projectionFindRow(ws,descriptionCol,description,startRow=1,endRow=ws.rowCount){const target=projectionNormalizeItem(description);if(!target)return 0;for(let r=startRow;r<=endRow;r++){const v=projectionNormalizeItem(ws.getCell(r,descriptionCol).value);if(v&&v===target)return r}return 0}
+function projectionAppendReview(ws,columns,values){const row=ws.rowCount+1;columns.forEach((col,i)=>{if(values[i]!==undefined&&values[i]!==null)ws.getCell(row,col).value=values[i]});const end=Math.max(...columns);for(let c=1;c<=end;c++){const cell=ws.getCell(row,c);cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFD966"}};cell.font={...(cell.font||{}),bold:true,color:{argb:"7F6000"}};cell.border={bottom:{style:"thin",color:{argb:"D6A400"}}}}ws.getCell(row,end+1).value="REVISAR INCLUSÃO";ws.getCell(row,end+1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFD966"}};ws.getCell(row,end+1).font={bold:true,color:{argb:"7F6000"}};return row}
+function projectionFillTemplateWorkbook(wb){
+ const monthNames=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+ const uniform=projectionLatest(data.adminUniformProjections),utensil=projectionLatest(data.adminUtensilProjections),inter=projectionLatest(data.adminIntermitenteProjections);
+ const month=uniform?.month||utensil?.month||inter?.month||new Date().getMonth()+1,year=uniform?.year||utensil?.year||inter?.year||new Date().getFullYear();
+ const clearInputs=(ws,descCol,qtyCol,start,end)=>{for(let r=start;r<=end;r++)if(ws.getCell(r,descCol).value)ws.getCell(r,qtyCol).value=null};
+ const missing={uniform:[],insumo:[],mercado:[],outros:[],ti:[],manutencao:[]};
+ const cover=wb.getWorksheet("CAPA");if(cover)cover.getCell("B1").value="PROJEÇÃO MÊS DE "+(monthNames[month-1]||"").toUpperCase()+" / "+year;
+ const wsU=wb.getWorksheet("UNIFORMES");
+ if(wsU){clearInputs(wsU,2,1,4,wsU.rowCount);for(const x of (uniform?.items||[]).filter(x=>n(x.quantity)>0)){const r=projectionFindRow(wsU,2,x.description,4,wsU.rowCount);if(r)wsU.getCell(r,1).value=n(x.quantity);else{missing.uniform.push(x);projectionAppendReview(wsU,[1,2,3,4,5,6],[null,x.description,x.code||"",x.supplier||"",null,n(x.unitPrice)])}}}
+ const wsI=wb.getWorksheet("INSUMO");
+ if(wsI){clearInputs(wsI,1,4,6,wsI.rowCount);for(const p of utensilCatalog()){const qty=n(utensil?.quantities?.[p.id]);if(qty<=0)continue;let r=p.code?projectionFindRow(wsI,2,p.code,5,wsI.rowCount):0;if(!r)r=projectionFindRow(wsI,1,p.description,5,wsI.rowCount);if(r)wsI.getCell(r,4).value=qty;else{missing.insumo.push(p);projectionAppendReview(wsI,[1,2,3,4,5,6],[p.description||"Novo insumo",p.code||"",n(p.unitPrice),null,null,"REVISAR INCLUSÃO"])}}}
+ const wsM=wb.getWorksheet("MERCADO LIVRE");
+ if(wsM){clearInputs(wsM,1,4,4,wsM.rowCount);for(const x of (data.adminMercadoLivreItems||[]).filter(x=>n(x.quantity)>0)){const r=projectionFindRow(wsM,1,x.name,4,wsM.rowCount);if(r){wsM.getCell(r,2).value=x.url||wsM.getCell(r,2).value;wsM.getCell(r,3).value=n(x.price);wsM.getCell(r,4).value=n(x.quantity)}else{missing.mercado.push(x);projectionAppendReview(wsM,[1,2,3,4,6],[x.name||"Novo item",x.url||"",n(x.price),null,"REVISAR INCLUSÃO"])}}}
+ const wsInter=wb.getWorksheet("INTERMITENTES");
+ if(wsInter){for(let r=1;r<=wsInter.rowCount;r++){const day=Number(wsInter.getCell(r,1).value);if(Number.isInteger(day)&&day>=1&&day<=31)wsInter.getCell(r,4).value=null}for(const d of (inter?interTotals(inter).days:[]).filter(x=>n(x.qty)>0)){let r=0;for(let i=1;i<=wsInter.rowCount;i++)if(Number(wsInter.getCell(i,1).value)===Number(d.day)){r=i;break}if(r){wsInter.getCell(r,4).value=n(d.qty);if(n(d.rate)>0)wsInter.getCell(r,5).value=n(d.rate);wsInter.getCell(r,3).value=new Date(inter.year,inter.month-1,d.day)}}if(wsInter.getCell("E2"))wsInter.getCell("E2").value=(monthNames[(inter?.month||month)-1]||"")+" / "+(inter?.year||year)}
+ const expenses=(data.adminExpenses||[]).filter(x=>n(x.amount)>0);
+ const writeExpenses=(sheetName,category,descCol,priceCol,qtyCol,totalCol,startRow)=>{const ws=wb.getWorksheet(sheetName);if(!ws)return;clearInputs(ws,descCol,qtyCol,startRow,ws.rowCount);for(const x of expenses.filter(category)){const r=projectionFindRow(ws,descCol,x.description,startRow,ws.rowCount);if(r){ws.getCell(r,priceCol).value=n(x.amount);ws.getCell(r,qtyCol).value=1;if(totalCol)ws.getCell(r,totalCol).value={formula:openpyxlCol(priceCol)+r+"*"+openpyxlCol(qtyCol)+r}}else{const vals=[];vals[descCol-1]=x.description;vals[priceCol-1]=n(x.amount);vals[qtyCol-1]=1;projectionAppendReview(ws,[descCol,priceCol,qtyCol],vals)}}};
+ writeExpenses("OUTROS GASTOS",x=>!/(^|[^a-z])(ti|t\\.i\\.|manutenc)/i.test(String(x.category||"")),1,5,6,7,3);
+ writeExpenses("T.I",x=>/(^|[^a-z])ti([^a-z]|$)|tecnolog/i.test(String(x.category||"")),1,4,5,6,3);
+ const wsMaint=wb.getWorksheet("MANUTENÇÃO ");if(wsMaint){for(let r=1;r<=wsMaint.rowCount;r++)if(wsMaint.getCell(r,1).value)wsMaint.getCell(r,6).value=null;for(const x of expenses.filter(x=>/manuten/i.test(String(x.category||"")))){const r=projectionFindRow(wsMaint,1,x.description,1,wsMaint.rowCount);if(r){wsMaint.getCell(r,5).value=n(x.amount);wsMaint.getCell(r,6).value=1}else{missing.manutencao.push(x);projectionAppendReview(wsMaint,[1,5,6],[x.description,n(x.amount),null])}}}
+ return missing;
+}
+function openpyxlCol(n){let s="";while(n){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
 async function downloadProjectionExcel(){
  try{
   if(!data.adminUtensilsCatalog)await loadUtensilCatalog();
   if(!window.ExcelJS)throw new Error("Biblioteca Excel indisponível. Atualize o aplicativo.");
-  const d=projectionExportData(),wb=new ExcelJS.Workbook();wb.creator="IPM 2.0";wb.title="Projeções completas IPM";wb.created=new Date();
-  const add=(name,rows)=>{if(!rows.length)return null;const ws=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:1}]});const keys=Object.keys(rows[0]);ws.columns=keys.map(k=>({header:k,key:k,width:Math.min(36,Math.max(14,k.length+4))}));ws.addRows(rows);ws.getRow(1).height=28;ws.getRow(1).eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"172D43"}};c.font={bold:true,color:{argb:"FFFFFF"}};c.alignment={vertical:"middle",wrapText:true}});ws.autoFilter={from:{row:1,column:1},to:{row:1,column:keys.length}};ws.eachRow((row,i)=>{if(i>1&&i%2===0)row.eachCell(c=>c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"F1F5F9"}})});return ws};
-  add("Visão Geral",d.summaries);
-  for(const [name,rows] of [["Uniformes",d.uniform],["Insumos",d.utensil],["Intermitentes",d.inter],["Mercado Livre",d.mercado]])if(rows.length)add(name,rows);
-  if(!wb.worksheets.length)throw new Error("Não há itens com quantidade acima de zero para exportar.");
-  const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),file=new File([blob],"projecoes-completas-ipm.xlsx",{type:blob.type});
-  if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"Projeções completas · IPM 2.0",files:[file]});else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
- }catch(e){console.error(e);toast(e.message||"Não foi possível gerar o Excel")}
+  let template=await getStoredProjectionTemplate();
+  if(!template){toast("Na primeira utilização, selecione o modelo original Orçamento IPM.");template=await chooseProjectionTemplate();if(!template)return}
+  const wb=new ExcelJS.Workbook();await wb.xlsx.load(template);
+  const missing=projectionFillTemplateWorkbook(wb);
+  const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),file=new File([blob],"orcamento-ipm-projecoes.xlsx",{type:blob.type});
+  if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"Orçamento IPM · Projeções",files:[file]});else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+  const total=Object.values(missing).reduce((sum,arr)=>sum+arr.length,0);if(total)toast(total+" item(ns) sem correspondência foram destacados para revisão no Excel.");else toast("Excel gerado usando o modelo original.");
+ }catch(e){console.error(e);toast(e.message||"Não foi possível gerar o Excel do modelo original")}
 }
+
 function projectionOverviewReportHtml(rows){
  const d=projectionExportData(),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const table=(title,items,keys)=>'<section class="detail"><h2>'+title+'</h2>'+(items.length?'<table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join("")+'</tr></thead><tbody>'+items.map(x=>'<tr>'+keys.map(k=>'<td>'+esc(x[k]??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table>':'<p>Nenhum registro cadastrado.</p>')+'</section>';
