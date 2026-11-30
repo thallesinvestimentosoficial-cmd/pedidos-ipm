@@ -1639,3 +1639,64 @@ body{background:#e9eef2}
 
 /* Destaque moderno da necessidade de compra no lugar da lixeira */
 .count-order-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;padding:8px 10px;border:1px solid #f2d8dc;border-radius:11px;background:linear-gradient(135deg,#fff7f8 0%,#fff 100%);box-shadow:0 2px 7px #a52b3c0a}.count-order-card span{font-size:8px;line-height:1.2;font-weight:850;letter-spacing:.045em;color:#9a5962}.count-order-card strong{font-size:17px;line-height:1.05;font-weight:900;letter-spacing:-.03em;color:#bd2638;font-variant-numeric:tabular-nums}.count-order-card strong i{font-size:13px;font-style:normal;color:#9aa5b4}@media(max-width:700px){.count-order-card{padding:6px 5px;border-radius:8px;gap:3px}.count-order-card span{font-size:6.5px;letter-spacing:0}.count-order-card strong{font-size:14px}}
+
+/* IPM 2.0 · Password Security Studio */
+.password-page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.password-kicker,.password-overline{display:block;color:#7186a5;font-size:9px;font-weight:900;letter-spacing:.19em;margin-bottom:8px}
+.password-local-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #ccebdc;border-radius:99px;background:#effbf5;color:#168653;font-size:9px;font-weight:900;letter-spacing:.1em}
+.password-local-badge i,.password-live-dot{width:7px;height:7px;border-radius:50%;background:#22c77a;box-shadow:0 0 0 4px #22c77a20;display:inline-block}
+.password-studio{position:relative;isolation:isolate;overflow:hidden;max-width:1000px;border:1px solid #243c5c;border-radius:25px;padding:clamp(20px,4vw,34px);background:radial-gradient(ellipse at 88% 0%,#27527c 0,transparent 34%),linear-gradient(135deg,#101d31 0%,#172b45 54%,#102238 100%);box-shadow:0 22px 55px #14263d24;color:#f5f8ff}
+.password-studio:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(#91b4d51a 1px,transparent 1px),linear-gradient(90deg,#91b4d51a 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(120deg,#000,transparent 80%)}
+.password-studio-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:23px;border-bottom:1px solid #ffffff18}
+.password-studio-head .password-overline{color:#6fd7bd}
+.password-studio-head h3{margin:0;color:#fff;font-size:clamp(19px,3vw,25px);letter-spacing:-.04em}
+.password-studio-head p{margin:7px 0 0;color:#a9bad0;font-size:12px}
+.password-shield{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #67d9c566;border-radius:17px;background:linear-gradient(145deg,#47d8bb30,#6b9bff22);color:#7debd2;font-size:29px;box-shadow:inset 0 0 20px #57d8c51c,0 0 28px #3fd4bd18}
+.password-config-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.92fr);gap:24px;padding-top:25px}
+.password-field-label{display:block;margin-bottom:10px;color:#dce7f5;font-size:11px;font-weight:850}
+.password-length-wrap{display:flex;align-items:center;gap:12px}
+.password-length-wrap select{width:105px;min-height:44px;padding:0 12px;border:1px solid #49617e;border-radius:11px;background:#1c3451;color:#fff;font-size:16px;font-weight:800}
+.password-length-wrap span{color:#7f96b3;font-size:9px;font-weight:900;letter-spacing:.16em}
+.password-types-label{margin-top:24px}
+.password-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.password-option{position:relative;display:flex;align-items:center;gap:9px;min-width:0;padding:11px 10px;border:1px solid #ffffff19;border-radius:12px;background:#ffffff08;cursor:pointer;transition:.18s}
+.password-option:has(input:checked){border-color:#54cdb477;background:#42c9b312}
+.password-option input{position:absolute;opacity:0;pointer-events:none}
+.password-option-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px;background:#ffffff12;color:#8ce6d2;font-size:12px;font-weight:900}
+.password-option b,.password-option small{display:block;white-space:nowrap}
+.password-option b{color:#eef5ff;font-size:10px}
+.password-option small{margin-top:3px;color:#8ea3bd;font-size:9px}
+.password-option>i{width:14px;height:14px;flex:0 0 14px;margin-left:auto;border:1px solid #6e829a;border-radius:4px}
+.password-option:has(input:checked)>i{border-color:#51d4b5;background:#51d4b5;box-shadow:inset 0 0 0 3px #17364b}
+.password-generate-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;margin-top:19px;padding:15px 17px;border:0;border-radius:12px;background:linear-gradient(100deg,#35c9ad,#58dfc0);color:#092c35;font-size:11px;font-weight:950;letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 24px #3bd3b52e;transition:transform .18s,filter .18s}
+.password-generate-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.password-generate-btn span{font-size:17px}.password-generate-btn b{margin-left:auto;font-size:17px}
+.password-preview-panel{min-width:0;padding:17px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff10}
+.password-preview-top,.password-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.password-preview-top{color:#91a7c1;font-size:8px;font-weight:900;letter-spacing:.13em}
+.password-live-dot{width:6px;height:6px;margin-right:5px;color:#7be6b9;font-size:8px}
+.password-preview-top .password-live-dot{background:transparent;box-shadow:none;width:auto;height:auto}
+.password-input-wrap{display:flex;align-items:center;gap:7px;margin-top:18px;padding:10px;border:1px solid #5b7898;border-radius:12px;background:#0b192a}
+.password-input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#a6f4df;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(12px,2vw,16px);font-weight:750;letter-spacing:.035em}
+.password-input-wrap input::placeholder{color:#6e839d;font-family:inherit;font-size:11px;font-weight:500}
+.password-copy-btn{width:37px;height:37px;flex:0 0 37px;border:1px solid #ffffff24;border-radius:9px;background:#ffffff10;color:#b9d0e7;font-size:19px;cursor:pointer}
+.password-copy-btn:hover{background:#ffffff20;color:#fff}
+.password-preview-foot{margin-top:10px;color:#8ea4bd;font-size:9px}
+.password-security-panel{margin-top:19px;padding-top:17px;border-top:1px solid #ffffff19}
+.password-security-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.password-security-head .password-overline{margin:0 0 5px;color:#8ca4c0;font-size:8px}
+.password-security-head b{display:block;color:#f3f8ff;font-size:13px}
+.password-security-head>strong{color:#7de6ce;font-size:19px;font-variant-numeric:tabular-nums}
+.password-meter{height:7px;margin:12px 0 10px;overflow:hidden;border-radius:99px;background:#ffffff18}
+.password-meter>div{height:100%;width:0;border-radius:99px;background:#22c77a;box-shadow:0 0 14px currentColor;transition:width .3s ease,background .3s ease}
+.password-security-status{display:flex;align-items:flex-start;gap:9px}
+.password-security-status>span{width:8px;height:8px;flex:0 0 8px;margin-top:5px;border-radius:50%;background:#94a3b8;box-shadow:0 0 0 4px #ffffff10}
+.password-security-status p{margin:0;color:#a8bad0;font-size:10px;line-height:1.5}
+.password-privacy-note{display:flex;align-items:center;gap:10px;margin-top:17px;padding:11px;border:1px solid #ffffff14;border-radius:11px;background:#07172855}
+.password-privacy-note>span{color:#75dfc6;font-size:20px}
+.password-privacy-note p{margin:0;color:#9bb0c8;font-size:9px;line-height:1.55}
+.password-privacy-note b{color:#d8f4eb;font-size:10px}
+.password-bottom-note{display:flex;align-items:center;gap:8px;max-width:1000px;margin-top:13px;color:#718198;font-size:9px;font-weight:800;letter-spacing:.06em}
+.password-bottom-note span{color:#25a879;font-size:14px}
+@media(max-width:760px){.password-config-grid{grid-template-columns:1fr;gap:16px}.password-studio{border-radius:19px;padding:19px}.password-studio-head{padding-bottom:17px}.password-preview-panel{padding:14px}}
+@media(max-width:420px){.password-options{gap:7px}.password-option{gap:7px;padding:9px 7px}.password-option-icon{width:27px;height:27px;flex-basis:27px}.password-option b{font-size:9px}.password-option small{font-size:8px}.password-local-badge{font-size:8px;padding:8px 10px}}
