@@ -2007,3 +2007,10 @@ body{background:#e9eef2}
  .content{padding:17px 12px 30px}
 }
 @media(max-width:380px){.topbar .top-profile{max-width:40%}.topbar .top-profile .user-avatar{width:29px;height:29px;flex-basis:29px}.topbar .pagebar-title p{font-size:8px}}
+
+
+/* IPM 2.0 · O título da página aparece somente no cabeçalho azul */
+.content > .page-intro h2,
+.content > .page-intro .eyebrow,
+.content > .page-intro .password-kicker{display:none!important}
+.content > .page-intro.coca-intro{display:none!important}
