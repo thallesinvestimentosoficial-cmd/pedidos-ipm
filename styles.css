@@ -1752,3 +1752,9 @@ body{background:#e9eef2}
  #app-shell.password-mode .top-profile small{font-size:9px!important}
  #app-shell.password-mode .content{padding-top:10px!important}
 }
+
+/* Contagem regressiva de validade visual da senha */
+.password-expiry{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid #3b657d;border-radius:10px;background:linear-gradient(100deg,#102a3d,#153c4a);color:#a8c4d5}
+.password-expiry[hidden]{display:none!important}
+.password-expiry span{font-size:8px;font-weight:900;letter-spacing:.13em}
+.password-expiry b{min-width:36px;color:#72ebce;font-family:ui-monospace,monospace;font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
