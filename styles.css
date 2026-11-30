@@ -2212,3 +2212,89 @@ body{background:#e9eef2}
   #app-sidebar{position:fixed;inset:0 auto 0 0}
   #app-sidebar #side-nav{max-height:calc(100dvh - 190px)}
 }
+
+
+/* IPM 2.0 · Projeção de Água e Luz — acabamento executivo */
+.admin-inline-workspace .wl-hero{
+ position:relative;isolation:isolate;overflow:hidden;align-items:center;min-height:190px;
+ padding:clamp(22px,3.2vw,34px);
+ border:1px solid #244c68;border-radius:24px;
+ background:radial-gradient(ellipse at 88% 12%,rgba(75,220,211,.23),transparent 32%),radial-gradient(ellipse at 8% 100%,rgba(73,139,220,.2),transparent 38%),linear-gradient(125deg,#0d2036 0%,#173b56 58%,#102b43 100%);
+ box-shadow:0 18px 42px rgba(14,35,55,.16)
+}
+.admin-inline-workspace .wl-hero:after{content:"";position:absolute;z-index:-1;right:-54px;bottom:-112px;width:280px;height:280px;border:1px solid #8be5e52b;border-radius:50%;box-shadow:0 0 0 22px #8be5e510,0 0 0 46px #8be5e508}
+.admin-inline-workspace .wl-hero-eyebrow{font-size:9px;letter-spacing:2.2px}
+.admin-inline-workspace .wl-hero h2{font-size:clamp(25px,3.3vw,35px);letter-spacing:-.8px}
+.admin-inline-workspace .wl-hero p{max-width:560px;font-size:13px;color:#c2d3e1}
+.admin-inline-workspace .wl-period-chip{min-width:205px;padding:17px 19px;border-color:#8ddbe044;border-radius:17px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:inset 0 1px #ffffff18,0 10px 28px #06182a25}
+.admin-inline-workspace .wl-period-chip span{font-size:8px;letter-spacing:1.5px}
+.admin-inline-workspace .wl-period-chip b{font-size:19px;letter-spacing:-.2px}
+.admin-inline-workspace .wl-period-chip small{font-size:9px}
+.admin-inline-workspace .wl-cards-grid{gap:18px;align-items:stretch}
+.admin-inline-workspace .wl-modern-card{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+ padding:22px;border:1px solid #dce5ee;border-radius:21px;
+ background:linear-gradient(155deg,#fff 0%,#fbfdff 62%,#f3f8fb 100%);
+ box-shadow:0 9px 28px rgba(23,48,72,.065),inset 0 1px #fff;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+.admin-inline-workspace .wl-modern-card:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#22a9a7,#8bded7)}
+.admin-inline-workspace .wl-luz:before{background:linear-gradient(90deg,#d49a31,#f4d48b)}
+.admin-inline-workspace .wl-modern-card:after{content:"";position:absolute;z-index:-1;right:-52px;top:-64px;width:155px;height:155px;border-radius:50%;background:#dff5f455;filter:blur(2px)}
+.admin-inline-workspace .wl-luz:after{background:#fff0d755}
+.admin-inline-workspace .wl-card-top{align-items:center;gap:14px}
+.admin-inline-workspace .wl-card-icon{width:50px;height:50px;flex-basis:50px;border:1px solid #c8ece8;border-radius:16px;font-size:26px;box-shadow:0 5px 13px #1c9b9914}
+.admin-inline-workspace .wl-luz .wl-card-icon{border-color:#f1dfb9;box-shadow:0 5px 13px #c18c2814}
+.admin-inline-workspace .wl-kicker{font-size:8px;letter-spacing:1.7px}
+.admin-inline-workspace .wl-card-heading h3{margin:4px 0;font-size:22px;letter-spacing:-.45px}
+.admin-inline-workspace .wl-card-heading p{font-size:11px;color:#7b8da0}
+.admin-inline-workspace .wl-unit-pill{padding:7px 11px;border:1px solid #e0e9f0;border-radius:30px;background:#f2f6fa;color:#4e687e;font-size:10px;letter-spacing:.3px}
+.admin-inline-workspace .wl-consumption-panel{position:relative;margin:20px 0 16px;padding:18px 18px 16px;border:1px solid #e1ebf1;border-radius:16px;background:linear-gradient(125deg,#f0f8fa,#f7fafc)}
+.admin-inline-workspace .wl-luz .wl-consumption-panel{background:linear-gradient(125deg,#fff8eb,#fbfaf6);border-color:#f0e8d8}
+.admin-inline-workspace .wl-field-label{font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.admin-inline-workspace .wl-consumption-panel>strong{display:block;margin:8px 0 4px;color:#17344c;font-size:clamp(29px,3vw,36px);font-weight:900;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.admin-inline-workspace .wl-consumption-panel>strong small{font-size:13px;font-weight:750;letter-spacing:0;color:#698297}
+.admin-inline-workspace .wl-reading-info{font-size:10px;color:#8193a3}
+.admin-inline-workspace .wl-tariff-field{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0 15px;border-bottom:1px solid #e9eef3}
+.admin-inline-workspace .wl-tariff-field>span b{display:block;color:#30495f;font-size:12px;font-weight:850}
+.admin-inline-workspace .wl-tariff-field>span small{display:block;margin-top:4px;color:#8a99a8;font-size:9px}
+.admin-inline-workspace .wl-input-wrap{flex:0 0 150px;min-width:0;min-height:44px;padding:0 12px;border:1px solid #dce6ee;border-radius:12px;background:#fff;box-shadow:0 2px 7px #1a38500a}
+.admin-inline-workspace .wl-input-wrap:focus-within{border-color:#39aaa9;box-shadow:0 0 0 3px #39aaa91a}
+.admin-inline-workspace .wl-input-wrap input{min-width:0;font-size:14px;font-weight:800;color:#1d354b}
+.admin-inline-workspace .wl-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+.admin-inline-workspace .wl-card-footer span{font-size:10px;color:#8292a1;font-weight:700}
+.admin-inline-workspace .wl-card-footer strong{font-size:20px;color:#17364e;font-weight:900;font-variant-numeric:tabular-nums}
+.admin-inline-workspace .wl-luz .wl-card-footer strong{color:#94671d}
+.admin-inline-workspace .wl-total-panel{position:relative;overflow:hidden;gap:18px;margin-top:19px;padding:23px 26px;border:1px solid #1d536e;border-radius:21px;background:radial-gradient(circle at 92% 0%,#2d718044,transparent 32%),linear-gradient(110deg,#10263d,#17445d);box-shadow:0 14px 30px #102b431f}
+.admin-inline-workspace .wl-total-panel:after{content:"";position:absolute;right:-30px;bottom:-115px;width:220px;height:220px;border:1px solid #8be8df35;border-radius:50%;box-shadow:0 0 0 20px #8be8df0b,0 0 0 42px #8be8df08}
+.admin-inline-workspace .wl-total-icon{position:relative;z-index:1;flex-basis:52px;height:52px;border:1px solid #63d9c444;background:#5bd7c51b;border-radius:16px}
+.admin-inline-workspace .wl-total-copy,.admin-inline-workspace .wl-total-panel>strong{position:relative;z-index:1}
+.admin-inline-workspace .wl-total-copy>span{font-size:9px;letter-spacing:1.8px}
+.admin-inline-workspace .wl-total-copy h3{font-size:18px;letter-spacing:-.2px}
+.admin-inline-workspace .wl-total-panel>strong{font-size:clamp(25px,3.5vw,34px);letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.admin-inline-workspace .wl-footnote{align-items:center;margin:17px 4px 4px;padding:12px 15px;border:1px solid #e4ebf1;border-radius:13px;background:#f8fafc}
+.admin-inline-workspace .wl-footnote>span{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#e6f4f3;color:#258f8b;font-size:13px}
+.admin-inline-workspace .wl-footnote p{color:#758698;font-size:10px;line-height:1.55}
+@media(hover:hover){.admin-inline-workspace .wl-modern-card:hover{transform:translateY(-3px);border-color:#cbdce7;box-shadow:0 16px 34px #17344c12}}
+@media(max-width:650px){
+ .admin-inline-workspace .wl-hero{padding:19px;border-radius:19px}
+ .admin-inline-workspace .wl-hero h2{font-size:24px}
+ .admin-inline-workspace .wl-hero p{font-size:11px}
+ .admin-inline-workspace .wl-period-chip{min-width:0;padding:12px 14px;border-radius:13px}
+ .admin-inline-workspace .wl-period-chip b{font-size:16px}
+ .admin-inline-workspace .wl-cards-grid{grid-template-columns:1fr;gap:12px}
+ .admin-inline-workspace .wl-modern-card{padding:17px;border-radius:17px}
+ .admin-inline-workspace .wl-card-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px}
+ .admin-inline-workspace .wl-card-heading h3{font-size:19px}
+ .admin-inline-workspace .wl-consumption-panel{margin:15px 0 12px;padding:15px}
+ .admin-inline-workspace .wl-consumption-panel>strong{font-size:30px}
+ .admin-inline-workspace .wl-tariff-field{align-items:flex-start;flex-direction:column;gap:9px}
+ .admin-inline-workspace .wl-input-wrap{flex:0 0 auto;width:100%}
+ .admin-inline-workspace .wl-card-footer strong{font-size:19px}
+ .admin-inline-workspace .wl-total-panel{gap:12px;padding:17px;border-radius:17px}
+ .admin-inline-workspace .wl-total-icon{flex-basis:42px;height:42px}
+ .admin-inline-workspace .wl-total-copy h3{font-size:14px}
+ .admin-inline-workspace .wl-total-panel>strong{font-size:21px}
+ .admin-inline-workspace .wl-footnote{align-items:flex-start;padding:11px}
+}
+@media(prefers-reduced-motion:reduce){.admin-inline-workspace .wl-modern-card{transition:none}}
