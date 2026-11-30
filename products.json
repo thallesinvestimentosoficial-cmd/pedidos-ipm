@@ -144,7 +144,8 @@
     "category": "hortifruti",
     "name": "ALFACE AMERICANA EM TIRAS",
     "mtc": 19.27,
-    "unit": "un"
+    "unit": "un",
+    "masterCode": "063"
   },
   {
     "id": "ipm-hortifruti-banana",
@@ -158,21 +159,24 @@
     "category": "hortifruti",
     "name": "CEBOLA RESFRIADA",
     "mtc": 1.65,
-    "unit": "un"
+    "unit": "un",
+    "masterCode": "062"
   },
   {
     "id": "ipm-hortifruti-tomate",
     "category": "hortifruti",
     "name": "TOMATE",
     "mtc": 45.21,
-    "unit": "un"
+    "unit": "un",
+    "masterCode": "061"
   },
   {
     "id": "ipm-hortifruti-tomate-sweet-grape",
     "category": "hortifruti",
     "name": "TOMATE SWEET GRAPE",
     "mtc": 22.48,
-    "unit": "un"
+    "unit": "un",
+    "masterCode": "633"
   },
   {
     "id": "ipm-cart3-4in1-lam-ched-nifico-3000un",
@@ -380,7 +384,8 @@
     "name": "COPO 200 ML MCCAFE",
     "mtc": 11.12,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "masterCode": "129"
   },
   {
     "id": "ipm-aereo-copo-21oz-br-1320un-cx",
@@ -396,7 +401,8 @@
     "name": "COPO 300 ML MCCAFE",
     "mtc": 3.3,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "masterCode": "132"
   },
   {
     "id": "ipm-aereo-copo-cafe-110ml-1000un",
@@ -516,7 +522,8 @@
     "name": "EMB CHICKEN CRISPY DELUXE",
     "mtc": 39.09,
     "unit": "un",
-    "otherCart": "aereo"
+    "otherCart": "aereo",
+    "masterCode": "1579"
   },
   {
     "id": "ipm-aereo-emb-duplo-quarteirao-c-600und",
@@ -708,7 +715,8 @@
     "name": "GUARDANAPO CASQUINHA",
     "mtc": 393.66,
     "unit": "un",
-    "otherCart": "cart3"
+    "otherCart": "cart3",
+    "masterCode": "720"
   },
   {
     "id": "ipm-cart3-guardanapo-embalado-40x15",
@@ -916,7 +924,8 @@
     "name": "MOLHO NUGGETS BARBECUE",
     "mtc": 25.98,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "masterCode": "1151"
   },
   {
     "id": "ipm-cart2-molho-nuggets-caipira",
@@ -924,7 +933,8 @@
     "name": "MOLHO NUGGETS CAIPIRA",
     "mtc": 6.31,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "masterCode": "1150"
   },
   {
     "id": "ipm-cart2-molho-nuggets-ranch",
@@ -940,7 +950,8 @@
     "name": "MOLHO NUGGETS SWEET SOUR",
     "mtc": 5.54,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "masterCode": "1153"
   },
   {
     "id": "ipm-cart2-molho-pat-caesar-180u-18g",
@@ -948,7 +959,8 @@
     "name": "MOLHO PAT CAESAR 180U/18G",
     "mtc": 6.99,
     "unit": "un",
-    "otherCart": "cart2"
+    "otherCart": "cart2",
+    "masterCode": "420"
   },
   {
     "id": "ipm-cart2-mostarda-bag-2x6-kg",
