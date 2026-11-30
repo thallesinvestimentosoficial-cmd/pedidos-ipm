@@ -2565,3 +2565,6 @@ body{background:#e9eef2}
 @media screen and (min-width:701px){
  .primary-day-weekday{display:none}
 }
+
+.wl-readonly-note{display:flex;flex-direction:column;gap:5px;margin:12px 0 14px;padding:13px 15px;border:1px solid #cfe2f2;border-radius:12px;background:#f1f7fc;color:#24445e}
+.wl-readonly-note strong{font-size:13px}.wl-readonly-note span{font-size:12px;color:#61778b;line-height:1.45}
