@@ -578,6 +578,47 @@ function wireExpenseProjection(){
 function consumptionPlaceholderPage(){
  return adminShell('<div class="page-intro"><div><span class="eyebrow">GESTÃO ADMINISTRATIVA</span><h2>Consumo</h2><p>Área preparada para cadastrar e acompanhar os itens de consumo do restaurante.</p></div></div><section class="card admin-module-placeholder"><div class="admin-placeholder-icon">↗</div><h3>Lista de consumo pendente</h3><p>Assim que você enviar a lista de itens, vou organizar os campos, os cálculos e os indicadores desta área.</p><span class="pill blue">Aguardando lista</span></section>');
 }
+function ensureInitialEquipmentList(){
+ if(data.equipmentInitialListV1)return;
+ data.equipmentReports??=[];
+ const initial=[
+  ["Máquina de suco","Equipamentos","Não está refrigerando, permanecendo quente."],
+  ["Máquina de sorvete – Loja","Equipamentos","Um dos lados do reservatório não está gelando."],
+  ["Máquina de sorvete – Quiosque Pátio Mix","Quiosque Pátio Mix","Equipamento parado devido à rodinha quebrada."],
+  ["Máquina de sorvete – Quiosque Centro","Quiosque Centro","Funcionando apenas um lado. O outro apresenta problema na caixa de redução. Estamos vendendo apenas baunilha."],
+  ["Cubas de batata","Cozinha","Duas cubas não ligam e não apresentam sinal no painel. Estamos trabalhando com apenas uma cuba."],
+  ["Cubas de frango","Cozinha","Quatro cubas com problemas: uma sem resistência, uma com defeito no High Limit e duas sem sinal no painel. Apenas duas estão funcionando."],
+  ["Ar-condicionado da cozinha","Cozinha","Não está funcionando."],
+  ["Ar-condicionado do salão","Salão","Funcionando, mas sem vazão adequada de ar."],
+  ["Máquina de gelo","Equipamentos","Não está produzindo gelo."],
+  ["Chapa","Cozinha","Um platen apresentando erro no motor."],
+  ["LEDs do quiosque","Quiosques","Piscando devido a possível problema na fonte."],
+  ["Refletor dos banners","Comunicação visual","Um refletor queimado."],
+  ["Refletores da pista do Drive-Thru","Drive-Thru","Três refletores queimados."],
+  ["Torre de refrigerantes","Bebidas","Fanta Laranja e Coca-Cola Zero não estão funcionando."],
+  ["Forro do Place","Conservação e infraestrutura","Substituir 10 forros."],
+  ["Forro do salão","Conservação e infraestrutura","Substituir três forros."],
+  ["Ralos","Conservação e infraestrutura","Realizar a troca de todos os ralos da unidade."],
+  ["Tampa de bueiro","Área externa","Substituir uma tampa."],
+  ["Mictórios","Banheiros","Desentupir um mictório."],
+  ["DML","DML","Corrigir infiltração na área do mop."],
+  ["Pisos externos","Área externa","Substituir três pisos quebrados."],
+  ["Casa de CO₂","Área externa","Finalizar a construção."],
+  ["Sala de resíduos","Área de resíduos","Finalizar a construção."],
+  ["Sala de lixo","Área de resíduos","Trocar a fechadura e refazer o sistema de trancamento."],
+  ["Passagem dos cabos dos dois links","Infraestrutura de rede","Refazer o aterramento e corrigir a exposição dos cabos."],
+  ["Mop da preparação","Preparação","Refazer o ralo."]
+ ];
+ const stamp=new Date().toISOString();
+ const existing=new Set(data.equipmentReports.map(x=>(String(x.equipment||"").trim().toLowerCase()+"|"+String(x.sector||"").trim().toLowerCase())));
+ initial.forEach(([equipment,sector,problem],index)=>{
+  const key=equipment.trim().toLowerCase()+"|"+sector.trim().toLowerCase();
+  if(existing.has(key))return;
+  data.equipmentReports.push({id:"equip-initial-v1-"+(index+1),equipment,sector,problem,part:"A definir",dueDate:"",notified:false,createdAt:stamp,status:"open"});
+ });
+ data.equipmentInitialListV1=true;
+ save();
+}
 function equipmentReportPage(){
  data.equipmentReports??=[];
  const rows=[...data.equipmentReports].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
@@ -971,6 +1012,7 @@ async function startApp(){
  data={...defaults,...(readLocal("pedidos-ipm",defaults)||{})};
  data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
  data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
+ ensureInitialEquipmentList();
  products=readLocal("pedidos-ipm-products",[]);
  if(!Array.isArray(products))products=[];
  cloudReady=false;
@@ -989,6 +1031,7 @@ async function startApp(){
     data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
     data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
     data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
+    ensureInitialEquipmentList();
     products=mergeProducts(base,remote.products);
     cloudUpdatedAt=rows[0].updated_at;
    }else{
@@ -1024,7 +1067,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.136";
+const APP_VERSION="2.0.140";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
