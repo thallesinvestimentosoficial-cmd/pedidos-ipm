@@ -1,4 +1,4 @@
-const CACHE='pedidos-ipm-v147';
+const CACHE='pedidos-ipm-v148';
 const ASSETS=['./','./index.html','./styles.css','./auth.js','./app.js','./products.json','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 const NETWORK_FIRST=['./','./index.html','./styles.css','./auth.js','./app.js','./products.json','./manifest.webmanifest'];
 
