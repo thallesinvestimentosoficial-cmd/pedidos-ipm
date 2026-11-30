@@ -1154,7 +1154,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.149";
+const APP_VERSION="2.0.150";;
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
@@ -1163,26 +1163,36 @@ let manualUpdateRequested=false;
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;});
 window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;const state=$("#about-install-state");if(state)state.textContent="IPM instalado com sucesso neste dispositivo.";const btn=$("#about-install-app");if(btn)btn.textContent="Aplicativo instalado";});
 function isAppInstalled(){return window.matchMedia?.("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+function getInstallInstructions(){
+ const ua=navigator.userAgent||"";
+ const platform=navigator.platform||"";
+ const isIOS=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ const isAndroid=/android/i.test(ua);
+ const isSamsung=/SamsungBrowser/i.test(ua);
+ const isEdge=/EdgA?|EdgiOS|Edg\//i.test(ua);
+ const isFirefox=/Firefox|FxiOS/i.test(ua);
+ const isChrome=/CriOS|Chrome/i.test(ua)&&!/Edg|OPR|SamsungBrowser/i.test(ua);
+ const isSafari=/Safari/i.test(ua)&&!/Chrome|CriOS|Edg|OPR|SamsungBrowser|FxiOS/i.test(ua);
+ if(isIOS)return {text:"iPhone/iPad: no Safari, toque em Compartilhar (quadrado com seta para cima) e escolha “Adicionar à Tela de Início”. Em outros navegadores iOS, use a opção de compartilhar/abrir no Safari quando disponível.",toast:"iPhone/iPad: Safari > Compartilhar > Adicionar à Tela de Início."};
+ if(isSamsung)return {text:"Samsung Internet: abra o menu ☰, toque em “Adicionar página a” e escolha “Tela inicial”. Se aparecer “Instalar aplicativo”, essa opção também funciona.",toast:"Samsung Internet: Menu ☰ > Adicionar página a > Tela inicial."};
+ if(isEdge)return {text:"Microsoft Edge: abra o menu ⋯ e procure “Aplicativos” > “Instalar este site como aplicativo” ou “Adicionar à tela inicial”, conforme o dispositivo.",toast:"Edge: menu ⋯ > Aplicativos > Instalar este site como aplicativo."};
+ if(isFirefox)return {text:"Firefox: abra o menu ⋮ e escolha “Instalar” ou “Adicionar à tela inicial”, se essa opção estiver disponível para este dispositivo.",toast:"Firefox: menu ⋮ > Instalar ou Adicionar à tela inicial."};
+ if(isChrome&&isAndroid)return {text:"Google Chrome: abra o menu ⋮ e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.",toast:"Chrome: menu ⋮ > Instalar aplicativo ou Adicionar à tela inicial."};
+ if(isChrome)return {text:"Chrome no computador: clique no ícone de instalação na barra de endereço ou abra o menu ⋮ e escolha “Instalar IPM 2.0”.",toast:"Chrome: ícone de instalação na barra de endereço ou menu ⋮."};
+ if(isSafari&&/Macintosh|MacIntel|MacPPC|Mac68K/i.test(platform+" "+ua))return {text:"Safari no Mac: na barra de menus, escolha Arquivo > Adicionar ao Dock, se disponível nesta versão do Safari.",toast:"Safari no Mac: Arquivo > Adicionar ao Dock."};
+ if(isAndroid)return {text:"Android: abra o menu do navegador (⋮ ou ☰) e procure “Instalar aplicativo”, “Instalar” ou “Adicionar à tela inicial”. O nome pode variar conforme o navegador.",toast:"Abra o menu do navegador e procure Instalar ou Adicionar à tela inicial."};
+ return {text:"Computador: procure o ícone de instalação na barra de endereço ou abra o menu principal do navegador e escolha “Instalar aplicativo” ou “Instalar este site como aplicativo”. Se não houver essa opção, esse navegador pode não oferecer instalação de PWA.",toast:"Procure Instalar aplicativo no menu ou na barra de endereço do navegador."};
+}
 async function installIPMApp(){
  const state=$("#about-install-state");
  if(isAppInstalled()){if(state)state.textContent="O IPM já está instalado neste dispositivo.";toast("O IPM 2.0 já está instalado.");return;}
- if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(state)state.textContent=choice?.outcome==="accepted"?"Instalação confirmada.":"Instalação não concluída. Você pode tentar novamente.";return;}
- const ua=navigator.userAgent||"";
- const ios=/iphone|ipad|ipod/i.test(ua);
- const samsung=/SamsungBrowser/i.test(ua);
- const android=/android/i.test(ua);
- if(samsung){
-  if(state)state.textContent="Samsung Internet: abra o menu ☰ na parte inferior, toque em “Adicionar página a” e escolha “Tela inicial”. Se aparecer “Instalar aplicativo”, você também pode escolher essa opção.";
-  toast("Samsung Internet: Menu ☰ > Adicionar página a > Tela inicial.");
-  return;
+ if(deferredInstallPrompt){
+  try{deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(state)state.textContent=choice?.outcome==="accepted"?"Instalação confirmada.":getInstallInstructions().text;return;}
+  catch(error){console.warn("Prompt de instalação indisponível:",error);deferredInstallPrompt=null;}
  }
- if(ios){
-  if(state)state.textContent="No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.";
-  toast("Safari: Compartilhar > Adicionar à Tela de Início.");
-  return;
- }
- if(state)state.textContent=android?"Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.":"Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.";
- toast("Use o menu do navegador para instalar o IPM.");
+ const instructions=getInstallInstructions();
+ if(state)state.textContent=instructions.text;
+ toast(instructions.toast);
 }
 function showAppUpdate(){const tag=$("#app-update-tag"),badge=$("#app-version-badge");if(tag)tag.hidden=false;if(badge){badge.classList.add("has-update");badge.title="Nova versão disponível. Toque para verificar ou aplicar manualmente.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}}
 function setAppVersionChecking(active){const badge=$("#app-version-badge");if(!badge)return;badge.classList.toggle("is-checking",active);badge.setAttribute("aria-busy",active?"true":"false");badge.disabled=active;badge.title=active?"Verificando atualizações manualmente...":badge.classList.contains("has-update")?"Nova atualização disponível. Toque para aplicar.":"Toque para verificar atualizações manualmente.";}
