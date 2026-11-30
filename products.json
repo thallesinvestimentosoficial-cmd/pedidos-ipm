@@ -20,7 +20,7 @@
     "category": "coca_cola",
     "name": "FANTA GUARANA",
     "mtc": 4.61,
-    "unit": "un",
+    "unit": "lt",
     "masterCode": "1467"
   },
   {
@@ -28,7 +28,7 @@
     "category": "coca_cola",
     "name": "MIX COCA COLA",
     "mtc": 31.32,
-    "unit": "un",
+    "unit": "lt",
     "masterCode": "878"
   },
   {
@@ -36,7 +36,7 @@
     "category": "coca_cola",
     "name": "MIX COCA COLA ZERO",
     "mtc": 6.45,
-    "unit": "un",
+    "unit": "lt",
     "masterCode": "108"
   },
   {
@@ -44,7 +44,7 @@
     "category": "coca_cola",
     "name": "MIX FANTA",
     "mtc": 6.16,
-    "unit": "un",
+    "unit": "lt",
     "masterCode": "840"
   },
   {
@@ -52,7 +52,7 @@
     "category": "coca_cola",
     "name": "SPRITE ZERO MB",
     "mtc": 7.44,
-    "unit": "un",
+    "unit": "lt",
     "masterCode": "1175"
   },
   {
@@ -66,42 +66,42 @@
     "id": "ipm-congelados-carne-mcchicken",
     "category": "congelados",
     "name": "CARNE MCCHICKEN",
-    "mtc": null,
+    "mtc": 124.41,
     "unit": "un"
   },
   {
     "id": "ipm-congelados-carne-mcnuggets-brf",
     "category": "congelados",
     "name": "CARNE MCNUGGETS BRF",
-    "mtc": null,
+    "mtc": 956.15,
     "unit": "un"
   },
   {
     "id": "ipm-congelados-carne-quart-4-1-13-61kg",
     "category": "congelados",
     "name": "CARNE QUART 4.1 - 13,61KG",
-    "mtc": null,
+    "mtc": 641.14,
     "unit": "un"
   },
   {
     "id": "ipm-congelados-carne-reg-10-1-17-24kg",
     "category": "congelados",
     "name": "CARNE REG 10.1 - 17,24KG",
-    "mtc": null,
+    "mtc": 1021.85,
     "unit": "un"
   },
   {
     "id": "ipm-congelados-carne-value-chicken-224un",
     "category": "congelados",
     "name": "CARNE VALUE CHICKEN 224UN",
-    "mtc": null,
+    "mtc": 101.59,
     "unit": "un"
   },
   {
     "id": "ipm-congelados-chester-75un",
     "category": "congelados",
     "name": "CHESTER 75UN",
-    "mtc": null,
+    "mtc": 0,
     "unit": "un"
   },
   {
@@ -115,7 +115,7 @@
     "id": "ipm-congelados-mini-pao-de-queijo-cong-13g",
     "category": "congelados",
     "name": "MINI PAO DE QUEIJO CONG 13G",
-    "mtc": null,
+    "mtc": 6.75,
     "unit": "un"
   },
   {
@@ -144,7 +144,7 @@
     "category": "hortifruti",
     "name": "ALFACE AMERICANA EM TIRAS",
     "mtc": 19.27,
-    "unit": "un",
+    "unit": "kg",
     "masterCode": "063"
   },
   {
@@ -152,14 +152,14 @@
     "category": "hortifruti",
     "name": "BANANA",
     "mtc": 0,
-    "unit": "un"
+    "unit": "kg"
   },
   {
     "id": "ipm-hortifruti-cebola-resfriada",
     "category": "hortifruti",
     "name": "CEBOLA RESFRIADA",
     "mtc": 1.65,
-    "unit": "un",
+    "unit": "kg",
     "masterCode": "062"
   },
   {
@@ -167,7 +167,7 @@
     "category": "hortifruti",
     "name": "TOMATE",
     "mtc": 45.21,
-    "unit": "un",
+    "unit": "kg",
     "masterCode": "061"
   },
   {
@@ -175,7 +175,7 @@
     "category": "hortifruti",
     "name": "TOMATE SWEET GRAPE",
     "mtc": 22.48,
-    "unit": "un",
+    "unit": "kg",
     "masterCode": "633"
   },
   {
@@ -1372,14 +1372,14 @@
     "id": "ipm-resfriados-beb-lactea-baunilha-past",
     "category": "resfriados",
     "name": "BEB LACTEA BAUNILHA PAST.",
-    "mtc": null,
+    "mtc": 98.93,
     "unit": "L"
   },
   {
     "id": "ipm-resfriados-beb-lactea-chocolate-past",
     "category": "resfriados",
     "name": "BEB LACTEA CHOCOLATE PAST.",
-    "mtc": null,
+    "mtc": 1.91,
     "unit": "L"
   },
   {
@@ -1407,28 +1407,28 @@
     "id": "ipm-resfriados-conc-suco-laranja-del-val-4l",
     "category": "resfriados",
     "name": "CONC SUCO LARANJA DEL VAL 4L",
-    "mtc": null,
-    "unit": "BG"
+    "mtc": 0.62,
+    "unit": "lt"
   },
   {
     "id": "ipm-resfriados-conc-suco-uva-del-valle-4x4l",
     "category": "resfriados",
     "name": "CONC SUCO UVA DEL VALLE 4X4L",
-    "mtc": null,
-    "unit": "BG"
+    "mtc": 1.44,
+    "unit": "lt"
   },
   {
     "id": "ipm-resfriados-del-valle-pink-lemonade-4l",
     "category": "resfriados",
     "name": "DEL VALLE PINK LEMONADE 4L",
     "mtc": null,
-    "unit": "L"
+    "unit": "lt"
   },
   {
     "id": "ipm-resfriados-gota-choc-leite-kop-2bags-3kg",
     "category": "resfriados",
     "name": "GOTA CHOC LEITE/KOP/2BAGS/3KG",
-    "mtc": null,
+    "mtc": 0.58,
     "unit": "kg"
   },
   {
@@ -1442,7 +1442,7 @@
     "id": "ipm-resfriados-mms-choco-ao-leite-12x18x40g",
     "category": "resfriados",
     "name": "MMS CHOCO AO LEITE 12X18X40G",
-    "mtc": null,
+    "mtc": 13.24,
     "unit": "un"
   },
   {
@@ -1470,7 +1470,7 @@
     "id": "ipm-resfriados-queijo-fatiado",
     "category": "resfriados",
     "name": "QUEIJO FATIADO",
-    "mtc": null,
+    "mtc": 1014.47,
     "unit": "un"
   },
   {
