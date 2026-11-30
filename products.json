@@ -1467,5 +1467,13 @@
     "name": "SUCO DE UVA TETRA 27X200ML",
     "mtc": 37.63,
     "unit": "un"
+  },
+  {
+    "id": "ipm-smart-batata-mcfritas-master-036",
+    "category": "smart",
+    "name": "BATATA (McFritas)",
+    "mtc": 186.07,
+    "unit": "kg",
+    "masterCode": "036"
   }
 ]
