@@ -59,11 +59,14 @@ async function printReportPdf(html,filename){
   preview=window.open("","_blank");
   if(!preview){toast("Permita pop-ups para abrir a impressão.");return}
   preview.document.open();
-  const withBack=html.replace("</head>",'<style>.ipm-pdf-toolbar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.ipm-pdf-toolbar button{border:0;border-radius:9px;padding:11px 16px;font-weight:800;cursor:pointer}.ipm-pdf-back{background:#e8edf4;color:#26364a}@media print{.ipm-pdf-toolbar{display:none!important}}</style></head>').replace("<body>",'<body><nav class="ipm-pdf-toolbar"><button class="ipm-pdf-back" onclick="if(history.length>1){history.back()}else{window.close();setTimeout(()=>{if(!window.closed)location.href=\'./\'},250)}">← Voltar / Fechar</button></nav>');
-  preview.document.write(withBack.replace("</head>",'<style>@page{size:A4 portrait;margin:5mm}html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important}.sheet{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:10px!important;box-sizing:border-box!important}.summary-grid{width:100%!important;table-layout:fixed!important}.summary-grid td{width:50%!important}.combined-log{width:100%!important;max-width:100%!important}.combined-log table{width:100%!important;table-layout:fixed!important}*{box-sizing:border-box!important}@media print{.sheet{padding:0!important}.combined-log thead{display:table-header-group}.combined-log tr{break-inside:avoid;page-break-inside:avoid}}</style></head>'));
+  const backToolbar='<nav class="ipm-pdf-toolbar" aria-label="Navegação do relatório"><button class="ipm-pdf-back" type="button" onclick="if(window.opener&&!window.opener.closed){window.opener.focus();window.close();setTimeout(()=>{if(!window.closed)location.href=\'./\'},250)}else if(history.length>1){history.back()}else{location.href=\'./\'}">← Voltar para Água e Luz</button><button class="ipm-pdf-print" type="button" onclick="window.print()">Imprimir / Salvar PDF</button></nav>';
+  const toolbarStyle='<style>.ipm-pdf-toolbar{position:sticky;top:0;z-index:99999;max-width:1100px;margin:0 auto 14px;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;background:#f1f5f9}.ipm-pdf-toolbar button{border:0;border-radius:10px;padding:12px 17px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(20,40,60,.10)}.ipm-pdf-back{background:#e3eaf1;color:#263b50}.ipm-pdf-print{background:#172d45;color:#fff}@media print{.ipm-pdf-toolbar{display:none!important}}</style>';
+  let page=html.replace("</head>",toolbarStyle+"</head>");
+  page=page.replace(/<body([^>]*)>/i,match=>match+backToolbar);
+  preview.document.write(page);
   preview.document.close();
   preview.focus();
-  const doPrint=()=>{try{preview.focus();preview.print()}catch(error){console.error("Falha ao abrir impressão:",error)}};
+  const doPrint=()=>{try{preview.focus();preview.print()}catch(error){console.error("Falha ao abrir a impressão:",error)}};
   if(preview.document.readyState==="complete")setTimeout(doPrint,150);
   else preview.addEventListener("load",()=>setTimeout(doPrint,150),{once:true});
  }catch(e){if(preview&&!preview.closed)preview.close();toast(e.message||"Não foi possível abrir a impressão.")}
