@@ -9,6 +9,7 @@
     return String(name || "IP").trim().split(/\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase();
   }
   function showLogin(message = "") {
+    window.IPM_STARTUP?.hide();
     document.getElementById("forced-password-reset")?.remove();
     $("#login-screen").hidden = false;
     $("#app-shell").hidden = true;
@@ -46,6 +47,7 @@
     if (topName) topName.textContent = displayName;
     if (topRole) topRole.textContent = displayRole;
     document.dispatchEvent(new CustomEvent("ipm:authenticated"));
+    window.IPM_STARTUP?.welcome(displayName);
   }
   function continueAfterLogin(profile) {
     if (profile.force_password_reset) return showForcedPasswordReset(profile);
@@ -120,6 +122,7 @@
   async function restore() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return showLogin();
+    window.IPM_STARTUP?.loading("Restaurando sessão segura...");
     try {
       session = JSON.parse(raw);
       if (!session.access_token) throw new Error("Sessão expirada. Entre novamente.");
@@ -135,7 +138,9 @@
     e.preventDefault();
     const button = $("#login-submit");
     button.disabled = true;
-    button.textContent = "Entrando...";
+    button.classList.add("is-loading");
+    button.textContent = "Autenticando...";
+    window.IPM_STARTUP?.loading("Autenticando acesso...");
     $("#login-error").textContent = "";
     try {
       await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value, $("#keep-connected").checked);
@@ -143,6 +148,7 @@
       showLogin(e.message || "Não foi possível entrar.");
     } finally {
       button.disabled = false;
+      button.classList.remove("is-loading");
       button.textContent = "Entrar";
     }
   });
