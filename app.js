@@ -236,7 +236,7 @@ async function downloadProjectionExcel(){
 
 function projectionOverviewReportHtml(rows){
  const d=projectionExportData(),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- const table=(title,items,keys)=>'<section class="detail"><h2>'+title+'</h2>'+(items.length?'<table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join("")+'</tr></thead><tbody>'+items.map(x=>'<tr>'+keys.map(k=>'<td>'+esc(x[k]??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table>':'<p>Nenhum registro cadastrado.</p>')+'</section>';
+ const table=(title,items,keys)=>{items=Array.isArray(items)?items:[];return '<section class="detail"><h2>'+title+'</h2>'+(items.length?'<table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join("")+'</tr></thead><tbody>'+items.map(x=>'<tr>'+keys.map(k=>'<td>'+esc(x[k]??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table>':'<p>Nenhum registro cadastrado.</p>')+'</section>'};
  const css='*{box-sizing:border-box}body{font:11px Arial;color:#19283e;margin:0;padding:20px;background:#eef2f6}.sheet{background:white;padding:26px;max-width:1100px;margin:auto}.head{display:flex;justify-content:space-between;border-bottom:3px solid #d92732;padding-bottom:16px}.head h1{margin:5px 0;font-size:25px}.brand{background:#172d43;color:white;padding:13px 17px;border-radius:12px;font-weight:900}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:18px 0}.metric{padding:12px;background:#f2f5f8;border:1px solid #e0e7ef;border-radius:10px;break-inside:avoid}.metric b{display:block;font-size:18px;margin:6px 0}.detail{margin:22px 0}.detail h2{font-size:16px;border-left:4px solid #d92732;padding-left:9px}.detail table{width:100%;border-collapse:collapse}.detail th{background:#172d43;color:white;text-align:left;padding:7px;font-size:9px}.detail td{padding:6px;border-bottom:1px solid #e1e7ed;font-size:9px;overflow-wrap:anywhere}.detail tr:nth-child(even){background:#f4f6f8}@page{size:A4 landscape;margin:9mm}@media print{body{padding:0;background:white}.sheet{padding:0;max-width:none}}';
  const cards=rows.map(x=>'<article class="metric"><small>'+esc(x.name)+'</small><b>'+esc(x.value)+'</b><span>'+esc(x.detail)+' · '+esc(x.status)+'</span></article>').join("");
  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Projeções completas IPM</title><style>'+css+'</style></head><body><main class="sheet"><header class="head"><div><small>RESTAURANTE IPM · GESTÃO ADMINISTRATIVA</small><h1>Relatório completo de projeções</h1><span>Emitido em '+new Date().toLocaleString("pt-BR")+'</span></div><div class="brand">IPM 2.0</div></header><section><h2>Visão geral</h2><div class="summary">'+cards+'</div></section>'+
@@ -251,9 +251,23 @@ function projectionOverviewReportHtml(rows){
  '</main></body></html>';
 }
 
+
+function printProjectionOverviewReport(reportPromise){
+ let preview=null;
+ try{
+  preview=window.open("","_blank");
+  if(!preview){toast("Permita pop-ups para abrir o PDF. No iPhone, autorize a abertura desta janela.");return}
+  preview.document.open();preview.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Preparando PDF IPM</title></head><body style='font:16px Arial;padding:30px'>Preparando relatório PDF...</body></html>");preview.document.close();
+  Promise.resolve(reportPromise()).then(html=>{
+   if(!preview||preview.closed)return;
+   preview.document.open();preview.document.write(html);preview.document.close();
+   preview.focus();setTimeout(()=>{try{preview.focus();preview.print()}catch(e){console.error(e);toast("Não foi possível abrir a impressão.")}},500);
+  }).catch(e=>{console.error(e);if(preview&&!preview.closed)preview.close();toast(e.message||"Não foi possível montar o relatório PDF.")});
+ }catch(e){if(preview&&!preview.closed)preview.close();toast(e.message||"Não foi possível abrir o relatório PDF.")}
+}
 function wireProjectionOverview(){
  const report=async()=>{if(!data.adminUtensilsCatalog)await loadUtensilCatalog();return projectionOverviewReportHtml(projectionOverviewRows())};
- $("#projection-overview-print")?.addEventListener("click",async()=>printReportPdf(await report(),"projecoes-completas-ipm.pdf"));
+ $("#projection-overview-print")?.addEventListener("click",()=>printProjectionOverviewReport(report));
  $("#projection-overview-share")?.addEventListener("click",async()=>shareReportPdf(await report(),"projecoes-completas-ipm.pdf","Projeções completas · IPM 2.0","Relatório consolidado com detalhamento de todos os itens e períodos cadastrados."));
  $("#projection-overview-excel")?.addEventListener("click",downloadProjectionExcel);
  document.querySelectorAll("[data-projection-open]").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.projectionOpen;render()}));
