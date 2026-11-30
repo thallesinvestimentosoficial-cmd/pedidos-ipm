@@ -578,7 +578,7 @@ function consumptionPlaceholderPage(){
 function equipmentReportPage(){
  data.equipmentReports??=[];
  const rows=[...data.equipmentReports].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
- const dateLabel=value=>value?new Date(value).toLocaleDateString("pt-BR"):"—";
+ const dateLabel=value=>{if(!value)return "—";const [year,month,day]=String(value).slice(0,10).split("-");return year&&month&&day?day+"/"+month+"/"+year:new Date(value).toLocaleDateString("pt-BR")};
  const statusLabel={open:"Pendente",awaiting:"Aguardando peça",repair:"Em conserto",done:"Concluído"};
  const canManage=isGun()||isGp();
  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
