@@ -1475,5 +1475,13 @@
     "mtc": 186.07,
     "unit": "kg",
     "masterCode": "036"
+  },
+  {
+    "id": "ipm-smart-brinde-mc-lanche-feliz-master-800",
+    "category": "smart",
+    "name": "BRINDE MC LANCHE FELIZ",
+    "mtc": 0,
+    "unit": "un",
+    "masterCode": "800"
   }
 ]
