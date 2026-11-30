@@ -949,7 +949,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.120";
+const APP_VERSION="2.0.127";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
@@ -960,66 +960,85 @@ function syncVisibleAppVersion(){
 }
 syncVisibleAppVersion();
 let appSwRegistration=null;
-function showAppUpdate(){const tag=$("#app-update-tag"),badge=$("#app-version-badge");if(tag)tag.hidden=false;if(badge){badge.classList.add("has-update");badge.title="Nova atualização disponível. Toque para atualizar.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}}
+function showAppUpdate(){
+ const tag=$("#app-update-tag"),badge=$("#app-version-badge");
+ if(tag)tag.hidden=false;
+ if(badge){badge.classList.add("has-update");badge.title="Nova atualização disponível. Toque para aplicar.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}
+}
+function setAppVersionChecking(active){
+ const badge=$("#app-version-badge");
+ if(!badge)return;
+ badge.classList.toggle("is-checking",active);
+ badge.setAttribute("aria-busy",active?"true":"false");
+ if(active){badge.disabled=true;badge.title="Verificando atualizações do sistema...";}
+ else{badge.disabled=false;badge.title=badge.classList.contains("has-update")?"Nova atualização disponível. Toque para aplicar.":"Toque para verificar atualizações.";}
+}
 if("serviceWorker"in navigator){
  navigator.serviceWorker.register("./sw.js").then(reg=>{
   appSwRegistration=reg;
-  const checkWaiting=()=>{if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();};
-  checkWaiting();
+  if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();
   reg.addEventListener("updatefound",()=>{
-   const installing=reg.installing;
-   if(!installing)return;
-   installing.addEventListener("statechange",()=>{
-    if(installing.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();
+   const worker=reg.installing;
+   if(!worker)return;
+   worker.addEventListener("statechange",()=>{
+    if(worker.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();
    });
   });
   reg.update().catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{});});
  }).catch(()=>{});
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(window.__ipmUpdateReloading)return;window.__ipmUpdateReloading=true;location.reload();});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(window.__ipmUpdateReloading)return;
+  window.__ipmUpdateReloading=true;
+  location.reload();
+ });
 }
 $("#app-version-badge")?.addEventListener("click",async()=>{
  const badge=$("#app-version-badge");
- if(!("serviceWorker"in navigator)){toast("Não foi possível verificar atualizações neste navegador.");return;}
- if(appSwRegistration?.waiting&&badge?.classList.contains("has-update")){
-  appSwRegistration.waiting.postMessage({type:"SKIP_WAITING"});return;
- }
- if(badge){badge.disabled=true;badge.classList.add("is-checking");badge.title="Verificando atualizações...";}
+ if(!("serviceWorker"in navigator)){toast("Este navegador não permite verificar atualizações do aplicativo.");return;}
+ if(badge?.classList.contains("is-checking"))return;
+ setAppVersionChecking(true);
  try{
   if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.getRegistration("./");
   if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.register("./sw.js");
   const registration=appSwRegistration;
   if(registration.waiting&&navigator.serviceWorker.controller){
-   showAppUpdate();toast("Nova atualização disponível. Toque novamente em UPDT para aplicar.");return;
+   showAppUpdate();
+   toast("Atualização encontrada. Aplicando agora...");
+   registration.waiting.postMessage({type:"SKIP_WAITING"});
+   return;
   }
-  let found=false;
-  const watch=worker=>{
-   if(!worker)return;
-   worker.addEventListener("statechange",()=>{
-    if(worker.state==="installed"&&navigator.serviceWorker.controller){
-     found=true;showAppUpdate();toast("Nova atualização encontrada! Toque em UPDT para aplicar.");
-    }
-   });
-  };
-  registration.addEventListener("updatefound",()=>watch(registration.installing),{once:true});
+  let installing=registration.installing;
+  let updateFound=false;
+  const onUpdateFound=()=>{installing=registration.installing;if(installing){updateFound=true;installing.addEventListener("statechange",()=>{if(installing.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();});}};
+  registration.addEventListener("updatefound",onUpdateFound,{once:true});
   await registration.update();
   if(registration.waiting&&navigator.serviceWorker.controller){
-   showAppUpdate();found=true;toast("Nova atualização encontrada! Toque em UPDT para aplicar.");
-  }else if(registration.installing){
-   const installing=registration.installing;watch(installing);
-   await new Promise(resolve=>{
-    if(installing.state==="installed"||installing.state==="redundant"){resolve();return;}
-    const finish=()=>{if(installing.state==="installed"||installing.state==="redundant"){installing.removeEventListener("statechange",finish);resolve();}};
-    installing.addEventListener("statechange",finish);
-    setTimeout(resolve,12000);
-   });
-   if(registration.waiting&&navigator.serviceWorker.controller){showAppUpdate();found=true;toast("Nova atualização encontrada! Toque em UPDT para aplicar.");}
+   showAppUpdate();
+   toast("Nova atualização encontrada. Toque novamente para aplicar.");
+  }else if(updateFound||installing){
+   const worker=installing||registration.installing;
+   if(worker&&worker.state!=="installed"&&worker.state!=="redundant"){
+    await new Promise(resolve=>{
+     const done=()=>{if(worker.state==="installed"||worker.state==="redundant"){worker.removeEventListener("statechange",done);resolve();}};
+     worker.addEventListener("statechange",done);
+     setTimeout(resolve,15000);
+    });
+   }
+   if(registration.waiting&&navigator.serviceWorker.controller){
+    showAppUpdate();toast("Nova atualização encontrada. Toque novamente para aplicar.");
+   }else if(worker?.state==="installed"&&!navigator.serviceWorker.controller){
+    toast("Atualização instalada. Ela será ativada ao concluir o carregamento.");
+   }else toast("Verificação concluída. Não há atualização nova disponível.");
+  }else{
+   await registration.update();
+   if(registration.waiting&&navigator.serviceWorker.controller){showAppUpdate();toast("Nova atualização disponível.");}
+   else toast("Verificação concluída: seu aplicativo já está atualizado.");
   }
-  if(!found&&!registration.waiting)toast("Seu aplicativo já está atualizado.");
  }catch(error){
   console.error("Falha ao verificar atualização:",error);
-  toast("Não foi possível verificar agora. Confira sua conexão e tente novamente.");
+  toast("Não foi possível consultar atualizações. Confira a conexão e tente novamente.");
  }finally{
-  if(badge){badge.disabled=false;badge.classList.remove("is-checking");badge.title=badge.classList.contains("has-update")?"Nova atualização disponível. Toque em UPDT para aplicar.":"Toque para verificar atualizações.";}
+  setAppVersionChecking(false);
  }
 });
