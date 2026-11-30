@@ -2430,3 +2430,13 @@ body{background:#e9eef2}
 @media(max-width:350px){
  .admin-module-shell:has(.wl-hero) .wl-cards-grid{grid-template-columns:1fr}
 }
+
+/* Instalação e atualização manual do IPM 2.0 */
+.about-app-install-area{display:flex;align-items:center;gap:16px;margin:20px 0;padding:18px;border:1px solid #e3eaf2;border-radius:16px;background:linear-gradient(135deg,#f7f9fc,#eef3f9)}
+.about-install-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#172943;color:#fff;font-size:27px;font-weight:800}
+.about-install-copy{flex:1;min-width:0}
+.about-install-copy h3{margin:0 0 5px;font-size:15px;color:#172943}
+.about-install-copy p{margin:0 0 6px;color:#718098;font-size:12px;line-height:1.5}
+.about-install-copy small{color:#a02735;font-size:11px;font-weight:700}
+.about-app-install-area>.btn{white-space:nowrap}
+@media(max-width:620px){.about-app-install-area{align-items:flex-start;flex-wrap:wrap;padding:14px;gap:12px}.about-install-icon{width:42px;height:42px;flex-basis:42px}.about-install-copy{width:calc(100% - 58px);flex:1}.about-app-install-area>.btn{width:100%;margin-top:2px}}
