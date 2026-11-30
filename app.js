@@ -176,25 +176,27 @@ function projectionOverviewRows(){
 }
 function projectionExportData(){
  const months=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
- const uniform=(data.adminUniformProjections||[]).flatMap(p=>(p.items||[]).map(x=>({Projeção:(months[(p.month||1)-1]||"")+" / "+p.year,Item:x.description||"—",Tamanho:x.size||"",Código:x.code||"",Fornecedor:x.supplier||"",Quantidade:n(x.quantity),["Valor unitário (R$)"]:n(x.unitPrice),["Total (R$)"]:n(x.quantity)*n(x.unitPrice)})));
- const utensil=(data.adminUtensilProjections||[]).flatMap(p=>utensilCatalog().map(x=>({Projeção:(months[(p.month||1)-1]||"")+" / "+p.year,Fornecedor:x.supplier||"",Item:x.description||"—",Código:x.code||"",Quantidade:n(p.quantities?.[x.id]),["Valor unitário (R$)"]:n(x.unitPrice),["Total produtos (R$)"]:n(p.quantities?.[x.id])*n(x.unitPrice),["Frete fornecedor (R$)"]:n(p.freight?.[x.supplier]),["Total com frete (R$)"]:n(p.quantities?.[x.id])*n(x.unitPrice)+n(p.freight?.[x.supplier])})));
- const inter=(data.adminIntermitenteProjections||[]).flatMap(p=>interTotals(p).days.map(d=>({Projeção:(months[(p.month||1)-1]||"")+" / "+p.year,Data:String(d.day).padStart(2,"0")+"/"+String(p.month).padStart(2,"0")+"/"+p.year,Dia:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"][d.weekday],Colaboradores:d.qty,["Valor por pessoa (R$)"]:d.rate,["Pagamento (R$)"]:d.qty*d.rate,["Taxa 12% (R$)"]:d.qty*d.rate*.12,["Total diário (R$)"]:d.qty*d.rate*1.12})));
- const mercado=(data.adminMercadoLivreItems||[]).map(x=>({Item:x.name||"—",Link:x.url||"",Quantidade:n(x.quantity),["Valor unitário (R$)"]:n(x.price),["Total (R$)"]:n(x.quantity)*n(x.price)}));
- const month=new Date().toISOString().slice(0,7),budgets=(data.adminExpenseBudgets||{})[month]||{},expenses=(data.adminExpenses||[]).filter(x=>(x.dueDate||String(x.createdAt||"").slice(0,10)).startsWith(month));
- const gastoBudget=Object.entries(budgets).map(([Categoria,valor])=>({Referência:month,Categoria,["Orçamento (R$)"]:n(valor)}));
- const gastoLanc=expenses.map(x=>({Referência:month,Descrição:x.description||"",Categoria:x.category||"",Fornecedor:x.supplier||"",Vencimento:x.dueDate||"",["Valor (R$)"]:n(x.amount),Situação:x.status||""}));
- const water=type=>Object.entries(waterLightEntries(type)).sort(([a],[b])=>a.localeCompare(b)).map(([Data,x])=>({Data,["Leitura anterior"]:n(x.previous),["Leitura atual"]:n(x.current),["Consumo"]:waterLightConsumption(type,x),["Tarifa (R$)"]:n(data.adminWaterLightTariffs?.[type]),["Custo estimado (R$)"]:waterLightConsumption(type,x)*n(data.adminWaterLightTariffs?.[type]),Responsável:x.updatedBy||""}));
- const agua=water("agua"),luz=water("luz");
- return {uniform,utensil,inter,mercado,gastoBudget,gastoLanc,agua,luz};
+ const uniform=(data.adminUniformProjections||[]).flatMap(p=>(p.items||[]).filter(x=>n(x.quantity)>0).map(x=>({Projeção:(months[(p.month||1)-1]||"")+" / "+p.year,Item:x.description||"—",Tamanho:x.size||"",Código:x.code||"",Fornecedor:x.supplier||"",Quantidade:n(x.quantity),["Valor unitário (R$)"]:n(x.unitPrice),["Total (R$)"]:n(x.quantity)*n(x.unitPrice)})));
+ const utensil=(data.adminUtensilProjections||[]).flatMap(p=>utensilCatalog().filter(x=>n(p.quantities?.[x.id])>0).map(x=>({Projeção:(months[(p.month||1)-1]||"")+" / "+p.year,Fornecedor:x.supplier||"",Item:x.description||"—",Código:x.code||"",Quantidade:n(p.quantities?.[x.id]),["Valor unitário (R$)"]:n(x.unitPrice),["Total produtos (R$)"]:n(p.quantities?.[x.id])*n(x.unitPrice),["Frete fornecedor (R$)"]:n(p.freight?.[x.supplier]),["Total com frete (R$)"]:n(p.quantities?.[x.id])*n(x.unitPrice)+n(p.freight?.[x.supplier])})));
+ const inter=(data.adminIntermitenteProjections||[]).flatMap(p=>interTotals(p).days.filter(d=>n(d.qty)>0).map(d=>({Projeção:(months[(p.month||1)-1]||"")+" / "+p.year,Data:String(d.day).padStart(2,"0")+"/"+String(p.month).padStart(2,"0")+"/"+p.year,Dia:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"][d.weekday],Colaboradores:d.qty,["Valor por pessoa (R$)"]:d.rate,["Pagamento (R$)"]:d.qty*d.rate,["Taxa 12% (R$)"]:d.qty*d.rate*.12,["Total diário (R$)"]:d.qty*d.rate*1.12})));
+ const mercado=(data.adminMercadoLivreItems||[]).filter(x=>n(x.quantity)>0).map(x=>({Item:x.name||"—",Link:x.url||"",Quantidade:n(x.quantity),["Valor unitário (R$)"]:n(x.price),["Total (R$)"]:n(x.quantity)*n(x.price)}));
+ const summaries=[
+  {Projeção:"Uniformes",Valor:uniform.reduce((sum,x)=>sum+n(x["Total (R$)"]),0),items:uniform.length},
+  {Projeção:"Utensílios",Valor:utensil.reduce((sum,x)=>sum+n(x["Total produtos (R$)"]),0),items:utensil.length},
+  {Projeção:"Intermitentes",Valor:inter.reduce((sum,x)=>sum+n(x["Total diário (R$)"]),0),items:inter.length},
+  {Projeção:"Mercado Livre",Valor:mercado.reduce((sum,x)=>sum+n(x["Total (R$)"]),0),items:mercado.length}
+ ].filter(x=>x.items>0).map(({Projeção,Valor})=>({Projeção,["Valor total (R$)"]:Valor}));
+ return {summaries,uniform,utensil,inter,mercado};
 }
 async function downloadProjectionExcel(){
  try{
   if(!data.adminUtensilsCatalog)await loadUtensilCatalog();
   if(!window.ExcelJS)throw new Error("Biblioteca Excel indisponível. Atualize o aplicativo.");
   const d=projectionExportData(),wb=new ExcelJS.Workbook();wb.creator="IPM 2.0";wb.title="Projeções completas IPM";wb.created=new Date();
-  const add=(name,rows)=>{const ws=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:1}]});if(!rows.length)rows=[{Status:"Nenhum registro cadastrado"}];const keys=Object.keys(rows[0]);ws.columns=keys.map(k=>({header:k,key:k,width:Math.min(36,Math.max(14,k.length+4))}));ws.addRows(rows);ws.getRow(1).height=28;ws.getRow(1).eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"172D43"}};c.font={bold:true,color:{argb:"FFFFFF"}};c.alignment={vertical:"middle",wrapText:true}});ws.autoFilter={from:{row:1,column:1},to:{row:1,column:keys.length}};ws.eachRow((row,i)=>{if(i>1&&i%2===0)row.eachCell(c=>c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"F1F5F9"}})});return ws};
-  const overview=add("Visão Geral",projectionOverviewRows().map(x=>({Projeção:x.name,Detalhes:x.detail,Valor:x.value,Registros:x.count,Situação:x.status})));
-  for(const [name,rows] of [["Uniformes",d.uniform],["Utensílios",d.utensil],["Intermitentes",d.inter],["Mercado Livre",d.mercado],["Orçamentos",d.gastoBudget],["Lançamentos",d.gastoLanc],["Água",d.agua],["Luz",d.luz]])add(name,rows);
+  const add=(name,rows)=>{if(!rows.length)return null;const ws=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:1}]});const keys=Object.keys(rows[0]);ws.columns=keys.map(k=>({header:k,key:k,width:Math.min(36,Math.max(14,k.length+4))}));ws.addRows(rows);ws.getRow(1).height=28;ws.getRow(1).eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"172D43"}};c.font={bold:true,color:{argb:"FFFFFF"}};c.alignment={vertical:"middle",wrapText:true}});ws.autoFilter={from:{row:1,column:1},to:{row:1,column:keys.length}};ws.eachRow((row,i)=>{if(i>1&&i%2===0)row.eachCell(c=>c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"F1F5F9"}})});return ws};
+  add("Visão Geral",d.summaries);
+  for(const [name,rows] of [["Uniformes",d.uniform],["Utensílios",d.utensil],["Intermitentes",d.inter],["Mercado Livre",d.mercado]])if(rows.length)add(name,rows);
+  if(!wb.worksheets.length)throw new Error("Não há itens com quantidade acima de zero para exportar.");
   const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),file=new File([blob],"projecoes-completas-ipm.xlsx",{type:blob.type});
   if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"Projeções completas · IPM 2.0",files:[file]});else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
  }catch(e){console.error(e);toast(e.message||"Não foi possível gerar o Excel")}
