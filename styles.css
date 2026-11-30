@@ -1959,3 +1959,51 @@ body{background:#e9eef2}
 .global-back-button:not(:disabled):active{transform:scale(.95);background:var(--surface-soft,#edf3f8)}
 .global-back-button:disabled,.global-back-button.is-disabled{opacity:.38;cursor:default}
 @media(max-width:600px){.pagebar-heading-group{gap:8px}.global-back-button{flex-basis:31px;width:31px;height:31px;border-radius:9px;font-size:19px}.pagebar-title h1{font-size:clamp(16px,4.2vw,21px)}}
+
+
+/* IPM 2.0.111 · Cabeçalho único azul em todas as páginas */
+.topbar{height:auto;display:block;padding:0;background:#10243b;border:0;border-bottom:1px solid rgba(112,218,222,.45);box-shadow:0 9px 25px rgba(10,25,43,.13)}
+.topbar-ribbon{display:block;min-height:0;height:auto;padding:12px clamp(16px,3vw,38px) 16px;background:linear-gradient(112deg,#10243b 0%,#183b57 58%,#0b1b30 100%);border:0;color:#f5fbff}
+.ipm-header-top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:42px}
+.ipm-header-main{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:12px;padding-top:13px;border-top:1px solid rgba(222,242,250,.13)}
+.topbar-left{display:flex;align-items:center}
+.topbar .menu-toggle{border:1px solid rgba(220,239,250,.25);background:rgba(255,255,255,.09);border-radius:12px}
+.topbar .menu-toggle span{background:#f6fbff}
+.topbar .today{color:#b8ccdc;font-size:11px;font-weight:650}
+.topbar .top-actions{display:flex;align-items:center;gap:12px}
+.topbar .app-version-badge{border:1px solid rgba(145,197,222,.27);background:rgba(255,255,255,.07);color:#f3f9ff;border-radius:12px;padding:9px 13px}
+.topbar .app-version-label{color:#72d8d2}
+.topbar .pagebar{min-height:0;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:0}
+.topbar .pagebar-heading-group{gap:12px}
+.topbar .global-back-button{background:rgba(255,255,255,.09);border-color:rgba(220,239,250,.24);color:#f5fbff}
+.topbar .global-back-button:not(:disabled):active{background:rgba(255,255,255,.18)}
+.topbar .pagebar-title{gap:11px}
+.topbar .pagebar-symbol{color:#62d4d0;font-size:29px}
+.topbar .pagebar-title h1{margin:0;color:#fff;font-size:clamp(18px,2vw,25px);line-height:1.15;letter-spacing:-.45px}
+.topbar .pagebar-title p{margin:4px 0 0;color:#b9cad9;font-size:12px;line-height:1.35}
+.topbar .top-profile{min-width:0;max-width:280px;padding:7px 12px;border:1px solid rgba(178,211,230,.2);background:rgba(255,255,255,.07);border-radius:40px;cursor:pointer}
+.topbar .top-profile .user-avatar{width:42px;height:42px;background:#e8f4f7;color:#17354b;border:2px solid rgba(107,221,215,.7);overflow:hidden}
+.topbar .top-profile .user-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.topbar .top-profile strong{color:#f6fbff;font-size:12px}
+.topbar .top-profile small{color:#a9c2d4;font-size:10px}
+.content{padding-top:26px}
+@media(max-width:700px){
+ .topbar{padding:0}
+ .topbar-ribbon{padding:9px 12px 13px}
+ .ipm-header-top{min-height:43px}
+ .ipm-header-main{gap:8px;margin-top:9px;padding-top:10px;align-items:center}
+ .topbar .pagebar-heading-group{gap:7px;flex:1;min-width:0}
+ .topbar .global-back-button{flex-basis:30px;width:30px;height:30px;font-size:18px}
+ .topbar .pagebar-title{gap:6px;min-width:0}
+ .topbar .pagebar-symbol{font-size:23px}
+ .topbar .pagebar-title h1{font-size:clamp(15px,4.1vw,19px);overflow-wrap:anywhere}
+ .topbar .pagebar-title p{font-size:9px;line-height:1.25}
+ .topbar .top-profile{flex:0 0 auto;max-width:43%;padding:5px 7px;gap:6px}
+ .topbar .top-profile .user-avatar{width:32px;height:32px;flex:0 0 32px}
+ .topbar .top-profile strong{display:block;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+ .topbar .top-profile small{font-size:8px}
+ .topbar .today{display:none}
+ .topbar .app-version-badge{padding:7px 10px;font-size:11px}
+ .content{padding:17px 12px 30px}
+}
+@media(max-width:380px){.topbar .top-profile{max-width:40%}.topbar .top-profile .user-avatar{width:29px;height:29px;flex-basis:29px}.topbar .pagebar-title p{font-size:8px}}
