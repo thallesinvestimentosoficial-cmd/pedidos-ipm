@@ -862,7 +862,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.112";
+const APP_VERSION="2.0.113";
 function syncVisibleAppVersion(){
  const badge=$("#app-version-badge");
  if(badge){
