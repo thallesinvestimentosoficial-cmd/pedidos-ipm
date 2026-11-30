@@ -785,8 +785,18 @@ function render(){
  updateCountExportState();applyPermissions();
 }
 function passwordGeneratorPage(){return '<div class="page-intro password-page-intro"><div><span class="password-kicker">IPM 2.0 · SECURITY CENTER</span><h2>Gerador de senhas</h2><p>Crie credenciais robustas com segurança e controle total.</p></div><span class="password-local-badge"><i></i> PROCESSAMENTO LOCAL</span></div><section class="password-studio"><div class="password-studio-head"><div><span class="password-overline">GERAÇÃO INTELIGENTE</span><h3>Construa sua proteção digital</h3><p>Personalize os caracteres e gere uma senha exclusiva.</p></div><div class="password-shield" aria-hidden="true">✧</div></div><div class="password-config-grid"><div class="password-config-main"><label class="password-field-label" for="password-length">Comprimento da senha</label><div class="password-length-wrap"><select id="password-length" class="count-select"><option>8</option><option>10</option><option selected>12</option><option>16</option><option>20</option><option>24</option><option>32</option><option>48</option><option>64</option></select><span>CARACTERES</span></div><div class="password-field-label password-types-label">Composição da senha</div><div class="password-options"><label class="password-option"><input type="checkbox" id="password-upper" checked><span class="password-option-icon">A</span><span><b>Maiúsculas</b><small>A até Z</small></span><i></i></label><label class="password-option"><input type="checkbox" id="password-lower" checked><span class="password-option-icon">a</span><span><b>Minúsculas</b><small>a até z</small></span><i></i></label><label class="password-option"><input type="checkbox" id="password-numbers" checked><span class="password-option-icon">09</span><span><b>Números</b><small>0 até 9</small></span><i></i></label><label class="password-option"><input type="checkbox" id="password-symbols" checked><span class="password-option-icon">#*</span><span><b>Símbolos</b><small>! @ # $ %</small></span><i></i></label></div><button class="password-generate-btn" id="generate-password" type="button"><span>✦</span> GERAR NOVA SENHA <b>↗</b></button></div><div class="password-preview-panel"><div class="password-preview-top"><span>PREVIEW DA CREDENCIAL</span><span class="password-live-dot">● AO VIVO</span></div><div class="password-input-wrap"><input id="generated-password" type="text" readonly placeholder="Sua senha aparecerá aqui" autocomplete="off" spellcheck="false"><button class="password-copy-btn" id="copy-generated-password" type="button" aria-label="Copiar senha">⧉</button></div><div class="password-preview-foot"><span>⌁ Criptografia aleatória segura</span><span id="password-strength">Aguardando geração</span></div><div class="password-expiry" id="password-expiry" hidden><span>⌛ TEMPO PARA COPIAR</span><b id="password-countdown">08s</b></div><div class="password-security-panel" id="password-security" style="display:none"><div class="password-security-head"><div><span class="password-overline">ANÁLISE DE SEGURANÇA</span><b id="password-security-label">Aguardando senha</b></div><strong id="password-security-score">—</strong></div><div class="password-meter"><div id="password-security-bar"></div></div><div class="password-security-status"><span id="password-security-dot"></span><p id="password-security-tip">A análise é feita somente neste aparelho.</p></div></div><div class="password-privacy-note"><span>◈</span><p><b>Sua senha não sai deste dispositivo.</b><br>Não armazenamos nem enviamos a credencial para servidores.</p></div></div></div></section><div class="password-bottom-note"><span>◉</span> RECOMENDAÇÃO: utilize uma senha exclusiva para cada acesso.</div>';}
-function aboutAppPage(){return '<div class="page-intro"><div><h2>Sobre o app</h2><p>Informações da versão, atualizações e condições de uso do IPM 2.0.</p></div><span class="pill blue">IPM 2.0</span></div><section class="card about-app-card"><div class="about-app-brand"><div class="about-app-icon">IPM <b>2.0</b></div><div><span class="about-app-kicker">RESTAURANTE IPM</span><h3>IPM 2.0</h3><p>Gestão de Estoque e Pedidos</p></div></div><div class="about-app-version-row"><div><small>VERSÃO INSTALADA</small><strong>'+APP_VERSION+'</strong><span id="about-app-version-state">Verificando atualizações...</span></div><span class="about-app-version-chip">ESTÁVEL</span></div><div class="about-app-update-area"><div class="about-app-update-status" id="about-app-update-status"><span class="about-status-dot"></span><span>Verificando se existe uma nova versão...</span></div><div class="about-app-update-actions"><button class="btn secondary" id="about-check-update" type="button">Verificar atualização</button><button class="btn primary" id="about-apply-update" type="button" hidden>Atualizar agora</button></div><p class="about-app-ios-tip"><b>iPhone / iPad:</b> mantenha o app aberto e toque em “Atualizar agora” quando o aviso aparecer. O aplicativo será recarregado com a nova versão.</p></div></section><section class="card about-terms-card"><div class="about-terms-heading"><div><span class="about-app-kicker">INFORMAÇÕES LEGAIS</span><h3>Termos de uso</h3><p>Condições para utilização do aplicativo IPM 2.0.</p></div><span class="about-terms-icon">§</span></div><div class="about-terms-content"><details open><summary>1. Acesso e responsabilidade</summary><p>O acesso é destinado a pessoas autorizadas pelo Restaurante IPM. Cada usuário deve utilizar sua própria conta, manter suas credenciais em sigilo e não compartilhar senhas.</p></details><details><summary>2. Uso adequado</summary><p>O aplicativo deve ser utilizado para as atividades de gestão, contagem, análise de estoque e pedidos relacionadas à operação. Não é permitido tentar acessar áreas ou informações sem autorização.</p></details><details><summary>3. Precisão das informações</summary><p>O usuário deve conferir os dados informados antes de salvar. Registros incorretos ou incompletos podem afetar projeções, análises e pedidos. As decisões operacionais devem considerar a conferência dos dados.</p></details><details><summary>4. Segurança e disponibilidade</summary><p>O usuário deve proteger o aparelho e encerrar a sessão quando utilizar dispositivo compartilhado. O serviço pode receber atualizações, manutenção ou ficar temporariamente indisponível.</p></details><details><summary>5. Dados e privacidade</summary><p>As informações inseridas são destinadas ao funcionamento e controle da operação do Restaurante IPM. Não insira dados pessoais desnecessários ou informações confidenciais que não sejam exigidas pela atividade.</p></details><details><summary>6. Atualizações dos termos</summary><p>Estes termos podem ser atualizados quando houver mudanças no aplicativo ou nas regras de utilização. A versão vigente ficará disponível nesta tela.</p></details><p class="about-terms-foot">Última revisão: 30/11/2026 · Ao utilizar o IPM 2.0, você declara estar ciente destas condições.</p></div></section>';}
-function wireAboutApp(){if(!$("#about-app-update-status"))return;const status=$("#about-app-update-status"),apply=$("#about-apply-update"),version=$("#about-app-version-state");const setStatus=(message,available=false)=>{if(status){status.innerHTML='<span class="about-status-dot '+(available?'is-update':'')+'"></span><span>'+message+'</span>';}if(apply)apply.hidden=!available;if(version)version.textContent=available?'Nova versão disponível':"Aplicativo atualizado";};if(appSwRegistration?.waiting&&navigator.serviceWorker.controller)setStatus("Nova versão pronta para instalar.",true);else setStatus("Nenhuma atualização pendente identificada.");$("#about-check-update")?.addEventListener("click",async()=>{const btn=$("#about-check-update");btn.disabled=true;btn.textContent="Verificando...";setStatus("Consultando o servidor por uma nova versão...");try{if(!("serviceWorker"in navigator)){setStatus("Este navegador não oferece atualização automática.");return;}if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.getRegistration("./");if(!appSwRegistration){appSwRegistration=await navigator.serviceWorker.register("./sw.js");}await appSwRegistration.update();await new Promise(resolve=>setTimeout(resolve,1800));if(appSwRegistration.waiting&&navigator.serviceWorker.controller){showAppUpdate();setStatus("Nova versão encontrada e pronta para instalar.",true);}else if(appSwRegistration.installing){setStatus("Nova versão encontrada. Aguarde o download e volte a verificar.");}else setStatus("Seu aplicativo já está atualizado.");}catch(error){setStatus("Não foi possível verificar agora. Confira sua conexão e tente novamente.");}finally{btn.disabled=false;btn.textContent="Verificar atualização";}});$("#about-apply-update")?.addEventListener("click",()=>{const waiting=appSwRegistration?.waiting;if(waiting){waiting.postMessage({type:"SKIP_WAITING"});if(status)status.innerHTML='<span class="about-status-dot is-update"></span><span>Aplicando atualização. O app será reiniciado...</span>';}else{setStatus("Nenhuma atualização pronta. Toque em Verificar atualização.");}});}
+function aboutAppPage(){return '<div class="page-intro"><div><h2>Sobre o app</h2><p>Instalação, versão e controle manual das atualizações do IPM 2.0.</p></div><span class="pill blue">IPM 2.0</span></div><section class="card about-app-card"><div class="about-app-brand"><div class="about-app-icon">IPM <b>2.0</b></div><div><span class="about-app-kicker">RESTAURANTE IPM</span><h3>IPM 2.0</h3><p>Gestão de Estoque e Pedidos</p></div></div><div class="about-app-install-area"><div class="about-install-icon">⇩</div><div class="about-install-copy"><h3>Instalar no dispositivo</h3><p>Adicione o IPM 2.0 à tela inicial ou instale no computador para abrir como aplicativo.</p><small id="about-install-state">Verificando opções de instalação...</small></div><button class="btn primary" id="about-install-app" type="button">Instalar aplicativo</button></div><div class="about-app-version-row"><div><small>VERSÃO INSTALADA</small><strong>'+APP_VERSION+'</strong><span id="about-app-version-state">Atualizações sob seu controle</span></div><span class="about-app-version-chip">IPM 2.0</span></div><div class="about-app-update-area"><div class="about-app-update-status" id="about-app-update-status"><span class="about-status-dot"></span><span>As atualizações não serão aplicadas automaticamente.</span></div><div class="about-app-update-actions"><button class="btn secondary" id="about-check-update" type="button">Verificar atualização</button><button class="btn primary" id="about-apply-update" type="button" hidden>Atualizar agora</button></div><p class="about-app-ios-tip"><b>Atualização manual:</b> o IPM só será atualizado quando você verificar uma nova versão e tocar em “Atualizar agora”. O aplicativo não será reiniciado sozinho.</p><p class="about-app-ios-tip"><b>iPhone / iPad:</b> toque em Compartilhar no Safari e escolha “Adicionar à Tela de Início”.</p></div></section><section class="card about-terms-card"><div class="about-terms-heading"><div><span class="about-app-kicker">INFORMAÇÕES LEGAIS</span><h3>Termos de uso</h3><p>Condições para utilização do aplicativo IPM 2.0.</p></div><span class="about-terms-icon">§</span></div><div class="about-terms-content"><details open><summary>1. Acesso e responsabilidade</summary><p>O acesso é destinado a pessoas autorizadas pelo Restaurante IPM. Cada usuário deve utilizar sua própria conta, manter suas credenciais em sigilo e não compartilhar senhas.</p></details><details><summary>2. Uso adequado</summary><p>O aplicativo deve ser utilizado para as atividades de gestão, contagem, análise de estoque e pedidos relacionadas à operação. Não é permitido tentar acessar áreas ou informações sem autorização.</p></details><details><summary>3. Precisão das informações</summary><p>O usuário deve conferir os dados informados antes de salvar. Registros incorretos ou incompletos podem afetar projeções, análises e pedidos. As decisões operacionais devem considerar a conferência dos dados.</p></details><details><summary>4. Segurança e disponibilidade</summary><p>O usuário deve proteger o aparelho e encerrar a sessão quando utilizar dispositivo compartilhado. O serviço pode receber atualizações, manutenção ou ficar temporariamente indisponível.</p></details><details><summary>5. Dados e privacidade</summary><p>As informações inseridas são destinadas ao funcionamento e controle da operação do Restaurante IPM. Não insira dados pessoais desnecessários ou informações confidenciais que não sejam exigidas pela atividade.</p></details><details><summary>6. Atualizações dos termos</summary><p>Estes termos podem ser atualizados quando houver mudanças no aplicativo ou nas regras de utilização. A versão vigente ficará disponível nesta tela.</p></details><p class="about-terms-foot">Última revisão: 30/11/2026 · Ao utilizar o IPM 2.0, você declara estar ciente destas condições.</p></div></section>'; }
+function wireAboutApp(){
+ if(!$("#about-app-update-status"))return;
+ const status=$("#about-app-update-status"),apply=$("#about-apply-update"),version=$("#about-app-version-state"),installState=$("#about-install-state"),installButton=$("#about-install-app");
+ const setStatus=(message,available=false)=>{if(status)status.innerHTML='<span class="about-status-dot '+(available?'is-update':'')+'"></span><span>'+message+'</span>';if(apply)apply.hidden=!available;if(version)version.textContent=available?'Nova versão disponível':"Atualizações sob seu controle";};
+ if(appSwRegistration?.waiting&&navigator.serviceWorker.controller)setStatus("Nova versão pronta. Você decide quando instalar.",true);
+ else setStatus("Atualizações automáticas desativadas. Verifique quando quiser.");
+ if(installState)installState.textContent=isAppInstalled()?"O IPM já está instalado neste dispositivo.":(deferredInstallPrompt?"Instalação disponível neste dispositivo.":"Você também pode instalar pelo menu do navegador.");
+ installButton?.addEventListener("click",installIPMApp);
+ $("#about-check-update")?.addEventListener("click",async()=>{const btn=$("#about-check-update");btn.disabled=true;btn.textContent="Verificando...";setStatus("Consultando uma nova versão. Nada será instalado automaticamente.");try{const result=await checkIPMUpdate();if(result==="available"){showAppUpdate();setStatus("Nova versão encontrada e aguardando sua autorização.",true);}else if(result==="installing")setStatus("A nova versão está sendo baixada. Aguarde e verifique novamente.");else setStatus("Seu aplicativo já está atualizado.");}catch(error){console.error("Falha ao verificar atualização:",error);setStatus("Não foi possível verificar agora. Confira sua conexão e tente novamente.");}finally{btn.disabled=false;btn.textContent="Verificar atualização";}});
+ $("#about-apply-update")?.addEventListener("click",()=>applyIPMUpdate(setStatus));
+}
 function settingsPage(){
  const admin=isGun(),gp=isGp();
  return '<div class="page-intro"><div><h2>Configurações</h2><p>Gerencie cadastros, pedidos e informações do aplicativo.</p></div></div>'+
@@ -1144,96 +1154,30 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.146";
-function syncVisibleAppVersion(){
- const badge=$("#app-version-badge");
- if(badge){
-  const value=badge.querySelector("strong");
-  if(value)value.textContent=APP_VERSION;
-  badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);
- }
-}
+const APP_VERSION="2.0.148";
+function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
-function showAppUpdate(){
- const tag=$("#app-update-tag"),badge=$("#app-version-badge");
- if(tag)tag.hidden=false;
- if(badge){badge.classList.add("has-update");badge.title="Nova atualização disponível. Toque para aplicar.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}
+let deferredInstallPrompt=null;
+let manualUpdateRequested=false;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;const state=$("#about-install-state");if(state)state.textContent="IPM instalado com sucesso neste dispositivo.";const btn=$("#about-install-app");if(btn)btn.textContent="Aplicativo instalado";});
+function isAppInstalled(){return window.matchMedia?.("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+async function installIPMApp(){
+ const state=$("#about-install-state");
+ if(isAppInstalled()){if(state)state.textContent="O IPM já está instalado neste dispositivo.";toast("O IPM 2.0 já está instalado.");return;}
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(state)state.textContent=choice?.outcome==="accepted"?"Instalação confirmada.":"Instalação não concluída. Você pode tentar novamente.";return;}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(state)state.textContent=ios?"No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.":"Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.";
+ toast(ios?"Use Compartilhar > Adicionar à Tela de Início.":"Use o menu do navegador para instalar o IPM.");
 }
-function setAppVersionChecking(active){
- const badge=$("#app-version-badge");
- if(!badge)return;
- badge.classList.toggle("is-checking",active);
- badge.setAttribute("aria-busy",active?"true":"false");
- if(active){badge.disabled=true;badge.title="Verificando atualizações do sistema...";}
- else{badge.disabled=false;badge.title=badge.classList.contains("has-update")?"Nova atualização disponível. Toque para aplicar.":"Toque para verificar atualizações.";}
-}
+function showAppUpdate(){const tag=$("#app-update-tag"),badge=$("#app-version-badge");if(tag)tag.hidden=false;if(badge){badge.classList.add("has-update");badge.title="Nova versão disponível. Toque para verificar ou aplicar manualmente.";badge.setAttribute("aria-label","Versão "+APP_VERSION+". Atualização disponível.");}}
+function setAppVersionChecking(active){const badge=$("#app-version-badge");if(!badge)return;badge.classList.toggle("is-checking",active);badge.setAttribute("aria-busy",active?"true":"false");badge.disabled=active;badge.title=active?"Verificando atualizações manualmente...":badge.classList.contains("has-update")?"Nova atualização disponível. Toque para aplicar.":"Toque para verificar atualizações manualmente.";}
+async function ensureAppServiceWorker(){if(!("serviceWorker"in navigator))throw new Error("Este navegador não oferece suporte ao modo de instalação.");if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.getRegistration("./");if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});return appSwRegistration;}
+async function checkIPMUpdate(){const registration=await ensureAppServiceWorker();if(registration.waiting&&navigator.serviceWorker.controller)return "available";let found=false;const onFound=()=>{found=true;};registration.addEventListener("updatefound",onFound,{once:true});await registration.update();await new Promise(resolve=>setTimeout(resolve,1400));if(registration.waiting&&navigator.serviceWorker.controller)return "available";if(found||registration.installing){const worker=registration.installing;if(worker&&worker.state!=="installed"&&worker.state!=="redundant")await new Promise(resolve=>{const done=()=>{if(worker.state==="installed"||worker.state==="redundant"){worker.removeEventListener("statechange",done);resolve();}};worker.addEventListener("statechange",done);setTimeout(resolve,15000);});if(registration.waiting&&navigator.serviceWorker.controller)return "available";if(registration.installing)return "installing";}return "current";}
+function applyIPMUpdate(setStatus){const waiting=appSwRegistration?.waiting;if(!waiting){if(setStatus)setStatus("Nenhuma atualização está pronta. Toque em Verificar atualização.");else toast("Nenhuma atualização pronta. Verifique primeiro.");return;}manualUpdateRequested=true;if(setStatus)setStatus("Aplicando a atualização solicitada. O app será reiniciado.");waiting.postMessage({type:"SKIP_WAITING"});}
 if("serviceWorker"in navigator){
- navigator.serviceWorker.register("./sw.js").then(reg=>{
-  appSwRegistration=reg;
-  if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();
-  reg.addEventListener("updatefound",()=>{
-   const worker=reg.installing;
-   if(!worker)return;
-   worker.addEventListener("statechange",()=>{
-    if(worker.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();
-   });
-  });
-  reg.update().catch(()=>{});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{});});
- }).catch(()=>{});
- navigator.serviceWorker.addEventListener("controllerchange",()=>{
-  if(window.__ipmUpdateReloading)return;
-  window.__ipmUpdateReloading=true;
-  location.reload();
- });
+ navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{appSwRegistration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();});});}).catch(error=>console.warn("Service worker indisponível:",error));
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!manualUpdateRequested)return;manualUpdateRequested=false;if(window.__ipmUpdateReloading)return;window.__ipmUpdateReloading=true;location.reload();});
 }
-$("#app-version-badge")?.addEventListener("click",async()=>{
- const badge=$("#app-version-badge");
- if(!("serviceWorker"in navigator)){toast("Este navegador não permite verificar atualizações do aplicativo.");return;}
- if(badge?.classList.contains("is-checking"))return;
- setAppVersionChecking(true);
- try{
-  if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.getRegistration("./");
-  if(!appSwRegistration)appSwRegistration=await navigator.serviceWorker.register("./sw.js");
-  const registration=appSwRegistration;
-  if(registration.waiting&&navigator.serviceWorker.controller){
-   showAppUpdate();
-   toast("Atualização encontrada. Aplicando agora...");
-   registration.waiting.postMessage({type:"SKIP_WAITING"});
-   return;
-  }
-  let installing=registration.installing;
-  let updateFound=false;
-  const onUpdateFound=()=>{installing=registration.installing;if(installing){updateFound=true;installing.addEventListener("statechange",()=>{if(installing.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();});}};
-  registration.addEventListener("updatefound",onUpdateFound,{once:true});
-  await registration.update();
-  if(registration.waiting&&navigator.serviceWorker.controller){
-   showAppUpdate();
-   toast("Nova atualização encontrada. Toque novamente para aplicar.");
-  }else if(updateFound||installing){
-   const worker=installing||registration.installing;
-   if(worker&&worker.state!=="installed"&&worker.state!=="redundant"){
-    await new Promise(resolve=>{
-     const done=()=>{if(worker.state==="installed"||worker.state==="redundant"){worker.removeEventListener("statechange",done);resolve();}};
-     worker.addEventListener("statechange",done);
-     setTimeout(resolve,15000);
-    });
-   }
-   if(registration.waiting&&navigator.serviceWorker.controller){
-    showAppUpdate();toast("Nova atualização encontrada. Toque novamente para aplicar.");
-   }else if(worker?.state==="installed"&&!navigator.serviceWorker.controller){
-    toast("Atualização instalada. Ela será ativada ao concluir o carregamento.");
-   }else toast("Verificação concluída. Não há atualização nova disponível.");
-  }else{
-   await registration.update();
-   if(registration.waiting&&navigator.serviceWorker.controller){showAppUpdate();toast("Nova atualização disponível.");}
-   else toast("Verificação concluída: seu aplicativo já está atualizado.");
-  }
- }catch(error){
-  console.error("Falha ao verificar atualização:",error);
-  toast("Não foi possível consultar atualizações. Confira a conexão e tente novamente.");
- }finally{
-  setAppVersionChecking(false);
- }
-});
+$("#app-version-badge")?.addEventListener("click",async()=>{const badge=$("#app-version-badge");if(badge?.classList.contains("is-checking"))return;setAppVersionChecking(true);try{if(appSwRegistration?.waiting&&navigator.serviceWorker.controller){showAppUpdate();toast("Atualização pronta. Toque novamente para aplicar.");return;}const result=await checkIPMUpdate();if(result==="available"){showAppUpdate();toast("Nova versão encontrada. Toque novamente para aplicar.");}else if(result==="installing")toast("Nova versão sendo baixada. Verifique novamente em instantes.");else toast("Seu aplicativo já está atualizado.");}catch(error){console.error("Falha ao verificar atualização:",error);toast("Não foi possível verificar atualizações. Confira sua conexão.");}finally{setAppVersionChecking(false);}});
