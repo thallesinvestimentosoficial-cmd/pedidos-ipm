@@ -224,8 +224,8 @@ async function downloadProjectionExcel(){
  try{
   if(!data.adminUtensilsCatalog)await loadUtensilCatalog();
   if(!window.ExcelJS)throw new Error("Biblioteca Excel indisponível. Atualize o aplicativo.");
-  let template=await getStoredProjectionTemplate();
-  if(!template){toast("Na primeira utilização, selecione o modelo original Orçamento IPM.");template=await chooseProjectionTemplate();if(!template)return}
+  const template=await getStoredProjectionTemplate();
+  if(!template){toast("Antes de baixar, toque em “Selecionar modelo original” e escolha o arquivo Orçamento IPM (.xlsx).");return}
   const wb=new ExcelJS.Workbook();await wb.xlsx.load(template);
   const missing=projectionFillTemplateWorkbook(wb);
   const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),file=new File([blob],"orcamento-ipm-projecoes.xlsx",{type:blob.type});
@@ -269,12 +269,13 @@ function wireProjectionOverview(){
  const report=async()=>{if(!data.adminUtensilsCatalog)await loadUtensilCatalog();return projectionOverviewReportHtml(projectionOverviewRows())};
  $("#projection-overview-print")?.addEventListener("click",()=>printProjectionOverviewReport(report));
  $("#projection-overview-share")?.addEventListener("click",async()=>shareReportPdf(await report(),"projecoes-completas-ipm.pdf","Projeções completas · IPM 2.0","Relatório consolidado com detalhamento de todos os itens e períodos cadastrados."));
+ $("#projection-overview-template")?.addEventListener("click",()=>{chooseProjectionTemplate().then(buffer=>{if(buffer)toast("Modelo original salvo neste aparelho. Agora toque em Baixar Excel.");}).catch(e=>{console.error(e);toast(e.message||"Não foi possível selecionar o modelo.")})});
  $("#projection-overview-excel")?.addEventListener("click",downloadProjectionExcel);
  document.querySelectorAll("[data-projection-open]").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.projectionOpen;render()}));
 }
 function projectionOverviewPage(){
  const rows=projectionOverviewRows(),cards=rows.map(x=>'<article class="projection-overview-card"><div class="projection-overview-card-head"><span class="admin-module-icon">'+projectionIcon(x.id.replace("admin_",""))+'</span><span class="projection-overview-count">'+x.count+' registro(s)</span></div><h3>'+x.name+'</h3><p>'+x.detail+'</p><strong>'+x.value+'</strong><small>'+x.status+'</small><button class="btn secondary" type="button" data-projection-open="'+x.id+'">Abrir projeção ↗</button></article>').join("");
- return adminShell('<section class="projection-overview-hero"><div><span class="eyebrow">PAINEL CONSOLIDADO</span><h2>Visão geral das projeções</h2><p>Todas as projeções administrativas reunidas em um só lugar.</p></div><div class="projection-overview-actions"><button class="btn secondary" type="button" id="projection-overview-print">Imprimir PDF</button><button class="btn secondary" type="button" id="projection-overview-excel">Baixar Excel</button><button class="btn primary" type="button" id="projection-overview-share">Compartilhar PDF</button></div></section><div class="projection-overview-grid">'+cards+'</div>');
+ return adminShell('<section class="projection-overview-hero"><div><span class="eyebrow">PAINEL CONSOLIDADO</span><h2>Visão geral das projeções</h2><p>Todas as projeções administrativas reunidas em um só lugar.</p></div><div class="projection-overview-actions"><button class="btn secondary" type="button" id="projection-overview-print">Imprimir PDF</button><button class="btn secondary" type="button" id="projection-overview-template">Selecionar modelo original</button><button class="btn secondary" type="button" id="projection-overview-excel">Baixar Excel</button><button class="btn primary" type="button" id="projection-overview-share">Compartilhar PDF</button></div></section><div class="projection-overview-grid">'+cards+'</div>');
 }
 function adminPanel(){return projectionOverviewPage();}
 const utensilSuppliers=["GIMBA","MBBFT","GLASS POINT","COLD MIX","OUTROS"];
