@@ -1801,3 +1801,11 @@ body{background:#e9eef2}
 .about-terms-content summary{color:var(--text);font-size:13px;font-weight:800;cursor:pointer}
 .about-terms-content details p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
 .about-terms-foot{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+
+/* Administração integrada à navegação principal do IPM 2.0 */
+.admin-inline-workspace{width:100%;min-width:0}
+.admin-inline-workspace .admin-content{width:100%;max-width:none;margin:0;padding:0}
+#side-nav .admin-nav-section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+#side-nav .admin-nav-item{font-size:12px}
+#side-nav .admin-nav-item .nav-icon{color:#20a6a5}
+#side-nav .admin-nav-item.active{background:linear-gradient(90deg,#e5f7f5,#f1f8fb);color:#087d79;border-left:3px solid #16aaa3}
