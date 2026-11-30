@@ -2144,3 +2144,8 @@ body{background:#e9eef2}
 .equipment-empty>span{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:#e8f5ef;color:#25835b;font-size:20px}
 .equipment-empty h3{margin:0 0 6px;color:#2a4055}.equipment-empty p{margin:0;color:#8291a2;font-size:12px}
 @media(max-width:700px){.equipment-hero{padding:16px;border-radius:16px}.equipment-hero h2{font-size:21px}.equipment-hero p{font-size:11px}.equipment-hero-count{min-width:72px;padding:10px}.equipment-hero-count b{font-size:22px}.equipment-form-card{padding:15px;border-radius:16px}.equipment-fields{grid-template-columns:1fr;gap:11px}.equipment-field-wide,.equipment-notified-field{grid-column:auto}.equipment-form-actions{display:grid;grid-template-columns:1fr 1fr}.equipment-form-actions .btn{min-height:43px;padding:9px 7px;font-size:12px}.equipment-report-list{grid-template-columns:1fr;gap:10px}.equipment-report-card{padding:14px}.equipment-card-actions{align-items:stretch}.equipment-card-actions .btn{flex:1}.equipment-status-control{width:100%;justify-content:space-between}.equipment-status-control select{flex:1;max-width:none}.equipment-list-heading h2{font-size:17px}}
+
+.equipment-delete-button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:1px solid #f1c9c9;border-radius:10px;background:#fff5f5;color:#c43c3c;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.equipment-delete-button:hover{background:#ffe8e8;border-color:#e6a5a5;transform:translateY(-1px)}
+.equipment-delete-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.equipment-delete-button{flex:0 0 42px;width:42px;height:42px}}
