@@ -1774,3 +1774,30 @@ body{background:#e9eef2}
 .app-version-badge.has-update{border-color:#e4a33b;background:#3a2b18;box-shadow:0 0 0 2px #e4a33b1c}
 @keyframes appUpdatePulse{50%{opacity:.58}}
 @media(max-width:600px){.app-version-badge{gap:5px;min-height:32px;padding:6px 8px}.app-version-badge strong{font-size:10px}.app-version-label{font-size:8px}}
+
+/* Sobre o app · versões, atualização e termos */
+.about-app-card,.about-terms-card{margin-bottom:18px}
+.about-app-brand{display:flex;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.about-app-icon{width:66px;height:66px;flex:0 0 66px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,#09233a,#07111f);border:1px solid #12c8df;color:#eafaff;font-size:19px;font-weight:950;box-shadow:0 0 22px #00cfe522}
+.about-app-icon b{color:#42d8ed;font-size:12px}
+.about-app-kicker{display:block;color:#159e9a;font-size:9px;font-weight:900;letter-spacing:.16em;margin-bottom:5px}
+.about-app-brand h3,.about-terms-heading h3{margin:0;color:var(--text);font-size:19px}
+.about-app-brand p,.about-terms-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.about-app-version-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.about-app-version-row small{display:block;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.13em}
+.about-app-version-row strong{display:block;margin:3px 0;font-size:25px;color:var(--text);font-variant-numeric:tabular-nums}
+.about-app-version-row span:not(.about-app-version-chip){display:block;color:var(--muted);font-size:11px}
+.about-app-version-chip{padding:6px 9px;border-radius:99px;background:#eaf8f1;color:#14845b;font-size:9px;font-weight:900;letter-spacing:.1em}
+.about-app-update-area{padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft,#f7f9fc)}
+.about-app-update-status{display:flex;align-items:center;gap:9px;color:var(--text);font-size:12px;font-weight:700}
+.about-status-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#21b77a;box-shadow:0 0 0 4px #21b77a20}
+.about-status-dot.is-update{background:#e7a12c;box-shadow:0 0 0 4px #e7a12c25}
+.about-app-update-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.about-app-ios-tip{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+.about-app-ios-tip b{color:var(--text)}
+.about-terms-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.about-terms-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f7f8;color:#138d9b;font-size:25px;font-weight:800}
+.about-terms-content details{padding:13px 0;border-bottom:1px solid var(--line)}
+.about-terms-content summary{color:var(--text);font-size:13px;font-weight:800;cursor:pointer}
+.about-terms-content details p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.about-terms-foot{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
