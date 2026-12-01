@@ -89,7 +89,7 @@ async function shareReportPdf(html,filename,title,summary){
   const download=document.createElement("button");download.type="button";download.textContent="Baixar PDF";download.style.cssText="width:100%;border:0;background:transparent;color:#385568;padding:12px;margin-top:4px;font-size:14px;font-weight:700";
   const saveFile=()=>{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);};
   share.addEventListener("click",async()=>{
-   if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[file]}))){saveFile();toast("Compartilhamento de arquivos não disponível. O PDF foi baixado.");overlay.remove();return;}
+   if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[file]})){saveFile();toast("Compartilhamento de arquivos não disponível. O PDF foi baixado.");overlay.remove();return;}
    try{await navigator.share({title:title||filename.replace(/\\.pdf$/i,""),text:summary||title||"",files:[file]});overlay.remove();}
    catch(e){if(e.name!=="AbortError")toast("O iPhone não autorizou o compartilhamento. Tente Baixar PDF e compartilhar pelo app Arquivos.");}
   });
@@ -1196,7 +1196,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.170";;
+const APP_VERSION="2.0.171";;
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
