@@ -2584,3 +2584,6 @@ body{background:#e9eef2}
 
 /* Polimento do Estúdio IA: composição cinematográfica */
 .ai-preview-frame{background:#020308;border-color:#c79a43;box-shadow:0 18px 48px rgba(5,12,24,.28),0 0 0 1px rgba(233,188,95,.25)}.ai-preview-frame canvas{background:#020308}.ai-upload-status{min-height:14px;text-align:center}.ai-generate-button:disabled{filter:saturate(.65)}.ai-studio-hero{background:radial-gradient(ellipse at 78% 45%,#22586a 0%,transparent 43%),radial-gradient(ellipse at 20% 110%,#50300d 0%,transparent 40%),linear-gradient(115deg,#050914,#10172a 55%,#080c16)}
+
+/* iOS Safari: área de seleção de foto realmente acionável */
+.ai-upload-zone{position:relative;isolation:isolate;min-height:155px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(20,150,165,.16);cursor:pointer;pointer-events:auto}.ai-upload-zone input[type=file]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;z-index:4!important;display:block!important;cursor:pointer!important;font-size:100px!important;pointer-events:auto!important}.ai-upload-zone>*:not(input){pointer-events:none}.ai-upload-zone:focus-visible{outline:3px solid #35b9c8;outline-offset:3px}
