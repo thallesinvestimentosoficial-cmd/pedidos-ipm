@@ -808,7 +808,7 @@ function wireAIStudio(){
  if(!canvas||canvas.dataset.ready)return;
  canvas.dataset.ready="1";
  const ctx=canvas.getContext("2d");
- let cutout=null,generated=false,processing=false,originalFile=null;
+ let cutout=null,sourcePhoto=null,generated=false,processing=false,originalFile=null;
  const status=$("#ai-upload-status"),generate=$("#ai-generate-profile"),empty=$("#ai-preview-empty");
  if(uploadZone&&fileInput){uploadZone.addEventListener("click",event=>{if(event.target!==fileInput){event.preventDefault();fileInput.click()}});uploadZone.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();fileInput.click()}});uploadZone.tabIndex=0;uploadZone.setAttribute("role","button");}
  const setStatus=(message)=>{if(status)status.textContent=message};
@@ -825,10 +825,11 @@ function wireAIStudio(){
   ctx.save();ctx.globalAlpha=.48;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#8b5b18";ctx.lineWidth=66;ctx.shadowColor="#f1b84b";ctx.shadowBlur=34;ctx.beginPath();ctx.moveTo(190,960);ctx.bezierCurveTo(130,560,205,150,355,130);ctx.bezierCurveTo(470,115,485,520,500,850);ctx.stroke();ctx.beginPath();ctx.moveTo(810,960);ctx.bezierCurveTo(870,560,795,150,645,130);ctx.bezierCurveTo(530,115,515,520,500,850);ctx.stroke();ctx.restore();
   ctx.save();for(let i=0;i<280;i++){const x=(i*193+61)%W,y=(i*317+97)%H,r=i%13===0?3:1.25;ctx.fillStyle=i%4===0?"rgba(94,222,238,.58)":"rgba(255,197,91,"+(.16+(i%7)*.09)+")";ctx.shadowColor=i%4===0?"#5de4ed":"#f5b944";ctx.shadowBlur=i%13===0?12:4;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}ctx.restore();
   ctx.save();const floor=ctx.createLinearGradient(0,1120,0,1330);floor.addColorStop(0,"rgba(224,166,64,0)");floor.addColorStop(1,"rgba(224,166,64,.28)");ctx.fillStyle=floor;ctx.fillRect(0,1080,W,250);ctx.restore();
-  if(cutout){
-   const maxW=760,maxH=1135,scale=Math.min(maxW/cutout.width,maxH/cutout.height),dw=cutout.width*scale,dh=cutout.height*scale,dx=(W-dw)/2,dy=126+(maxH-dh);
-   ctx.save();ctx.shadowColor="rgba(255,190,73,.72)";ctx.shadowBlur=42;ctx.shadowOffsetY=13;ctx.drawImage(cutout,dx,dy,dw,dh);ctx.restore();
-   ctx.save();ctx.globalAlpha=.23;ctx.shadowColor="#fff0b8";ctx.shadowBlur=20;ctx.drawImage(cutout,dx,dy,dw,dh);ctx.restore();
+  if(cutout||sourcePhoto){
+   const subject=cutout||sourcePhoto,maxW=760,maxH=1135,scale=Math.min(maxW/subject.width,maxH/subject.height),dw=subject.width*scale,dh=subject.height*scale,dx=(W-dw)/2,dy=126+(maxH-dh);
+   ctx.save();ctx.shadowColor="rgba(255,190,73,.72)";ctx.shadowBlur=cutout?42:18;ctx.shadowOffsetY=13;ctx.drawImage(subject,dx,dy,dw,dh);ctx.restore();
+   if(!cutout){ctx.save();ctx.fillStyle="rgba(4,10,18,.82)";ctx.fillRect(185,1060,630,54);ctx.fillStyle="#ffe09a";ctx.font="700 19px Arial";ctx.textAlign="center";ctx.fillText("FOTO SELECIONADA · TOQUE EM GERAR PERFIL PARA REMOVER O FUNDO",500,1094);ctx.restore()}
+   if(cutout){ctx.save();ctx.globalAlpha=.23;ctx.shadowColor="#fff0b8";ctx.shadowBlur=20;ctx.drawImage(cutout,dx,dy,dw,dh);ctx.restore()}
   }else{
    ctx.save();ctx.strokeStyle="rgba(222,177,93,.65)";ctx.lineWidth=2;ctx.setLineDash([10,12]);ctx.strokeRect(160,210,680,920);ctx.setLineDash([]);ctx.fillStyle="#d9b66e";ctx.font="700 26px Arial";ctx.textAlign="center";ctx.fillText("A PESSOA SERÁ INTEGRADA AO CENÁRIO",500,690);ctx.restore();
   }
@@ -841,7 +842,7 @@ function wireAIStudio(){
   ctx.strokeStyle="#bd8a35";ctx.lineWidth=3;ctx.strokeRect(18,18,W-36,H-36);ctx.strokeStyle="rgba(255,220,147,.72)";ctx.lineWidth=1.5;ctx.strokeRect(31,31,W-62,H-62);
  };
  const loadImage=blob=>new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Não foi possível abrir a imagem processada."))};img.src=url});
- fileInput.addEventListener("change",()=>{const f=fileInput.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){toast("Selecione uma imagem válida.");return}originalFile=f;cutout=null;generated=false;empty.hidden=false;$("#ai-download-profile").disabled=true;$("#ai-share-profile").disabled=true;setStatus("Foto carregada · pronta para recorte IA");draw();enable()});
+ fileInput.addEventListener("change",async()=>{const f=fileInput.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){toast("Selecione uma imagem válida.");return}originalFile=f;cutout=null;sourcePhoto=null;generated=false;processing=false;empty.hidden=true;$("#ai-download-profile").disabled=true;$("#ai-share-profile").disabled=true;setStatus("Carregando fotografia…");draw();enable();try{sourcePhoto=await loadImage(f);empty.hidden=true;setStatus("Fotografia carregada · pronta para remover o fundo");draw();enable()}catch(error){console.error("IPM photo preview:",error);originalFile=null;empty.hidden=false;setStatus("Não foi possível abrir esta imagem. Escolha outra foto.");toast("Não foi possível carregar a fotografia selecionada.")}});
  nameInput.addEventListener("input",()=>{draw();enable()});roleInput.addEventListener("input",()=>{draw();enable()});
  generate.addEventListener("click",async()=>{
   if(!originalFile||!nameInput.value.trim()||!roleInput.value.trim()||processing)return;
@@ -850,7 +851,7 @@ function wireAIStudio(){
    const mod=await import("https://esm.sh/@imgly/background-removal@1.7.0?bundle"),removeBackground=mod.removeBackground||mod.default;
    if(typeof removeBackground!=="function")throw new Error("O mecanismo de remoção não foi carregado.");
    const png=await removeBackground(originalFile,{publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",model:"medium",output:{format:"image/png",quality:1},progress:(key,current,total)=>{if(key==="compute:inference"||key==="compute:mask")setStatus("IA processando recorte… "+Math.round(current/Math.max(total,1)*100)+"%")}});
-   cutout=await loadImage(png);draw();empty.hidden=true;generated=true;setStatus("Fundo removido · pessoa integrada ao cenário IPM");$("#ai-download-profile").disabled=false;$("#ai-share-profile").disabled=false;toast("Fundo removido e pessoa integrada ao cenário.");
+   cutout=await loadImage(png);sourcePhoto=null;draw();empty.hidden=true;generated=true;setStatus("Fundo removido · pessoa integrada ao cenário IPM");$("#ai-download-profile").disabled=false;$("#ai-share-profile").disabled=false;toast("Fundo removido e pessoa integrada ao cenário.");
   }catch(error){console.error("IPM AI background removal:",error);cutout=null;draw();setStatus("Não foi possível remover o fundo. Verifique a conexão e tente novamente.");toast("A remoção automática falhou: "+(error?.message||"tente novamente."));}
   finally{processing=false;generate.innerHTML="<span>✧</span> GERAR PERFIL <i>→</i>";enable()}
  });
