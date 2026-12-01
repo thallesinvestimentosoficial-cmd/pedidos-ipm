@@ -766,9 +766,8 @@ function printPrimaryCalendar(){
  const clone=sheet.cloneNode(true);clone.querySelectorAll("button").forEach(b=>b.remove());
  const monthInfo=clone.querySelector(".primary-print-heading>strong")?.textContent?.trim()||"MÊS NÃO INFORMADO";
  clone.querySelector(".primary-print-heading")?.remove();
- const generatedAt=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
  const reportHeader=document.createElement("header");reportHeader.className="primary-pdf-header";
- reportHeader.innerHTML='<div class="primary-pdf-brand"><span class="primary-pdf-kicker">RESTAURANTE IPM · IPM 2.0</span><h1>CONTROLE DE DATAS PRIMÁRIAS</h1><p>Calendário de vencimentos e acompanhamento de produtos</p></div><div class="primary-pdf-meta"><div><small>MÊS DE REFERÊNCIA</small><strong>'+monthInfo+'</strong></div><div><small>DATA DE EMISSÃO</small><strong>'+generatedAt+'</strong></div></div>';
+ reportHeader.innerHTML='<div class="primary-pdf-brand"><span class="primary-pdf-kicker">RESTAURANTE IPM · IPM 2.0</span><h1>CONTROLE DE DATAS PRIMÁRIAS</h1><p>Calendário de vencimentos e acompanhamento de produtos</p></div><div class="primary-pdf-meta"><div><small>MÊS DE REFERÊNCIA</small><strong>'+monthInfo+'</strong></div></div>';
  clone.prepend(reportHeader);
  // Reforça o cabeçalho com estilos inline para manter exatamente o mesmo visual
  // tanto na prévia quanto na captura feita pelo html2canvas/html2pdf.
