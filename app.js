@@ -1139,12 +1139,12 @@ function buildOrderHistoryInsights(){
  (data.orderHistory||[]).forEach(cycleRecord=>(cycleRecord.items||[]).forEach(item=>{
   if(!item.productId)return;
   const rows=grouped.get(item.productId)||[];
-  rows.push({...item,savedAt:cycleRecord.savedAt,cycleLabel:cycleRecord.label,cycleId:cycleRecord.id});
+  rows.push({...item,weekStart:cycleRecord.weekStart,savedAt:cycleRecord.savedAt,cycleLabel:cycleRecord.label,cycleId:cycleRecord.id});
   grouped.set(item.productId,rows);
  }));
  const result=new Map();
  grouped.forEach((rows,id)=>{
-  rows.sort((a,b)=>String(a.savedAt).localeCompare(String(b.savedAt)));
+  rows.sort((a,b)=>String(a.savedAt).localeCompare(String(b.savedAt)));const byWeek=new Map();rows.forEach(row=>byWeek.set(row.weekStart||String(row.savedAt).slice(0,10),row));rows=[...byWeek.values()].sort((a,b)=>String(a.savedAt).localeCompare(String(b.savedAt)));
   const recent=rows.slice(-4),latest=recent[recent.length-1],valid=recent.filter(x=>n(x.gc)>0&&n(x.mtc)>0&&n(x.packageSize)>0&&Number.isFinite(Number(x.impliedMtc)));
   const over=recent.filter(x=>x.needPackages>0&&x.suggested!=null&&x.requested!=null&&x.requested>x.suggested+Math.max(.5,x.suggested*.1)&&x.stock>=x.needPackages*.25);
   const under=recent.filter(x=>x.needPackages>0&&x.suggested!=null&&x.requested!=null&&x.requested<x.suggested-Math.max(.5,x.suggested*.1)&&(x.stock+x.incoming)<x.needPackages*.25);
