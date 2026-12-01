@@ -1148,7 +1148,7 @@ function applyPermissions(){
  const readOnly=(isSupervisor()&&page!=="profile")||(isGp()&&page==="products");
  if(!readOnly)return;
  document.querySelectorAll("#content input,#content select,#content textarea,#content button").forEach(el=>{
-  if(el.matches("[data-page],[data-cat],[data-cycle],[data-count-category],#count-group,#other-category,#print-count,#pdf-count,#share-count,#primary-calendar-month,#primary-calendar-year,#primary-calendar-print,[data-wl-type],#wl-date,[data-wl-print],[data-wl-download],[data-wl-share]"))return;
+  if(el.matches("[data-page],[data-cat],[data-cycle],[data-count-category],#count-group,#other-category,#print-count,#pdf-count,#share-count,#primary-calendar-month,#primary-calendar-year,#primary-calendar-print,[data-wl-type],#wl-date,[data-wl-print],[data-wl-download],[data-wl-share],#about-install-app,#about-check-update,#about-apply-update"))return;
   el.disabled=true;
  });
  document.querySelectorAll("#content #save-gc,#content #save-count,#content #save-order,#content #new-product-form button").forEach(el=>el.hidden=true);
