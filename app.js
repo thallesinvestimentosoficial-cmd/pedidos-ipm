@@ -1196,7 +1196,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.171";;
+const APP_VERSION="2.0.172";;
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
@@ -1271,9 +1271,11 @@ function applyIPMUpdate(setStatus){
  location.reload();
 }
 if("serviceWorker"in navigator){
- navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{appSwRegistration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showAppUpdate();reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)showAppUpdate();});});}).catch(error=>console.warn("Service worker indisponível:",error));
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!manualUpdateRequested)return;manualUpdateRequested=false;window.__ipmUpdateReloading=true;location.reload();});
+ navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{appSwRegistration=reg;reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)autoApplyIPMUpdate(reg);});});autoCheckAndApplyIPMUpdate(reg);}).catch(error=>console.warn("Service worker indisponível:",error));
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!manualUpdateRequested&&!window.__ipmAutomaticUpdateRequested)return;manualUpdateRequested=false;window.__ipmAutomaticUpdateRequested=false;window.__ipmUpdateReloading=true;location.reload();});
 }
+function autoApplyIPMUpdate(reg){if(!reg?.waiting||!navigator.serviceWorker.controller||window.__ipmUpdateReloading)return;window.__ipmAutomaticUpdateRequested=true;reg.waiting.postMessage({type:"SKIP_WAITING"});}
+async function autoCheckAndApplyIPMUpdate(reg){if(window.__ipmAutoUpdateCheckRunning)return;window.__ipmAutoUpdateCheckRunning=true;try{const result=await checkIPMUpdate();if(result==="available"||result==="installing"){if(reg.waiting){autoApplyIPMUpdate(reg);return;}const ready=await waitForIPMWorker(reg,30000);if(ready)autoApplyIPMUpdate(reg);}}catch(error){console.warn("Verificação automática de atualização ignorada:",error);}finally{window.__ipmAutoUpdateCheckRunning=false;}}
 function waitForIPMWorker(reg,timeout=30000){
  return new Promise(resolve=>{
   let finished=false,timer;
