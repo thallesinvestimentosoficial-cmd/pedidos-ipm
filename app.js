@@ -846,9 +846,9 @@ function wireAIStudio(){
   if(!originalFile||!nameInput.value.trim()||!roleInput.value.trim()||processing)return;
   processing=true;generated=false;generate.innerHTML="<span>✧</span> REMOVENDO FUNDO COM IA…";setStatus("IA analisando a pessoa e removendo o cenário…");$("#ai-download-profile").disabled=true;$("#ai-share-profile").disabled=true;enable();
   try{
-   const mod=await import("https://esm.sh/@imgly/background-removal@1.5.6?bundle"),removeBackground=mod.removeBackground||mod.default;
+   const mod=await import("https://esm.sh/@imgly/background-removal@1.7.0?bundle"),removeBackground=mod.removeBackground||mod.default;
    if(typeof removeBackground!=="function")throw new Error("O mecanismo de remoção não foi carregado.");
-   const png=await removeBackground(originalFile,{model:"medium",output:{format:"image/png",quality:1},progress:(key,current,total)=>{if(key==="compute:inference"||key==="compute:mask")setStatus("IA processando recorte… "+Math.round(current/Math.max(total,1)*100)+"%")}});
+   const png=await removeBackground(originalFile,{publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",model:"medium",output:{format:"image/png",quality:1},progress:(key,current,total)=>{if(key==="compute:inference"||key==="compute:mask")setStatus("IA processando recorte… "+Math.round(current/Math.max(total,1)*100)+"%")}});
    cutout=await loadImage(png);draw();empty.hidden=true;generated=true;setStatus("Fundo removido · pessoa integrada ao cenário IPM");$("#ai-download-profile").disabled=false;$("#ai-share-profile").disabled=false;toast("Fundo removido e pessoa integrada ao cenário.");
   }catch(error){console.error("IPM AI background removal:",error);cutout=null;draw();setStatus("Não foi possível remover o fundo. Verifique a conexão e tente novamente.");toast("A remoção automática falhou: "+(error?.message||"tente novamente."));}
   finally{processing=false;generate.innerHTML="<span>✧</span> GERAR PERFIL <i>→</i>";enable()}
