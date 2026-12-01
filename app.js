@@ -1316,11 +1316,12 @@ async function startApp(){
    const rows=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");
    if(rows&&rows.length&&rows[0].payload){
     const remote=rows[0].payload;
-    if(!hadPendingLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
+    const preserveLocal=hadPendingLocal||localStorage.getItem("ipm-cloud-pending")==="1";
+    if(!preserveLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
     data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
     data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
     ensureInitialEquipmentList();
-    products=mergeProducts(base,hadPendingLocal?products:remote.products);
+    products=mergeProducts(base,preserveLocal?products:remote.products);
     cloudUpdatedAt=rows[0].updated_at;
    }else{
     cloudReady=true;
@@ -1328,7 +1329,7 @@ async function startApp(){
    }
    localStorage.setItem("pedidos-ipm",JSON.stringify(data));
    localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));
-   cloudReady=true;if(hadPendingLocal){cloudDirty=true;localChangeVersion++;try{await writeCloudState()}catch(syncError){console.warn("Alterações locais ainda aguardam sincronização:",syncError)}}else{try{await writeCloudState()}catch(syncError){console.warn("Catálogo atualizado localmente; sincronização remota pendente:",syncError)}}render();window.dispatchEvent(new CustomEvent("ipm:cloud-ready"));
+   cloudReady=true;if(preserveLocal){cloudDirty=true;localChangeVersion++;try{await writeCloudState()}catch(syncError){console.warn("Alterações locais ainda aguardam sincronização:",syncError)}}else{try{await writeCloudState()}catch(syncError){console.warn("Catálogo atualizado localmente; sincronização remota pendente:",syncError)}}render();window.dispatchEvent(new CustomEvent("ipm:cloud-ready"));
   }catch(syncError){
    console.error("Falha ao sincronizar IPM 2.0:",syncError);
    cloudReady=false;render();
