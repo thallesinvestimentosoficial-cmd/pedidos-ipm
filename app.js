@@ -814,7 +814,7 @@ function render(){
  const deniedGp=["history","users"].includes(page);
  if(isPorter()&&!["admin_agua_luz","profile"].includes(page))page="admin_agua_luz";
  if((page==="admin_projections"||page.startsWith("admin_"))&&!isGun()&&!isPorter()&&!(isGp()&&page==="admin_agua_luz"))page="overview";
- if(isTrainer()&&!["primary_calendar","trainer_orders","water_light","profile"].includes(page))page="primary_calendar";
+ if(isTrainer()&&!["primary_calendar","trainer_orders","water_light","ai_studio","profile"].includes(page))page="primary_calendar";
  if((page==="password_generator"&&!isGun())||!pageViews[page]||(isSupervisor()&&deniedSupervisor&&!isTrainer())||(isGp()&&deniedGp)||(!isGun()&&!isGp()&&["products","orders"].includes(page)))page=isTrainer()?"primary_calendar":"overview";
  if(lastRenderedPage!==null&&lastRenderedPage!==page){
   if(!backNavigation)pageHistory.push(lastRenderedPage);
