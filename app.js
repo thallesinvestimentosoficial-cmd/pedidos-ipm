@@ -935,15 +935,15 @@ async function loadActiveUsers(){
  list.innerHTML='<div class="users-loading">Atualizando lista...</div>';
  try{
   const result=await userAdmin("list");
-  const active=(result.users||[]).filter(user=>user.active);
-  if(count)count.textContent=active.length+" ativos";
-  if(!active.length){list.innerHTML='<div class="users-empty"><strong>Nenhum usuário ativo cadastrado.</strong><span>Crie o primeiro usuário no formulário acima.</span></div>';return}
+  const users=result.users||[],activeCount=users.filter(user=>user.active).length,inactiveCount=users.length-activeCount;
+  if(count)count.textContent=users.length+" total · "+activeCount+" ativos · "+inactiveCount+" inativos";
+  if(!users.length){list.innerHTML='<div class="users-empty"><strong>Nenhum usuário cadastrado.</strong><span>Crie o primeiro usuário no formulário acima.</span></div>';return}
   list.innerHTML='<div class="users-table-wrap"><table class="users-table"><thead><tr><th>Usuário</th><th>Cargo</th><th>Conta</th><th>Ações</th></tr></thead><tbody>'+
-   active.map(user=>{
-    const role=user.role==="admin"?"gun":user.role;
+   users.map(user=>{
+    const role=user.role==="admin"?"gun":user.role,active=!!user.active;
     const options=USER_ROLE_OPTIONS.map(([value,label])=>'<option value="'+value+'" '+(role===value?"selected":"")+'>'+label+'</option>').join("");
     const self=user.user_id===authUserId();
-    return '<tr data-user-id="'+escapeUserText(user.user_id)+'"><td><div class="user-name-cell"><b>'+escapeUserText(user.display_name||user.username)+'</b><small>@'+escapeUserText(user.username)+'</small></div></td><td><select class="user-role-select" data-user-role>'+options+'</select></td><td><div class="user-account-status"><span class="user-status-active"><i></i> Ativo</span>'+(user.force_password_reset?'<small class="user-reset-pending">Reset de senha solicitado</small>':'')+'</div></td><td><div class="user-row-actions"><button type="button" class="btn secondary" data-user-save>Salvar cargo</button><button type="button" class="btn secondary user-reset-btn" data-user-reset '+(self||user.force_password_reset?'disabled title="Reset já solicitado ou conta atual"':'')+'>'+(user.force_password_reset?'Reset solicitado':'Resetar senha')+'</button><button type="button" class="btn secondary" data-user-disable '+(self?'disabled title="Não é possível desativar seu próprio acesso"':'')+'>Desativar</button><button type="button" class="btn danger" data-user-delete '+(self?'disabled title="Não é possível excluir sua própria conta"':'')+'>Excluir</button></div></td></tr>';
+    return '<tr data-user-id="'+escapeUserText(user.user_id)+'" data-active="'+active+'"><td><div class="user-name-cell"><b>'+escapeUserText(user.display_name||user.username)+'</b><small>@'+escapeUserText(user.username)+'</small></div></td><td><select class="user-role-select" data-user-role>'+options+'</select></td><td><div class="user-account-status"><span class="'+(active?'user-status-active':'user-status-inactive')+'"><i></i> '+(active?'Ativo':'Inativo')+'</span>'+(user.force_password_reset?'<small class="user-reset-pending">Reset de senha solicitado</small>':'')+'</div></td><td><div class="user-row-actions"><button type="button" class="btn secondary" data-user-save>Salvar cargo</button>'+(active?'<button type="button" class="btn secondary user-reset-btn" data-user-reset '+(self||user.force_password_reset?'disabled title="Reset já solicitado ou conta atual"':'')+'>'+(user.force_password_reset?'Reset solicitado':'Resetar senha')+'</button>':'')+'<button type="button" class="btn secondary" data-user-disable '+(self?'disabled title="Não é possível alterar seu próprio acesso"':'')+'>'+(active?'Desativar':'Ativar')+'</button><button type="button" class="btn danger" data-user-delete '+(self?'disabled title="Não é possível excluir sua própria conta"':'')+'>Excluir</button></div></td></tr>';
    }).join("")+'</tbody></table></div>';
  }catch(error){
   if(count)count.textContent="Erro";
@@ -989,7 +989,7 @@ function wireUsers(){
   button.disabled=true;
   try{
    if(button.matches("[data-user-save]")){
-    await userAdmin("update",{user_id:userId,role:row.querySelector("[data-user-role]").value,active:true});
+    await userAdmin("update",{user_id:userId,role:row.querySelector("[data-user-role]").value,active:row.dataset.active==="true"});
     toast("Cargo atualizado.");await loadActiveUsers();
    }else if(button.matches("[data-user-reset]")){
     if(!confirm("Solicitar redefinição de senha para este usuário? Na próxima vez que entrar, ele precisará cadastrar uma nova senha antes de acessar o aplicativo."))return;
@@ -997,9 +997,10 @@ function wireUsers(){
     toast("Reset solicitado. A pessoa deverá criar uma nova senha no próximo login.");
     await loadActiveUsers();
    }else if(button.matches("[data-user-disable]")){
-    if(!confirm("Desativar este usuário? Ele não poderá entrar no aplicativo."))return;
-    await userAdmin("update",{user_id:userId,role:row.querySelector("[data-user-role]").value,active:false});
-    toast("Usuário desativado.");await loadActiveUsers();
+    const activate=row.dataset.active!=="true";
+    if(!confirm(activate?"Reativar este usuário e liberar o acesso ao aplicativo?":"Desativar este usuário? Ele não poderá entrar no aplicativo."))return;
+    await userAdmin("update",{user_id:userId,role:row.querySelector("[data-user-role]").value,active:activate});
+    toast(activate?"Usuário reativado com sucesso.":"Usuário desativado.");await loadActiveUsers();
    }else if(button.matches("[data-user-delete]")){
     if(!confirm("Excluir permanentemente este usuário? Esta ação não poderá ser desfeita."))return;
     await userAdmin("delete",{user_id:userId});
