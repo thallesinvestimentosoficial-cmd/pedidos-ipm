@@ -502,7 +502,7 @@ function bindWaterLightPdfActions(){
   if(monthButton&&root.contains(monthButton)){
    event.preventDefault();event.stopPropagation();
    const monthKey=root.querySelector("#wl-report-month")?.value;
-   if(!monthKey||!/^\\d{4}-\\d{2}$/.test(monthKey)){toast("Selecione o mês do relatório.");return}
+   if(!monthKey||!/^[0-9]{4}-[0-9]{2}$/.test(monthKey)){toast("Selecione o mês do relatório.");return}
    try{await printReportPdf(waterLightFullReportHtml(monthKey+"-01"),"relatorio-acumulado-agua-e-luz-"+monthKey+".pdf","Voltar para Água e Luz");}
    catch(error){console.error("Falha ao imprimir acumulado mensal de Água e Luz:",error);toast("Não foi possível gerar o relatório: "+(error?.message||"erro inesperado"));}
    return;
@@ -1387,7 +1387,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.196";
+const APP_VERSION="2.0.197";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
