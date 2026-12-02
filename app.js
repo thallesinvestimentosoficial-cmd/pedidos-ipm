@@ -438,7 +438,7 @@ function waterLightReportData(type,monthKey=waterLightDate){
  const max=rows.reduce((best,x)=>!best||x.value>best.value?x:best,null),min=rows.reduce((best,x)=>!best||x.value<best.value?x:best,null);
  const recent=rows.slice(-3),prior=rows.slice(-6,-3),recentAvg=recent.length?recent.reduce((s,x)=>s+x.value,0)/recent.length:0,priorAvg=prior.length?prior.reduce((s,x)=>s+x.value,0)/prior.length:0;
  const trend=recent.length>=2&&prior.length?recentAvg>priorAvg*1.03?"Aumentando":recentAvg<priorAvg*.97?"Diminuindo":"Estável":"Dados insuficientes";
- return {cfg,rows,total,avg,max,min,trend,recentAvg,priorAvg,month:start.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})};
+ return {cfg,rows,total,avg,max,min,trend,recentAvg,priorAvg,month:selected.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})};
 }
 function waterLightReportHtml(type){
  const r=waterLightReportData(type),fmtDateKey=k=>new Date(k+"T12:00:00").toLocaleDateString("pt-BR");
@@ -1387,7 +1387,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.198";
+const APP_VERSION="2.0.199";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
