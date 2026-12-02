@@ -246,3 +246,15 @@
  #app-shell.controle-ipm-mode .cipm-board-editor .cipm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #app-shell.controle-ipm-mode .cipm-board-legend{justify-content:flex-start}
 }
+
+/* Semáforo do quadro: metas negativas — mais negativo que o limite = fora da meta */
+#app-shell.controle-ipm-mode .cipm-status-value.good i,
+#app-shell.controle-ipm-mode .cipm-month-status.good i,
+#app-shell.controle-ipm-mode .cipm-board-legend i.good{background:#169b59}
+#app-shell.controle-ipm-mode .cipm-status-value.bad i,
+#app-shell.controle-ipm-mode .cipm-month-status.bad i,
+#app-shell.controle-ipm-mode .cipm-board-legend i.bad{background:#dc2626}
+#app-shell.controle-ipm-mode .cipm-status-value.bad,
+#app-shell.controle-ipm-mode .cipm-month-status.bad{color:#c52222}
+#app-shell.controle-ipm-mode .cipm-status-value.good,
+#app-shell.controle-ipm-mode .cipm-month-status.good{color:#16834b}
