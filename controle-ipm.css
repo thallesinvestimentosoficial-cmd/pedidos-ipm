@@ -351,3 +351,45 @@
 #app-shell.controle-ipm-mode .cipm-overview-legend span{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:650;color:#657185}
 #app-shell.controle-ipm-mode .cipm-overview-legend i{width:9px;height:9px;flex:0 0 9px;border-radius:50%}
 @media(max-width:600px){#app-shell.controle-ipm-mode .cipm-overview-type-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#app-shell.controle-ipm-mode .cipm-overview-type-tabs button{justify-content:center;padding:10px 8px;font-size:11px}}
+
+
+/* Navegação compacta e discreta do Controle IPM */
+#app-shell.controle-ipm-mode .cipm-module-tabs{
+  display:flex;flex-wrap:wrap;gap:5px;padding:6px;
+  background:#f6f7f9;border:1px solid #e9edf1;border-radius:12px;
+}
+#app-shell.controle-ipm-mode .cipm-module-tabs button{
+  min-height:34px;padding:7px 11px;border:0;border-radius:8px;
+  background:transparent;color:#687384;font-size:12px;font-weight:650;
+  box-shadow:none;transition:background .15s,color .15s;
+}
+#app-shell.controle-ipm-mode .cipm-module-tabs button.active{
+  background:#fff;color:#293241;box-shadow:0 1px 4px #15223812;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs{
+  display:grid;grid-template-columns:1fr;gap:0;padding:0;
+  background:transparent;border:0;border-radius:0;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs button{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:38px;padding:9px 12px;margin:0;
+  border:0;border-bottom:1px solid #edf0f3;border-radius:0;
+  background:#fff;color:#596273;text-align:left;font-size:13px;font-weight:600;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs button::after{
+  content:"";width:7px;height:7px;border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;transform:rotate(45deg);
+  opacity:.45;margin-right:3px;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs button.active{
+  background:#f7f8fa;color:#263447;box-shadow:none;
+  border-left:3px solid #d93636;padding-left:9px;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs button.active::after{
+  transform:rotate(225deg);opacity:.65;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs button:last-child{border-bottom:0}
+@media(max-width:650px){
+ #app-shell.controle-ipm-mode .cipm-module-tabs{gap:4px;padding:5px}
+ #app-shell.controle-ipm-mode .cipm-module-tabs button{font-size:11px;padding:7px 9px;min-height:32px}
+}
