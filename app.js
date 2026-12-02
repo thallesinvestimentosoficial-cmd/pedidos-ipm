@@ -1367,7 +1367,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.190";
+const APP_VERSION="2.0.191";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
@@ -1423,7 +1423,7 @@ async function checkIPMUpdate(){
  if(relation>0)window.__ipmRemoteVersion=remoteVersion;
  const reg=await ensureAppServiceWorker();
  try{await reg.update();}catch(error){console.warn("Não foi possível atualizar o Service Worker:",error);}
- if(reg.waiting&&navigator.serviceWorker.controller){showAppUpdate();return "available";}
+ if(reg.waiting){showAppUpdate();return "available";}
  if(reg.installing){if(relation>0)window.__ipmRemoteVersion=remoteVersion;return "installing";}
  if(relation>0)return "available";
  if(relation<0)return "server-behind";
@@ -1447,15 +1447,15 @@ if("serviceWorker"in navigator){
 }
 function autoApplyIPMUpdate(reg){if(!reg?.waiting||!navigator.serviceWorker.controller||window.__ipmUpdateReloading)return;window.__ipmAutomaticUpdateRequested=true;reg.waiting.postMessage({type:"SKIP_WAITING"});}
 async function autoCheckAndApplyIPMUpdate(reg){if(window.__ipmAutoUpdateCheckRunning)return;window.__ipmAutoUpdateCheckRunning=true;try{const result=await checkIPMUpdate();if(result==="available"||result==="installing"){if(reg.waiting){autoApplyIPMUpdate(reg);return;}const ready=await waitForIPMWorker(reg,30000);if(ready)autoApplyIPMUpdate(reg);}}catch(error){console.warn("Verificação automática de atualização ignorada:",error);}finally{window.__ipmAutoUpdateCheckRunning=false;}}
-function waitForIPMWorker(reg,timeout=30000){
+function waitForIPMWorker(reg,timeout=90000){
  return new Promise(resolve=>{
   let finished=false,timer;
   const done=value=>{if(finished)return;finished=true;clearTimeout(timer);reg.removeEventListener("updatefound",onFound);resolve(value);};
-  const watch=worker=>{if(!worker)return;if(worker.state==="installed"&&navigator.serviceWorker.controller){done(true);return;}worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)done(true);else if(worker.state==="redundant")done(false);});};
+  const watch=worker=>{if(!worker)return;if(worker.state==="installed"){done(true);return;}worker.addEventListener("statechange",()=>{if(worker.state==="installed")done(true);else if(worker.state==="redundant")done(!!reg.waiting);});};
   const onFound=()=>watch(reg.installing);
-  if(reg.waiting&&navigator.serviceWorker.controller){done(true);return;}
+  if(reg.waiting){done(true);return;}
   watch(reg.installing);reg.addEventListener("updatefound",onFound);
-  timer=setTimeout(()=>done(!!(reg.waiting&&navigator.serviceWorker.controller)),timeout);
+  timer=setTimeout(()=>done(!!reg.waiting),timeout);
  });
 }
 $("#app-version-badge")?.addEventListener("click",async()=>{
@@ -1467,14 +1467,19 @@ $("#app-version-badge")?.addEventListener("click",async()=>{
   const reg=appSwRegistration;
   if(result==="available"||result==="installing"){
    showAppUpdate();
-   if(!reg?.waiting&&!(await waitForIPMWorker(reg))){
-    toast("A atualização foi encontrada, mas ainda não terminou de baixar. Tente novamente em instantes.");
+   const ready=reg?.waiting||await waitForIPMWorker(reg,90000);
+   if(!ready){
+    toast("Não foi possível concluir o download da atualização. Confira a conexão e tente novamente.");
     return;
    }
-   if(reg?.waiting&&navigator.serviceWorker.controller){
-    toast("Aplicando atualização...");
+   if(reg?.waiting){
+    toast("Atualização encontrada. Aplicando agora...");
     applyIPMUpdate();
-   }else toast("A atualização foi preparada. Reabra o IPM para concluir.");
+   }else{
+    manualUpdateRequested=true;
+    window.__ipmUpdateReloading=true;
+    location.reload();
+   }
   }else if(result==="server-behind")toast("A versão publicada parece ser anterior à versão aberta. Aguarde a publicação terminar e tente novamente.");
   else toast("Consulta concluída: você já está usando a versão publicada "+APP_VERSION+".");
  }catch(error){console.error("Falha ao verificar/aplicar atualização:",error);toast("Não foi possível atualizar agora. Confira sua conexão e tente novamente.");}
