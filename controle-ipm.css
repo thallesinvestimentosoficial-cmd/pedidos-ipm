@@ -42,3 +42,8 @@
 .cipm-sidebar-subnav .cipm-subnav-item:hover,.cipm-sidebar-subnav .cipm-subnav-item.active{background:rgba(255,255,255,.09);color:var(--sidebar-text,#fff)}
 .cipm-subnav-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:currentColor;opacity:.65}
 .cipm-sidebar-subnav .cipm-subnav-item.active .cipm-subnav-dot{opacity:1;background:#e9b83d}
+
+/* No Controle IPM, o banner do módulo substitui o título duplicado do cabeçalho global */
+#app-shell.controle-ipm-mode .pagebar-heading-group{display:none!important}
+#app-shell.controle-ipm-mode .ipm-header-main{min-height:58px;justify-content:flex-end}
+#app-shell.controle-ipm-mode .cipm-hero{margin-top:0}
