@@ -2635,3 +2635,21 @@ body{background:#e9eef2}
 .trainer-order-record-main p{margin:0;color:var(--muted,#718096);font-size:12px}
 .trainer-order-record-actions{justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:620px){.trainer-order-fields{grid-template-columns:1fr}.trainer-order-record{align-items:flex-start;flex-direction:column}.trainer-order-record-actions{width:100%}.trainer-order-record-actions .btn{flex:1}.trainer-order-form-head{align-items:flex-start}}
+
+
+/* Ajuste fluido de largura para desktop, tablet e janelas redimensionáveis */
+#app-shell{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+#app-shell .main-area{min-width:0;max-width:100%;flex:1 1 auto;width:auto}
+#app-shell .content{width:100%;min-width:0;max-width:1500px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+#app-shell .content>*{min-width:0;max-width:100%}
+@media(min-width:701px) and (max-width:1000px){
+ #app-shell .sidebar{width:clamp(190px,24vw,230px)}
+ #app-shell .main-area{margin-left:clamp(190px,24vw,230px);width:auto;min-width:0;flex:1 1 0}
+ #app-shell .content{padding-left:clamp(12px,2.2vw,22px);padding-right:clamp(12px,2.2vw,22px)}
+}
+@media(min-width:701px) and (max-width:820px){
+ #app-shell .topbar{padding-left:16px;padding-right:16px}
+ #app-shell .pagebar{min-width:0}
+ #app-shell .top-profile{min-width:0;max-width:48%;}
+ #app-shell .top-profile strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
