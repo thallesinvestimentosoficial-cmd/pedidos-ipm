@@ -444,7 +444,6 @@
     $("#cipm-waste-type")?.addEventListener("change",e=>{const opts=(cache.wasteItems||[]).filter(x=>x.unit===unit&&x.active&&x.waste_type===e.target.value);$("#cipm-waste-item").innerHTML=opts.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("")});
   }
   async function init(){
-    // Mantém a escala fixa nos dispositivos móveis, sem gesto de pinça para ampliar/reduzir.
     if(!window.__ipmNoZoomBound){window.__ipmNoZoomBound=true;document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener("keydown",e=>{if(e.ctrlKey&&["+","+","=","-","_","0"].includes(e.key))e.preventDefault()});}
     busy=true;render();try{await refreshAll();const availableMonths=(cache.daily||[]).map(x=>String(x.entry_date||"").slice(0,7)).filter(x=>/^\\d{4}-\\d{2}$/.test(x)).sort();if(availableMonths.length)dashboardMonth=availableMonths[availableMonths.length-1]}finally{busy=false;render()}}
   window.ControleIPM={render,wire,init,getTab:()=>tab,setTab:(next)=>{const allowed=["dashboard","daily",...(isAdmin()?["items"]:[]),"weekly","kiosk","reports",...(isAdmin()?["audit"]:[])];if(allowed.includes(next)){tab=next;render()}},refresh:()=>run(async()=>{busy=true;render();await refreshAll();busy=false;render()})};
