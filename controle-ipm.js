@@ -119,7 +119,7 @@
     if(!item)throw new Error("Selecione um produto válido.");
     if(isManager()&&!isAdmin()&&date!==today())throw new Error("O GP pode lançar somente na data atual.");
     const existing=(cache.daily||[]).find(x=>x.entry_date===date&&x.product_name.toLowerCase()===item.name.toLowerCase());
-    const payload={entry_date:date,manager_name:$("#cipm-daily-manager").value,shift:$("#cipm-daily-shift").value,daily_item_id:item.id,product_name:item.name,result_value:n($("#cipm-daily-value").value),unit:$("#cipm-daily-unit").value,notes:$("#cipm-daily-notes").value,updated_by:userId()};
+    const payload={entry_date:date,manager_name:$("#cipm-daily-manager").value,shift:$("#cipm-daily-shift").value,daily_item_id:item.id,product_name:item.name,result_value:n($("#cipm-daily-value").value),unit:$("#cipm-daily-unit").value,notes:$("#cipm-daily-notes").value,expected_value:$("#cipm-daily-expected").value===""?null:n($("#cipm-daily-expected").value),measured_quantity:$("#cipm-daily-measured").value===""?null:n($("#cipm-daily-measured").value),loss_quantity:$("#cipm-daily-loss").value===""?null:n($("#cipm-daily-loss").value),loss_percent:$("#cipm-daily-loss-pct").value===""?null:n($("#cipm-daily-loss-pct").value),updated_by:userId()};
     if(existing&&isAdmin())await api(tables.daily,"PATCH","id=eq."+existing.id,payload,"return=minimal");
     else if(existing)throw new Error("Já existe um lançamento deste item nesta data. Solicite ao GUN a correção do histórico.");
     else await api(tables.daily,"POST","",payload,"return=minimal");
@@ -160,7 +160,10 @@
     if(name==="save-period")return savePeriod();
     if(name==="save-inventory")return saveInventory();
     if(name==="print-inventory"||name==="print-report"){window.print();return}
+    if(name==="edit-daily-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");const item=(cache.dailyItems||[]).find(x=>x.id===el.dataset.id);if(!item)return;const next=prompt("Nome do item:",item.name);if(next===null)return;if(!next.trim())throw new Error("Informe o nome do item.");await api(tables.dailyItems,"PATCH","id=eq."+item.id,{name:next.trim(),updated_by:userId()},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Nome do item alterado: "+item.name+" → "+next.trim());render();notify("Item atualizado.");return}
     if(name==="toggle-daily-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");await api(tables.dailyItems,"PATCH","id=eq."+el.dataset.id,{active:el.dataset.active!=="true"},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Status do item diário alterado: "+el.dataset.id);render();notify("Item atualizado.");return}
+    if(name==="edit-waste-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");const item=(cache.wasteItems||[]).find(x=>x.id===el.dataset.id);if(!item)return;const next=prompt("Nome do item de desperdício:",item.name);if(next===null)return;if(!next.trim())throw new Error("Informe o nome.");await api(tables.wasteItems,"PATCH","id=eq."+item.id,{name:next.trim(),updated_by:userId()},"return=minimal");await refreshAll();await audit("ITEM_DESPERDICIO","Item alterado: "+item.name+" → "+next.trim());render();return}
+    if(name==="toggle-waste-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");const item=(cache.wasteItems||[]).find(x=>x.id===el.dataset.id);if(!item)return;await api(tables.wasteItems,"PATCH","id=eq."+item.id,{active:el.dataset.active!=="true",updated_by:userId()},"return=minimal");await refreshAll();await audit("ITEM_DESPERDICIO","Status do item alterado: "+item.name);render();return}
     if(name==="move-item"){if(!isAdmin())return;const items=(cache.kioskItems||[]).filter(x=>x.unit===unit).sort((a,b)=>a.position-b.position),idx=items.findIndex(x=>x.id===el.dataset.id),next=items[idx+Number(el.dataset.dir)];if(!next)return;await api(tables.kioskItems,"PATCH","id=eq."+items[idx].id,{position:next.position},"return=minimal");await api(tables.kioskItems,"PATCH","id=eq."+next.id,{position:items[idx].position},"return=minimal");await refreshAll();await audit("ORDEM_QUIOSQUE","Ordem do inventário alterada.");render();return}
     if(name==="edit-daily"){if(!isAdmin())return;const row=(cache.daily||[]).find(x=>x.id===el.dataset.id);if(!row)return;const value=prompt("Novo resultado para "+row.product_name+":",row.result_value);if(value===null)return;await api(tables.daily,"PATCH","id=eq."+row.id,{result_value:n(value),updated_by:profile().user_id||null},"return=minimal");await refreshAll();await audit("EDICAO_HISTORICO","Lançamento histórico corrigido: "+row.product_name+" · "+row.entry_date);render();notify("Histórico corrigido pelo GUN.");}
   }
@@ -169,6 +172,7 @@
     root.onclick=e=>{const el=e.target.closest("[data-cipm]");if(el)run(()=>action(el.dataset.cipm,el))};
     $("#cipm-daily-form")?.addEventListener("submit",e=>{e.preventDefault();run(()=>saveDaily(e.currentTarget))});
     $("#cipm-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const name=$("#cipm-item-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.dailyItems,"POST","",{name,active:true},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Item diário cadastrado: "+name);render();notify("Item cadastrado.")})});
+    $("#cipm-waste-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const type=$("#cipm-waste-admin-type").value,name=$("#cipm-waste-admin-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.wasteItems,"POST","",{unit,waste_type:type,name,active:true},"return=minimal");await refreshAll();await audit("ITEM_DESPERDICIO","Item cadastrado: "+unit+" · "+type+" · "+name);render();notify("Item de desperdício cadastrado.")})});
     $("#cipm-waste-form")?.addEventListener("submit",e=>{e.preventDefault();run(()=>saveWaste(e.currentTarget))});
     $("#cipm-unit")?.addEventListener("change",e=>{unit=e.target.value;render()});
     $("#cipm-inv-date")?.addEventListener("change",e=>{inventoryDate=e.target.value;render()});
@@ -177,6 +181,12 @@
     $("#cipm-period-type")?.addEventListener("change",()=>render());
     $("#cipm-half")?.addEventListener("change",()=>{});
     $("#cipm-week-month")?.addEventListener("change",e=>{periodMonth=e.target.value;render()});
+    $("#cipm-report-type")?.addEventListener("change",e=>{reportType=e.target.value;render()});
+    $("#cipm-report-date")?.addEventListener("change",e=>{reportDate=e.target.value;render()});
+    $("#cipm-report-month")?.addEventListener("change",e=>{reportMonth=e.target.value;render()});
+    $("#cipm-report-half")?.addEventListener("change",e=>{reportHalf=Number(e.target.value);render()});
+    const filterDaily=()=>{const from=$("#cipm-filter-from")?.value||"",to=$("#cipm-filter-to")?.value||"",product=$("#cipm-filter-product")?.value||"";document.querySelectorAll("[data-daily-row]").forEach(row=>{const d=row.dataset.date;row.hidden=!!((from&&d<from)||(to&&d>to)||(product&&row.dataset.product!==product.toLowerCase()))})};
+    ["cipm-filter-from","cipm-filter-to","cipm-filter-product"].forEach(id=>$("#"+id)?.addEventListener("change",filterDaily));
     $("#cipm-period-month")?.addEventListener("change",e=>{periodMonth=e.target.value;render()});
     $("#cipm-week")?.addEventListener("change",()=>render());
     $("#cipm-waste-type")?.addEventListener("change",e=>{const opts=(cache.wasteItems||[]).filter(x=>x.unit===unit&&x.active&&x.waste_type===e.target.value);$("#cipm-waste-item").innerHTML=opts.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("")});
