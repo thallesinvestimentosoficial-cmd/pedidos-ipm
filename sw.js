@@ -1,5 +1,5 @@
-const CACHE='pedidos-ipm-v193';
-const ASSETS=['./','./index.html','./styles.css','./startup.css','./startup.js','./auth.js','./app.js','./products.json','./manifest.webmanifest','./icon.svg?v=3','./apple-touch-icon.png?v=3'];
+const CACHE='pedidos-ipm-v194';
+const ASSETS=['./','./index.html','./styles.css','./startup.css','./startup.js','./auth.js','./app.js','./controle-ipm.js','./controle-ipm.css','./products.json','./manifest.webmanifest','./icon.svg?v=3','./apple-touch-icon.png?v=3'];
 const NETWORK_FIRST=['./','./index.html','./styles.css','./startup.css','./startup.js','./auth.js','./app.js','./products.json','./manifest.webmanifest'];
 
 self.addEventListener('install',event=>{
