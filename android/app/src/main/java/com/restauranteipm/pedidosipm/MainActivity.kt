@@ -24,6 +24,9 @@ class MainActivity : Activity() {
         webView = WebView(this)
         webView.setBackgroundColor(Color.rgb(7, 21, 35))
         webView.settings.javaScriptEnabled = true
+        webView.settings.setSupportZoom(false)
+        webView.settings.builtInZoomControls = false
+        webView.settings.displayZoomControls = false
         webView.settings.domStorageEnabled = true
         webView.settings.databaseEnabled = true
         webView.settings.cacheMode = WebSettings.LOAD_DEFAULT
