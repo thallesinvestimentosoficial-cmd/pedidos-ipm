@@ -1282,6 +1282,7 @@ function exportCount(mode){
   printReportPdf(html,filename);
 }
 function applyPermissions(){
+ if(page==="controle_ipm")return;
  const readOnly=(isSupervisor()&&!isTrainer()&&page!=="profile")||(isGp()&&page==="products");
  if(!readOnly)return;
  document.querySelectorAll("#content input,#content select,#content textarea,#content button").forEach(el=>{
