@@ -158,3 +158,38 @@
 .cipm-dashboard-grid .cipm-panel{min-width:0}
 @media(max-width:760px){.cipm-dashboard-grid{grid-template-columns:1fr}.cipm-dashboard-wide{grid-column:auto}.cipm-chart{min-height:190px}.cipm-dashboard-filter{align-items:stretch}.cipm-dashboard-filter .cipm-field{width:100%}.cipm-dashboard-filter>span{padding:0}}
 @media(max-width:420px){.cipm-chart-label{font-size:9px}.cipm-chart{min-height:170px}.cipm-chart-legend{gap:7px 10px}.cipm-chart-legend span{font-size:10px}}
+
+
+/* Visão geral fiel ao painel legado */
+#app-shell.controle-ipm-mode .cipm-dashboard-filter,
+#app-shell.controle-ipm-mode .cipm-month-panel{display:grid;grid-template-columns:1fr minmax(220px,36%);align-items:center;gap:18px;padding:22px;border-radius:22px;background:linear-gradient(110deg,#fff,#fff9ed);border-left:7px solid #e21d2a}
+#app-shell.controle-ipm-mode .cipm-month-panel h3{margin:4px 0;font-size:22px}
+#app-shell.controle-ipm-mode .cipm-month-panel p{margin:0;color:#778394}
+#app-shell.controle-ipm-mode .cipm-month-panel input{height:56px;text-align:center;font-weight:800;font-size:18px}
+#app-shell.controle-ipm-mode .cipm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app-shell.controle-ipm-mode .cipm-kpi{padding:20px;border-radius:20px;border-top:5px solid #ffc629}
+#app-shell.controle-ipm-mode .cipm-kpi strong{font-size:30px;color:#20242c}
+#app-shell.controle-ipm-mode .cipm-panel{border:1px solid #e1e5ec;border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(25,38,55,.035)}
+#app-shell.controle-ipm-mode .cipm-section-head h3{font-size:21px;font-weight:800;color:#343b46}
+#app-shell.controle-ipm-mode .cipm-chart{width:100%;overflow-x:auto}
+#app-shell.controle-ipm-mode .cipm-chart svg{display:block;width:100%;min-width:520px;height:auto}
+#app-shell.controle-ipm-mode .cipm-chart-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 14px;padding:12px 4px;color:#6d7077;font-size:13px}
+#app-shell.controle-ipm-mode .cipm-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+#app-shell.controle-ipm-mode .cipm-chart-legend i{display:inline-block;width:22px;height:12px;border-radius:2px;background:hsl(calc(var(--series-index)*53 + 5),72%,53%)}
+#app-shell.controle-ipm-mode .cipm-chart-toggle{display:flex;gap:8px;flex-wrap:wrap}
+#app-shell.controle-ipm-mode .cipm-chart-toggle button{border:0;border-radius:12px;padding:10px 17px;background:#f0f1f4;color:#42464f;font-weight:750;cursor:pointer}
+#app-shell.controle-ipm-mode .cipm-chart-toggle button.active{background:#e21d2a;color:#fff}
+#app-shell.controle-ipm-mode .cipm-chart-note{margin:10px 0 0;color:#778394;line-height:1.6}
+#app-shell.controle-ipm-mode .cipm-table table{min-width:580px}
+#app-shell.controle-ipm-mode .cipm-table th{background:#292929;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+#app-shell.controle-ipm-mode .cipm-table td{padding:12px 10px;border-bottom:1px solid #e5e8ed;font-size:14px}
+#app-shell.controle-ipm-mode .cipm-good{color:#16834b}
+#app-shell.controle-ipm-mode .cipm-bad{color:#d92525}
+@media(max-width:700px){
+ #app-shell.controle-ipm-mode .cipm-month-panel{grid-template-columns:1fr;padding:18px}
+ #app-shell.controle-ipm-mode .cipm-kpi{padding:16px}
+ #app-shell.controle-ipm-mode .cipm-kpi strong{font-size:26px}
+ #app-shell.controle-ipm-mode .cipm-panel{padding:16px}
+ #app-shell.controle-ipm-mode .cipm-section-head h3{font-size:19px}
+ #app-shell.controle-ipm-mode .cipm-chart svg{min-width:560px}
+}
