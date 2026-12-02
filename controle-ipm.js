@@ -232,5 +232,5 @@
     $("#cipm-waste-type")?.addEventListener("change",e=>{const opts=(cache.wasteItems||[]).filter(x=>x.unit===unit&&x.active&&x.waste_type===e.target.value);$("#cipm-waste-item").innerHTML=opts.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("")});
   }
   async function init(){busy=true;render();try{await refreshAll()}finally{busy=false;render()}}
-  window.ControleIPM={render,wire,init,refresh:()=>run(async()=>{busy=true;render();await refreshAll();busy=false;render()})};
+  window.ControleIPM={render,wire,init,getTab:()=>tab,setTab:(next)=>{const allowed=["dashboard","daily",...(isAdmin()?["items"]:[]),"weekly","period","kiosk","reports",...(isAdmin()?["audit"]:[])];if(allowed.includes(next)){tab=next;render()}},refresh:()=>run(async()=>{busy=true;render();await refreshAll();busy=false;render()})};
 })();
