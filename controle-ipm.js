@@ -214,7 +214,7 @@
     const days=previousDate?Math.max(1,Math.round((new Date(inventoryDate+"T12:00:00")-new Date(previousDate+"T12:00:00"))/86400000)):0;
     const analysisRows=items.map(item=>{
       const cur=currentMap.get(item.id),old=prevMap.get(item.id);
-      if(!old||!cur)return '<tr><td>'+esc(item.name)+'</td><td colspan="6" class="cipm-muted">Necessário salvar duas contagens para calcular a variação.</td></tr>';
+      if(!old||!cur)return '<tr><td>'+esc(item.name)+'</td><td colspan="9" class="cipm-muted">Necessário salvar duas contagens para calcular a variação.</td></tr>';
       const diffs=["caixa","tubo","qtd_unit"].map(key=>{const delta=Math.max(0,n(old[key])-n(cur[key]));return '<td>'+fmt(delta)+'</td><td>'+(days?fmt(delta/days):"—")+'</td><td>'+(days?fmt(delta/days*7):"—")+'</td>'});
       return '<tr><td>'+esc(item.name)+'</td>'+diffs.join("")+'</tr>';
     });
