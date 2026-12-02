@@ -109,7 +109,7 @@
       const gap=value===null?null:(metric.direction==="min"?value-metric.target:metric.target-value);
       return '<tr><td>'+esc(metric.name)+'</td><td>'+(metric.direction==="min"?"≥ ":"≤ ")+fmt(metric.target)+metric.unit+'</td><td>'+(value===null?"—":fmt(value)+metric.unit)+'</td><td class="'+(gap===null?"":gap>=0?"cipm-good":"cipm-bad")+'">'+(gap===null?"—":(gap>0?"+":"")+fmt(gap))+'</td></tr>';
     }).join("");
-    const legend=items=>'<div class="cipm-chart-legend">'+items.map((x,i)=>'<span><i style="--series-index:'+i+'"></i>'+esc(x)+'</span>').join("")+'</div>';
+    const legend=items=>'<div class="cipm-chart-legend">'+items.map((x,i)=>'<span><i style="background:'+colorFor(x)+'"></i>'+esc(x)+'</span>').join("")+'</div>';
     const lastDates=dates.slice(-3);
     const lastThreeSeries=productNames.map(name=>({label:name,data:lastDates.map(d=>byDate[d]?.[name]??null)}));
     const wasteRows=(cache.waste||[]).filter(x=>String(x.waste_date||"").slice(0,7)===monthKey&&String(x.unit||"").toUpperCase()===dashboardWasteUnit);
