@@ -50,7 +50,7 @@
     {name:"PERDA ALIMENTO",target:0.6,direction:"max",unit:"%"},
     {name:"PERDA PÃES",target:3,direction:"max",unit:"%"},
     {name:"PERDA CARNES",target:3,direction:"max",unit:"%"},
-    {name:"RENDIMENTO DO ÓLEO",target:10.5,direction:"min",unit:""},
+    {name:"RENDIMENTO DO ÓLEO",target:10.5,direction:"min",unit:"%"},
     {name:"GIRO DE ESTOQUE",target:12,direction:"min",unit:""}
   ];
   const dashboardIndicators=["COMPLETO","INCOMPLETO","BREAK","CONDIMENTOS","STAT","INDIRETOS","LUCRO POTENCIAL"];
