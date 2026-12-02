@@ -142,7 +142,8 @@
   async function saveWeekly(){
     const [year,month]=periodMonth.split("-").map(Number),week=Number($("#cipm-week").value);
     if(isManager()&&!isAdmin()&&(year!==Number(today().slice(0,4))||month!==Number(today().slice(5,7))))throw new Error("O GP pode lançar controláveis somente no mês atual.");
-    const records=indicators.map(indicator=>({year,month,week,indicator,value:n($('[data-week-indicator="'+indicator+'"]').value),updated_by:profile().user_id||null}));
+    const records=indicators.map(indicator=>({year,month,week,indicator,value:n($('[data-week-indicator="'+indicator+'"]').value),updated_by:userId()}));
+    if(!isAdmin()&&records.some(row=>(cache.weekly||[]).some(x=>x.year===year&&x.month===month&&x.week===week&&x.indicator===row.indicator)))throw new Error("Um ou mais indicadores desta semana já foram lançados. Apenas o GUN pode alterar registros existentes.");
     for(const row of records){const old=(cache.weekly||[]).find(x=>x.year===year&&x.month===month&&x.week===week&&x.indicator===row.indicator);if(old){if(!isAdmin())throw new Error("Somente o GUN pode corrigir um registro já salvo.");await api(tables.weekly,"PATCH","id=eq."+old.id,row,"return=minimal")}else await api(tables.weekly,"POST","",row,"return=minimal")}
     await audit("CONTROLAVEIS","Controláveis da semana "+week+" · "+month+"/"+year);notify("Controláveis salvos.");await refreshAll();render();
   }
