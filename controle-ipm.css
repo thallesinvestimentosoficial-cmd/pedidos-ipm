@@ -207,3 +207,10 @@
 #app-shell.controle-ipm-mode .cipm-section-head p{font-size:12px}
 #app-shell.controle-ipm-mode .cipm-chart-grid{stroke:#e8ebf0;stroke-dasharray:0}
 #app-shell.controle-ipm-mode .cipm-chart-label{fill:#7b8491}
+
+/* Formulário rápido de lançamento diário */
+#app-shell.controle-ipm-mode .cipm-daily-quick-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+#app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-daily-observation{grid-column:1/-1}
+#app-shell.controle-ipm-mode .cipm-daily-quick-form textarea{width:100%;min-height:72px;padding:10px;border:1px solid #dce4ec;border-radius:10px;font:inherit;resize:vertical}
+#app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-form-actions{grid-column:1/-1;margin:0;justify-content:flex-end}
+@media(max-width:650px){#app-shell.controle-ipm-mode .cipm-daily-quick-form{grid-template-columns:1fr}#app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-daily-observation,#app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-form-actions{grid-column:1}}
