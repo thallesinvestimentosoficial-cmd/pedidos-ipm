@@ -155,8 +155,8 @@
       return '<tr><th>'+esc(name)+'</th>'+cells.map(v=>'<td>'+v+'</td>').join("")+'<td class="cipm-highlight-cell"><b>'+fmt(total)+'</b></td></tr>';
     });
     const weeklyRows=indicators.map(k=>{
-      const target=controlTargets.find(x=>x[0]===k)?.[1]??0;
-      const values=[1,2,3,4].map(w=>{const row=monthRows.find(x=>Number(x.week)===w&&String(x.indicator).toUpperCase().replace(/^#/,"")===k);return row?'<span class="cipm-status-value"><i></i>'+fmt(row.value)+'</span>':'<span class="cipm-muted">—</span>'});
+      const target=-Math.abs(controlTargets.find(x=>x[0]===k)?.[1]??0);
+      const values=[1,2,3,4].map(w=>{const row=monthRows.find(x=>Number(x.week)===w&&normalizeControlName(x.indicator)===normalizeControlName(k));if(!row)return '<span class="cipm-muted">—</span>';const bad=n(row.value)<target;return '<span class="cipm-status-value '+(bad?"bad":"good")+'"><i></i>'+fmt(row.value)+'</span>'});
       return '<tr><th>'+esc(k==="STAT"?"#STAT":k)+'</th><td class="cipm-target-cell">'+fmt(target)+'</td>'+values.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
     });
     const monthKeys=[-2,-1,0].map(offset=>{const d=new Date(y,m-1+offset,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")});
@@ -166,8 +166,9 @@
       return '<tr><th>'+esc(metric.name==="MB%"?"MB (%)":metric.name+" (%)")+'</th><td class="cipm-target-cell">'+fmt(metric.target)+'</td>'+cells.join("")+'</tr>';
     });
     const monthlyControlRows=indicators.map(k=>{
-      const vals=monthKeys.map(key=>{const [yy,mm]=key.split("-").map(Number);const rows=(cache.weekly||[]).filter(x=>Number(x.year)===yy&&Number(x.month)===mm&&String(x.indicator).toUpperCase().replace(/^#/,"")===k);if(!rows.length)return null;return rows.reduce((sum,x)=>sum+n(x.value),0)/rows.length});
-      return '<tr><th>'+esc(k==="STAT"?"#STAT":k)+'</th><td class="cipm-target-cell">'+fmt((controlTargets.find(x=>x[0]===k)||[])[1]||0)+'</td>'+vals.map(v=>v===null?'<td>—</td>':'<td><span class="cipm-month-status '+(Math.abs(v)<=(controlTargets.find(x=>x[0]===k)||[])[1]?"good":"bad")+'"><i></i>'+fmt(v)+'</span></td>').join("")+'</tr>';
+      const target=-Math.abs((controlTargets.find(x=>x[0]===k)||[])[1]||0);
+      const vals=monthKeys.map(key=>{const [yy,mm]=key.split("-").map(Number);const rows=(cache.weekly||[]).filter(x=>Number(x.year)===yy&&Number(x.month)===mm&&normalizeControlName(x.indicator)===normalizeControlName(k));if(!rows.length)return null;return rows.reduce((sum,x)=>sum+n(x.value),0)/rows.length});
+      return '<tr><th>'+esc(k==="STAT"?"#STAT":k)+'</th><td class="cipm-target-cell">'+fmt(target)+'</td>'+vals.map(v=>v===null?'<td>—</td>':'<td><span class="cipm-month-status '+(v<target?"bad":"good")+'"><i></i>'+fmt(v)+'</span></td>').join("")+'</tr>';
     });
     const weekOptions=[[1,"Semana 1 · dias 1–7"],[2,"Semana 2 · dias 8–14"],[3,"Semana 3 · dias 15–21"],[4,"Semana 4 · dias 22 até o fim"]];
     const editRows=indicators.map(k=>{const v=monthRows.find(x=>Number(x.week)===Number($("#cipm-week")?.value||1)&&String(x.indicator).toUpperCase().replace(/^#/,"")===k);return '<label class="cipm-field">'+esc(k==="STAT"?"#STAT":k)+'<input class="input" type="number" step="0.01" data-week-indicator="'+k+'" value="'+esc(v?.value??"")+'" placeholder="Valor"></label>'});
