@@ -263,7 +263,7 @@
 #app-shell.controle-ipm-mode .cipm-kiosk-page{display:flex;flex-direction:column;gap:16px}
 #app-shell.controle-ipm-mode .cipm-kiosk-filters{padding:16px;background:#fff;border:1px solid #e5e9ef;border-radius:16px}
 #app-shell.controle-ipm-mode .cipm-kiosk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:7px;background:#eef0f4;border:1px solid #e2e5eb;border-radius:14px}
-#app-shell.controle-ipm-mode .cipm-kiosk-tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#596273;font:600 14px inherit;cursor:pointer}
+#app-shell.controle-ipm-mode .cipm-kiosk-tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#596273;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 #app-shell.controle-ipm-mode .cipm-kiosk-tabs button.active{background:#fff;color:#c9232b;box-shadow:0 1px 5px #15223812}
 #app-shell.controle-ipm-mode .cipm-kiosk-sheet{padding:18px;background:#fff;border:1px solid #e5e9ef;border-radius:16px;box-shadow:0 5px 18px #15223808}
 #app-shell.controle-ipm-mode .cipm-kiosk-table-wrap{width:100%;overflow-x:auto;border:1px solid #e1e5eb;border-radius:12px}
