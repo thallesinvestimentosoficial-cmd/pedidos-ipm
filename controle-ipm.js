@@ -216,7 +216,8 @@
     }else if(reportType==="MONTHLY"){from=iso(1);to=iso(lastDay)}
     const valid=!periodError;
     const entries=(cache.daily||[]).filter(x=>valid&&x.entry_date>=from&&x.entry_date<=to).sort((a,b)=>b.entry_date.localeCompare(a.entry_date));
-    const weekly=(cache.weekly||[]).filter(x=>Number(x.year)===y&&Number(x.month)===m).sort((a,b)=>a.week-b.week);
+    const selectedWeeks=reportType==="WEEKLY"?[Math.floor((Number(from.slice(8,10))-1)/7)+1]:reportType==="BIWEEKLY"?(reportHalf===1?[1,2]:[3,4]):reportType==="MONTHLY"?[1,2,3,4]:[];
+    const weekly=(cache.weekly||[]).filter(x=>Number(x.year)===y&&Number(x.month)===m&&selectedWeeks.includes(Number(x.week))).sort((a,b)=>a.week-b.week);
     const periods=(cache.period||[]).filter(x=>Number(x.year)===y&&Number(x.month)===m&&(reportType==="BIWEEKLY"?x.period_type==="QUINZENAL"&&Number(x.half)===reportHalf:reportType==="MONTHLY"?x.period_type==="MENSAL":false));
     const waste=(cache.waste||[]).filter(x=>valid&&x.waste_date>=from&&x.waste_date<=to).sort((a,b)=>b.waste_date.localeCompare(a.waste_date));
     const totalWaste=waste.reduce((sum,x)=>sum+n(x.quantity),0);
@@ -352,10 +353,12 @@
     $("#cipm-period-type")?.addEventListener("change",()=>render());
     $("#cipm-half")?.addEventListener("change",()=>{});
     $("#cipm-week-month")?.addEventListener("change",e=>{periodMonth=e.target.value;render()});
-    $("#cipm-report-type")?.addEventListener("change",e=>{reportType=e.target.value;render()});
+    $("#cipm-report-type")?.addEventListener("change",e=>{reportType=e.target.value;reportStart="";reportEnd="";render()});
     $("#cipm-report-date")?.addEventListener("change",e=>{reportDate=e.target.value;render()});
+    $("#cipm-report-start")?.addEventListener("change",e=>{reportStart=e.target.value;reportMonth=reportStart.slice(0,7);render()});
+    $("#cipm-report-end")?.addEventListener("change",e=>{reportEnd=e.target.value;render()});
     $("#cipm-report-month")?.addEventListener("change",e=>{reportMonth=e.target.value;render()});
-    $("#cipm-report-half")?.addEventListener("change",e=>{reportHalf=Number(e.target.value);render()});
+    $("#cipm-report-half")?.addEventListener("change",e=>{reportHalf=Number(e.target.value);reportStart="";reportEnd="";render()});
     $("#cipm-waste-report-item")?.addEventListener("change",e=>{wasteTrendItem=e.target.value;render()});
     $("#cipm-zero-line")?.addEventListener("change",e=>{showZeroLine=e.target.checked;render()});
     const filterDaily=()=>{const from=$("#cipm-filter-from")?.value||"",to=$("#cipm-filter-to")?.value||"",product=$("#cipm-filter-product")?.value||"";document.querySelectorAll("[data-daily-row]").forEach(row=>{const d=row.dataset.date;row.hidden=!!((from&&d<from)||(to&&d>to)||(product&&row.dataset.product!==product.toLowerCase()))})};
