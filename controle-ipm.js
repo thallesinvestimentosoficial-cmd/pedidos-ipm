@@ -117,7 +117,7 @@
   }
   function auditPage(){const rows=[...(cache.audit||[])].sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,300).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString("pt-BR") +'</td><td>'+esc(x.actor_name)+'</td><td>'+esc(x.actor_role)+'</td><td>'+esc(x.event_type)+'</td><td>'+esc(x.detail)+'</td></tr>');return '<section class="card cipm-panel">'+section("Auditoria do Controle IPM","Últimas 300 alterações e lançamentos")+table(["Data e hora","Usuário","Perfil","Evento","Detalhe"],rows)+'</section>'}
   function tabs(){
-    const items=[["dashboard","Visão geral"],["daily","Lançamentos diários"],["items","Itens diários"],["weekly","Controláveis semanais"],["period","Fechamentos"],["kiosk","Quiosques"],["reports","Relatórios"]];if(isAdmin())items.push(["audit","Auditoria"]);
+    const items=[["dashboard","Visão geral"],["daily","Lançamentos diários"],...(isAdmin()?[["items","Itens diários"]]:[]),["weekly","Controláveis semanais"],["period","Fechamentos"],["kiosk","Quiosques"],["reports","Relatórios"]];if(isAdmin())items.push(["audit","Auditoria"]);
     return '<div class="cipm-module-tabs">'+items.map(x=>'<button class="'+(tab===x[0]?"active":"")+'" data-cipm="tab" data-tab="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>';
   }
   function render(){
