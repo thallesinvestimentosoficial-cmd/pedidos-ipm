@@ -34,3 +34,11 @@
 .cipm-zero-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}.cipm-zero-toggle input{width:18px;height:18px;accent-color:#d52d39}
 .cipm-admin-waste{margin-top:20px;padding-top:16px;border-top:1px solid #e6ebf1}.cipm-admin-waste h3{margin:0 0 12px;color:#20384f;font-size:14px}
 @media print{@page{size:A4 portrait;margin:8mm}html,body{background:#fff!important}.cipm-module{gap:6px}.cipm-panel{padding:8px!important;margin:0 0 8px!important;border:1px solid #bbb!important}.cipm-table{overflow:visible!important}.cipm-table table{min-width:0!important;width:100%!important}.cipm-table th,.cipm-table td{padding:4px 5px!important;font-size:8px!important}.cipm-hero{padding:10px!important;background:#fff!important;color:#111!important;border:1px solid #999!important}.cipm-hero p,.cipm-kicker{color:#333!important}.cipm-kpi{padding:8px!important}.cipm-kpi strong{font-size:15px!important}}
+
+/* Navegação hierárquica do Controle IPM no menu lateral */
+.cipm-sidebar-subnav{display:none;margin:2px 0 10px 0;padding:4px 0 4px 34px;border-left:1px solid rgba(130,148,170,.28);margin-left:22px}
+.cipm-sidebar-subnav.is-open{display:grid;gap:2px}
+.cipm-sidebar-subnav .cipm-subnav-item{min-height:34px;padding:7px 10px;font-size:12px;line-height:1.25;color:var(--sidebar-muted,#aeb9c7);background:transparent;border:0;border-radius:8px;text-align:left;box-shadow:none}
+.cipm-sidebar-subnav .cipm-subnav-item:hover,.cipm-sidebar-subnav .cipm-subnav-item.active{background:rgba(255,255,255,.09);color:var(--sidebar-text,#fff)}
+.cipm-subnav-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:currentColor;opacity:.65}
+.cipm-sidebar-subnav .cipm-subnav-item.active .cipm-subnav-dot{opacity:1;background:#e9b83d}
