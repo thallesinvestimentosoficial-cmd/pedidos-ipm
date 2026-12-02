@@ -821,6 +821,7 @@ function render(){
  }
  lastRenderedPage=page;
 
+ $("#app-shell").classList.toggle("controle-ipm-mode",page==="controle_ipm");
  $("#app-shell").classList.toggle("admin-mode",false);
  $("#app-shell").classList.toggle("password-mode",page==="password_generator");
  $("#page-title").textContent=pageTitles[page]||(visibleNav.find(x=>x[0]===page)?.[1]||"Visão geral");
