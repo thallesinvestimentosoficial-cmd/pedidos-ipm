@@ -175,7 +175,9 @@
     if(name==="save-week")return saveWeekly();
     if(name==="save-period")return savePeriod();
     if(name==="save-inventory")return saveInventory();
-    if(name==="print-inventory"||name==="print-report"){window.print();return}
+    if(name==="print-inventory"){printInventory();return}
+    if(name==="share-inventory"){shareInventory();return}
+    if(name==="print-report"){window.print();return}
     if(name==="edit-daily-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");const item=(cache.dailyItems||[]).find(x=>x.id===el.dataset.id);if(!item)return;const next=prompt("Nome do item:",item.name);if(next===null)return;if(!next.trim())throw new Error("Informe o nome do item.");await api(tables.dailyItems,"PATCH","id=eq."+item.id,{name:next.trim(),updated_by:userId()},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Nome do item alterado: "+item.name+" → "+next.trim());render();notify("Item atualizado.");return}
     if(name==="toggle-daily-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");await api(tables.dailyItems,"PATCH","id=eq."+el.dataset.id,{active:el.dataset.active!=="true"},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Status do item diário alterado: "+el.dataset.id);render();notify("Item atualizado.");return}
     if(name==="edit-kiosk-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar o catálogo.");const item=(cache.kioskItems||[]).find(x=>x.id===el.dataset.id);if(!item)return;const code=prompt("Código do produto:",item.code);if(code===null)return;const name=prompt("Nome do produto:",item.name);if(name===null)return;if(!name.trim())throw new Error("Informe o nome.");await api(tables.kioskItems,"PATCH","id=eq."+item.id,{code:code.trim(),name:name.trim(),updated_by:userId()},"return=minimal");await refreshAll();await audit("ITEM_QUIOSQUE","Item editado: "+name.trim());render();return}
@@ -184,6 +186,23 @@
     if(name==="toggle-waste-item"){if(!isAdmin())throw new Error("Somente o GUN pode gerenciar os itens.");const item=(cache.wasteItems||[]).find(x=>x.id===el.dataset.id);if(!item)return;await api(tables.wasteItems,"PATCH","id=eq."+item.id,{active:el.dataset.active!=="true",updated_by:userId()},"return=minimal");await refreshAll();await audit("ITEM_DESPERDICIO","Status do item alterado: "+item.name);render();return}
     if(name==="move-item"){if(!isAdmin())return;const items=(cache.kioskItems||[]).filter(x=>x.unit===unit).sort((a,b)=>a.position-b.position),idx=items.findIndex(x=>x.id===el.dataset.id),next=items[idx+Number(el.dataset.dir)];if(!next)return;await api(tables.kioskItems,"PATCH","id=eq."+items[idx].id,{position:next.position},"return=minimal");await api(tables.kioskItems,"PATCH","id=eq."+next.id,{position:items[idx].position},"return=minimal");await refreshAll();await audit("ORDEM_QUIOSQUE","Ordem do inventário alterada.");render();return}
     if(name==="edit-daily"){if(!isAdmin())return;const row=(cache.daily||[]).find(x=>x.id===el.dataset.id);if(!row)return;const value=prompt("Novo resultado para "+row.product_name+":",row.result_value);if(value===null)return;await api(tables.daily,"PATCH","id=eq."+row.id,{result_value:n(value),updated_by:profile().user_id||null},"return=minimal");await refreshAll();await audit("EDICAO_HISTORICO","Lançamento histórico corrigido: "+row.product_name+" · "+row.entry_date);render();notify("Histórico corrigido pelo GUN.");}
+  }
+  function inventorySnapshot(){
+    const values=new Map();document.querySelectorAll("[data-inv]").forEach(el=>{const id=el.dataset.inv;values.set(id,{...(values.get(id)||{}),[el.dataset.field]:n(el.value)})});
+    const items=(cache.kioskItems||[]).filter(x=>x.unit===unit&&x.active).sort((a,b)=>a.position-b.position);
+    return items.map(x=>({name:x.name,code:x.code,...(values.get(x.id)||{caixa:0,tubo:0,qtd_unit:0})}));
+  }
+  function printInventory(){
+    const rows=inventorySnapshot().map(x=>"<tr><td>"+esc(x.code)+"</td><td>"+esc(x.name)+"</td><td>"+fmt(x.caixa)+"</td><td>"+fmt(x.tubo)+"</td><td>"+fmt(x.qtd_unit)+"</td></tr>").join("");
+    const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventário IPM</title><style>@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#111;margin:0}.head{border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}.head h1{font-size:18px;margin:0 0 4px}.meta{display:flex;justify-content:space-between;gap:10px;font-size:10px}.meta b{font-size:11px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:4px 5px;text-align:left;font-size:9px}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sign{display:flex;justify-content:space-between;gap:25px;margin-top:18px}.sign div{width:48%;border-top:1px solid #111;padding-top:5px;text-align:center;font-size:9px}@media print{body{print-color-adjust:exact}}</style></head><body><header class="head"><h1>RESTAURANTE IPM · INVENTÁRIO QUIOSQUE CENTRO</h1><div class="meta"><span>Data da contagem: <b>'+dateBR(inventoryDate)+'</b></span><span>Responsável: <b>'+esc(roleName())+'</b></span></div></header><table><thead><tr><th>Código</th><th>Produto</th><th>Caixas</th><th>Tubos</th><th>Qtd. unidade</th></tr></thead><tbody>'+rows+'</tbody></table><div class="sign"><div>Assinatura do responsável</div><div>Conferência / supervisão</div></div></body></html>';
+    const win=window.open("","_blank");if(!win){notify("Permita pop-ups para imprimir o inventário.");return}win.document.open();win.document.write(html);win.document.close();win.onload=()=>{win.focus();win.print()};
+  }
+  async function shareInventory(){
+    const rows=inventorySnapshot().map(x=>x.code+" · "+x.name+" | Caixa: "+fmt(x.caixa)+" | Tubo: "+fmt(x.tubo)+" | Unidade: "+fmt(x.qtd_unit));
+    const message="Inventário Quiosque Centro · "+dateBR(inventoryDate)+"\nResponsável: "+roleName()+"\n\n"+rows.join("\n");
+    if(navigator.share){try{await navigator.share({title:"Inventário IPM",text:message})}catch(e){if(e.name!=="AbortError")notify("Não foi possível compartilhar.")}}
+    else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message);notify("Inventário copiado para compartilhar.")}
+    else notify("Compartilhamento não disponível neste aparelho.");
   }
   function wire(){
     const root=$("#content");if(!root)return;
