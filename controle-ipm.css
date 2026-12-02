@@ -53,3 +53,35 @@
 #app-shell.controle-ipm-mode .cipm-module-tabs{display:none!important}
 #app-shell.controle-ipm-mode .ipm-header-main{min-height:58px;justify-content:flex-end}
 #app-shell.controle-ipm-mode .cipm-hero{margin-top:0}
+
+
+/* Layout adaptável por largura real disponível no conteúdo */
+#app-shell.controle-ipm-mode #content{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+#app-shell.controle-ipm-mode .cipm-module{width:100%;max-width:100%;min-width:0;container-type:inline-size}
+#app-shell.controle-ipm-mode .cipm-hero{width:100%;min-width:0;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}
+#app-shell.controle-ipm-mode .cipm-hero>div{min-width:0;flex:1 1 240px}
+#app-shell.controle-ipm-mode .cipm-live{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app-shell.controle-ipm-mode .cipm-kpis{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app-shell.controle-ipm-mode .cipm-kpi,#app-shell.controle-ipm-mode .cipm-panel{min-width:0;max-width:100%}
+#app-shell.controle-ipm-mode .cipm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app-shell.controle-ipm-mode .cipm-section-head{min-width:0;flex-wrap:wrap}
+#app-shell.controle-ipm-mode .cipm-field{min-width:0;overflow-wrap:anywhere}
+#app-shell.controle-ipm-mode .cipm-field input,#app-shell.controle-ipm-mode .cipm-field select,#app-shell.controle-ipm-mode .cipm-field textarea{width:100%;min-width:0}
+#app-shell.controle-ipm-mode .cipm-table{width:100%;max-width:100%;min-width:0;overflow-x:auto}
+@container (max-width:560px){
+ #app-shell.controle-ipm-mode .cipm-kpis{grid-template-columns:minmax(0,1fr)}
+ #app-shell.controle-ipm-mode .cipm-form-grid{grid-template-columns:minmax(0,1fr)}
+ #app-shell.controle-ipm-mode .cipm-hero{padding:clamp(14px,4cqi,22px)}
+ #app-shell.controle-ipm-mode .cipm-hero h2{font-size:clamp(19px,5cqi,25px)}
+ #app-shell.controle-ipm-mode .cipm-kpi{padding:14px}
+ #app-shell.controle-ipm-mode .cipm-panel{padding:clamp(12px,3cqi,18px)}
+}
+@media(max-width:700px){
+ #app-shell.controle-ipm-mode .cipm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app-shell.controle-ipm-mode .cipm-form-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:380px){
+ #app-shell.controle-ipm-mode .cipm-kpis{grid-template-columns:minmax(0,1fr)}
+ #app-shell.controle-ipm-mode .cipm-hero{padding:13px}
+ #app-shell.controle-ipm-mode .cipm-kpi strong{font-size:20px}
+}
