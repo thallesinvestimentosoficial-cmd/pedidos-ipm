@@ -14,7 +14,7 @@
   const isManager=()=>["manager","gp","porteiro"].includes(profile().role);
   const canWrite=()=>isAdmin()||isManager();
   const roleName=()=>profile().display_name||profile().username||"Usuário";
-  let tab="dashboard", kioskTab="inventory", unit="CENTRO", periodMonth=monthNow(), inventoryDate=today(), wasteDate=today(), reportType="DAILY", reportDate=today(), reportMonth=monthNow(), reportHalf=1, wasteTrendItem="ALL", showZeroLine=true, cache={}, busy=false;
+  let tab="dashboard", kioskTab="inventory", unit="CENTRO", periodMonth=monthNow(), inventoryDate=today(), wasteDate=today(), reportType="DAILY", reportDate=today(), reportMonth=monthNow(), reportHalf=1, wasteTrendItem="ALL", showZeroLine=true, cache={}, loadErrors={}, busy=false;
   const tables={daily:"ipm_daily_entries",dailyItems:"ipm_daily_items",weekly:"ipm_weekly_controls",period:"ipm_period_closings",kioskItems:"ipm_kiosk_items",inventory:"ipm_kiosk_inventory",wasteItems:"ipm_kiosk_waste_items",waste:"ipm_kiosk_waste",audit:"ipm_control_audit"};
   async function api(table,method="GET",query="",body=null,prefer=""){
     const token=window.IPM_AUTH?.session?.access_token;
@@ -40,9 +40,13 @@
   async function refreshAll(){
     const names=Object.keys(tables);
     const results=await Promise.allSettled(names.map(k=>load(tables[k],k==="daily"?"select=*": "select=*")));
-    names.forEach((k,i)=>cache[k]=results[i].status==="fulfilled"?results[i].value:[]);
+    loadErrors={};
+    names.forEach((k,i)=>{
+      cache[k]=results[i].status==="fulfilled"?results[i].value:[];
+      if(results[i].status==="rejected")loadErrors[k]=results[i].reason?.message||String(results[i].reason||"Falha ao consultar o banco");
+    });
     const failed=results.filter(x=>x.status==="rejected");
-    if(failed.length)console.warn("Algumas consultas do Controle IPM falharam:",failed.map(x=>x.reason));
+    if(failed.length)console.warn("Algumas consultas do Controle IPM falharam:",loadErrors);
   }
   let dashboardMonth=monthNow();
   const dashboardMetrics=[
@@ -73,6 +77,7 @@
   function dashboard(){
     const [year,monthNum]=dashboardMonth.split("-").map(Number),monthKey=dashboardMonth;
     const entries=(cache.daily||[]).filter(x=>String(x.entry_date||"").slice(0,7)===monthKey);
+    const dailyReadError=loadErrors.daily?'<div class="cipm-alert cipm-alert-error">Não foi possível ler os lançamentos diários no banco: '+esc(loadErrors.daily)+'. Os indicadores desta página podem aparecer vazios. As outras páginas não foram alteradas.</div>':"";
     const weekly=(cache.weekly||[]).filter(x=>Number(x.year)===year&&Number(x.month)===monthNum);
     const periods=(cache.period||[]).filter(x=>Number(x.year)===year&&Number(x.month)===monthNum);
     const allNames=[...(cache.dailyItems||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt-BR"));
@@ -91,7 +96,7 @@
       return '<tr><td><b>'+metric.name+'</b></td><td>'+(metric.direction==="min"?"≥ ":"≤ ")+fmt(metric.target)+metric.unit+'</td>'+cell(q1)+cell(q2)+cell(monthly)+'</tr>';
     }).join("");
     const legend=(items)=>'<div class="cipm-chart-legend">'+items.map((x,i)=>'<span><i style="--series-index:'+i+'"></i>'+esc(x)+'</span>').join("")+'</div>';
-    return '<div class="cipm-dashboard-filter"><label class="cipm-field">Mês de referência<input class="input" id="cipm-dashboard-month" type="month" value="'+esc(dashboardMonth)+'"></label><span>Visão de '+esc(monthLabel(dashboardMonth))+'</span></div>'+cards+
+    return dailyReadError+'<div class="cipm-dashboard-filter"><label class="cipm-field">Mês de referência<input class="input" id="cipm-dashboard-month" type="month" value="'+esc(dashboardMonth)+'"></label><span>Visão de '+esc(monthLabel(dashboardMonth))+'</span></div>'+cards+
       '<div class="cipm-dashboard-grid"><section class="card cipm-panel">'+section("Resultado acumulado por produto","Soma dos resultados diários de cada produto no mês")+'<div class="cipm-chart">'+(totals.length?barChart(totals.map(x=>x.name),[{label:"Resultado acumulado",data:totals.map(x=>x.total)}]):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div></section>'+
       '<section class="card cipm-panel">'+section("Evolução diária dos produtos","Acompanhe a variação de cada produto ao longo do mês")+'<div class="cipm-chart">'+(dates.length?lineChart(dates.map(d=>d.slice(8,10)),dailySeries):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div>'+legend(productNames)+'</section>'+
       '<section class="card cipm-panel cipm-dashboard-wide">'+section("Média dos controláveis por semana","Comparativo dos indicadores nas quatro semanas do mês")+'<div class="cipm-chart">'+(weekly.length?barChart(["Semana 1","Semana 2","Semana 3","Semana 4"],weeklySeries):'<div class="cipm-empty">Nenhum controlável lançado neste mês.</div>')+'</div>'+legend(dashboardIndicators)+'</section></div>'+
