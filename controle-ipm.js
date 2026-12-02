@@ -76,11 +76,12 @@
     const weekly=(cache.weekly||[]).filter(x=>Number(x.year)===year&&Number(x.month)===monthNum);
     const periods=(cache.period||[]).filter(x=>Number(x.year)===year&&Number(x.month)===monthNum);
     const allNames=[...(cache.dailyItems||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt-BR"));
-    const productNames=[...new Set([...allNames.map(x=>x.name),...entries.map(x=>x.product_name)].filter(Boolean))];
-    const totals=productNames.map(name=>({name,total:entries.filter(x=>String(x.product_name).toLowerCase()===String(name).toLowerCase()).reduce((sum,x)=>sum+n(x.result_value),0)}));
-    const byDate={};entries.forEach(x=>{const d=String(x.entry_date);byDate[d]??={};byDate[d][x.product_name]=(byDate[d][x.product_name]||0)+n(x.result_value)});
+    const normalizeName=value=>String(value??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");
+    const productNames=[...new Map([...allNames.map(x=>x.name),...entries.map(x=>x.product_name)].filter(Boolean).map(name=>[normalizeName(name),String(name).trim()])).values()];
+    const totals=productNames.map(name=>({name,total:entries.filter(x=>normalizeName(x.product_name)===normalizeName(name)).reduce((sum,x)=>sum+n(x.result_value),0)}));
+    const byDate={};entries.forEach(x=>{const d=String(x.entry_date);byDate[d]??={};const product=productNames.find(name=>normalizeName(name)===normalizeName(x.product_name))||x.product_name;byDate[d][product]=(byDate[d][product]||0)+n(x.result_value)});
     const dates=Object.keys(byDate).sort();
-    const dailySeries=productNames.map(name=>({label:name,data:dates.map(d=>byDate[d][name]||0)}));
+    const dailySeries=productNames.map(name=>({label:name,data:dates.map(d=>Object.entries(byDate[d]||{}).reduce((sum,[label,value])=>sum+(normalizeName(label)===normalizeName(name)?n(value):0),0))}));
     const weeklySeries=dashboardIndicators.map(name=>({label:name,data:[1,2,3,4].map(week=>{const row=weekly.find(x=>Number(x.week)===week&&String(x.indicator).trim().toUpperCase()===name);return row? n(row.value):0})}));
     const cards='<div class="cipm-kpis">'+card("Lançamentos diários",entries.length,"Quantidade de registros no mês")+totals.map(x=>card(esc(x.name),fmt(x.total),"Acumulado do mês")).join("")+'</div>';
     const goalRows=dashboardMetrics.map(metric=>{
@@ -277,6 +278,6 @@
     $("#cipm-week")?.addEventListener("change",()=>render());
     $("#cipm-waste-type")?.addEventListener("change",e=>{const opts=(cache.wasteItems||[]).filter(x=>x.unit===unit&&x.active&&x.waste_type===e.target.value);$("#cipm-waste-item").innerHTML=opts.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("")});
   }
-  async function init(){busy=true;render();try{await refreshAll()}finally{busy=false;render()}}
+  async function init(){busy=true;render();try{await refreshAll();const availableMonths=(cache.daily||[]).map(x=>String(x.entry_date||"").slice(0,7)).filter(x=>/^\\d{4}-\\d{2}$/.test(x)).sort();if(availableMonths.length)dashboardMonth=availableMonths[availableMonths.length-1]}finally{busy=false;render()}}
   window.ControleIPM={render,wire,init,getTab:()=>tab,setTab:(next)=>{const allowed=["dashboard","daily",...(isAdmin()?["items"]:[]),"weekly","period","kiosk","reports",...(isAdmin()?["audit"]:[])];if(allowed.includes(next)){tab=next;render()}},refresh:()=>run(async()=>{busy=true;render();await refreshAll();busy=false;render()})};
 })();
