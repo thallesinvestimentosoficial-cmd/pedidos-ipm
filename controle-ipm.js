@@ -74,33 +74,48 @@
     series.forEach((s,j)=>{const pts=s.data.map((v,i)=>{const x=left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),y=top+(max-n(v))/range*plotH;return [x,y]});if(pts.length){out+='<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" class="cipm-chart-line" style="--series-index:'+j+'"/>';pts.forEach((p,i)=>out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" class="cipm-chart-dot"><title>'+esc(s.label)+' · dia '+esc(labels[i])+': '+fmt(s.data[i])+'</title></circle>') }});
     const stride=Math.max(1,Math.ceil(labels.length/14));labels.forEach((x,i)=>{if(i%stride===0||i===labels.length-1)out+=svgText(left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),h-18,x)});out+='</svg>';return out;
   }
+  let dashboardProductMode="DAILY",dashboardWasteMode="ACCUMULATED",dashboardWasteUnit="CENTRO";
   function dashboard(){
     const [year,monthNum]=dashboardMonth.split("-").map(Number),monthKey=dashboardMonth;
     const entries=(cache.daily||[]).filter(x=>String(x.entry_date||"").slice(0,7)===monthKey);
     const dailyReadError=loadErrors.daily?'<div class="cipm-alert cipm-alert-error">Não foi possível ler os lançamentos diários no banco: '+esc(loadErrors.daily)+'. Os indicadores desta página podem aparecer vazios. As outras páginas não foram alteradas.</div>':"";
     const weekly=(cache.weekly||[]).filter(x=>Number(x.year)===year&&Number(x.month)===monthNum);
     const periods=(cache.period||[]).filter(x=>Number(x.year)===year&&Number(x.month)===monthNum);
-    const allNames=[...(cache.dailyItems||[])].sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt-BR"));
-    const normalizeName=value=>String(value??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");
-    const productNames=[...new Map([...allNames.map(x=>x.name),...entries.map(x=>x.product_name)].filter(Boolean).map(name=>[normalizeName(name),String(name).trim()])).values()];
+    const normalizeName=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");
+    const catalog=(cache.dailyItems||[]).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt-BR"));
+    const productNames=[...new Map([...catalog.map(x=>x.name),...entries.map(x=>x.product_name)].filter(Boolean).map(name=>[normalizeName(name),String(name).trim()])).values()];
     const totals=productNames.map(name=>({name,total:entries.filter(x=>normalizeName(x.product_name)===normalizeName(name)).reduce((sum,x)=>sum+n(x.result_value),0)}));
-    const byDate={};entries.forEach(x=>{const d=String(x.entry_date);byDate[d]??={};const product=productNames.find(name=>normalizeName(name)===normalizeName(x.product_name))||x.product_name;byDate[d][product]=(byDate[d][product]||0)+n(x.result_value)});
+    const byDate={};entries.forEach(x=>{const d=String(x.entry_date);byDate[d]??={};const key=productNames.find(name=>normalizeName(name)===normalizeName(x.product_name))||x.product_name;byDate[d][key]=(byDate[d][key]||0)+n(x.result_value)});
     const dates=Object.keys(byDate).sort();
-    const dailySeries=productNames.map(name=>({label:name,data:dates.map(d=>Object.entries(byDate[d]||{}).reduce((sum,[label,value])=>sum+(normalizeName(label)===normalizeName(name)?n(value):0),0))}));
-    const weeklySeries=dashboardIndicators.map(name=>({label:name,data:[1,2,3,4].map(week=>{const row=weekly.find(x=>Number(x.week)===week&&String(x.indicator).trim().toUpperCase()===name);return row? n(row.value):0})}));
-    const cards='<div class="cipm-kpis">'+card("Lançamentos diários",entries.length,"Quantidade de registros no mês")+totals.map(x=>card(esc(x.name),fmt(x.total),"Acumulado do mês")).join("")+'</div>';
-    const goalRows=dashboardMetrics.map(metric=>{
-      const find=(type,half)=>periods.find(x=>String(x.period_type).toUpperCase()===type&&Number(x.half||0)===half&&String(x.metric).trim().toUpperCase()===metric.name);
-      const q1=find("QUINZENAL",1),q2=find("QUINZENAL",2),monthly=find("MENSAL",0);
-      const cell=row=>{if(!row)return '<td class="cipm-pending">Pendente</td>';const value=n(row.value),ok=metric.direction==="min"?value>=metric.target:value<=metric.target;return '<td><b>'+fmt(value)+metric.unit+'</b><small class="'+(ok?"cipm-good":"cipm-bad")+'">'+(ok?"Dentro da meta":"Fora da meta")+'</small></td>'};
-      return '<tr><td><b>'+metric.name+'</b></td><td>'+(metric.direction==="min"?"≥ ":"≤ ")+fmt(metric.target)+metric.unit+'</td>'+cell(q1)+cell(q2)+cell(monthly)+'</tr>';
+    const dailySeries=productNames.map(name=>({label:name,data:dates.map(d=>byDate[d]?.[name]??0)}));
+    const cumulativeSeries=productNames.map(name=>{let running=0;return {label:name,data:dates.map(d=>(running+=n(byDate[d]?.[name]??0)))}});
+    const weeklySeries=dashboardIndicators.map(name=>({label:name,data:[1,2,3,4].map(week=>{const rows=weekly.filter(x=>Number(x.week)===week&&normalizeName(x.indicator)===normalizeName(name));return rows.length?rows.reduce((a,x)=>a+n(x.value),0)/rows.length:0})}));
+    const cards='<div class="cipm-kpis">'+totals.map(x=>card(esc(x.name),fmt(x.total),"Acumulado do mês")).join("")+'</div>';
+    const metricRows=dashboardMetrics.map(metric=>{
+      const row=periods.find(x=>String(x.period_type).toUpperCase()==="QUINZENAL"&&Number(x.half||0)===1&&normalizeName(x.metric)===normalizeName(metric.name));
+      const value=row?n(row.value):null;
+      const gap=value===null?null:(metric.direction==="min"?value-metric.target:metric.target-value);
+      return '<tr><td>'+esc(metric.name)+'</td><td>'+(metric.direction==="min"?"≥ ":"≤ ")+fmt(metric.target)+metric.unit+'</td><td>'+(value===null?"—":fmt(value)+metric.unit)+'</td><td class="'+(gap===null?"":gap>=0?"cipm-good":"cipm-bad")+'">'+(gap===null?"—":(gap>0?"+":"")+fmt(gap))+'</td></tr>';
     }).join("");
-    const legend=(items)=>'<div class="cipm-chart-legend">'+items.map((x,i)=>'<span><i style="--series-index:'+i+'"></i>'+esc(x)+'</span>').join("")+'</div>';
-    return dailyReadError+'<div class="cipm-dashboard-filter"><label class="cipm-field">Mês de referência<input class="input" id="cipm-dashboard-month" type="month" value="'+esc(dashboardMonth)+'"></label><span>Visão de '+esc(monthLabel(dashboardMonth))+'</span></div>'+cards+
-      '<div class="cipm-dashboard-grid"><section class="card cipm-panel">'+section("Resultado acumulado por produto","Soma dos resultados diários de cada produto no mês")+'<div class="cipm-chart">'+(totals.length?barChart(totals.map(x=>x.name),[{label:"Resultado acumulado",data:totals.map(x=>x.total)}]):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div></section>'+
-      '<section class="card cipm-panel">'+section("Evolução diária dos produtos","Acompanhe a variação de cada produto ao longo do mês")+'<div class="cipm-chart">'+(dates.length?lineChart(dates.map(d=>d.slice(8,10)),dailySeries):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div>'+legend(productNames)+'</section>'+
-      '<section class="card cipm-panel cipm-dashboard-wide">'+section("Média dos controláveis por semana","Comparativo dos indicadores nas quatro semanas do mês")+'<div class="cipm-chart">'+(weekly.length?barChart(["Semana 1","Semana 2","Semana 3","Semana 4"],weeklySeries):'<div class="cipm-empty">Nenhum controlável lançado neste mês.</div>')+'</div>'+legend(dashboardIndicators)+'</section></div>'+
-      '<section class="card cipm-panel">'+section("Fechamentos e metas","Resultados quinzenais e mensal comparados às metas de referência")+'<div class="cipm-table"><table><thead><tr><th>Indicador</th><th>Meta</th><th>1ª quinzena</th><th>2ª quinzena</th><th>Mensal</th></tr></thead><tbody>'+goalRows+'</tbody></table></div></section>';
+    const legend=items=>'<div class="cipm-chart-legend">'+items.map((x,i)=>'<span><i style="--series-index:'+i+'"></i>'+esc(x)+'</span>').join("")+'</div>';
+    const lastDates=dates.slice(-3);
+    const lastThreeSeries=productNames.map(name=>({label:name,data:lastDates.map(d=>byDate[d]?.[name]??null)}));
+    const wasteRows=(cache.waste||[]).filter(x=>String(x.waste_date||"").slice(0,7)===monthKey&&String(x.unit||"").toUpperCase()===dashboardWasteUnit);
+    const wasteNames=[...new Set([...(cache.wasteItems||[]).filter(x=>x.unit===dashboardWasteUnit).map(x=>x.name),...wasteRows.map(x=>x.item_name)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    const wasteDates=[...new Set(wasteRows.map(x=>x.waste_date))].sort();
+    const wasteTypes=["COMPLETO","INCOMPLETO"];
+    const wasteSeries=wasteTypes.flatMap(type=>wasteNames.map(name=>{let running=0;return {label:(type==="COMPLETO"?"Completo":"Incompleto")+" · "+name,data:wasteDates.map(date=>{const value=wasteRows.filter(x=>x.waste_date===date&&x.waste_type===type&&normalizeName(x.item_name)===normalizeName(name)).reduce((sum,x)=>sum+n(x.quantity),0);running+=value;return dashboardWasteMode==="ACCUMULATED"?running:value})}}));
+    const wasteTotal=wasteRows.reduce((sum,x)=>sum+n(x.quantity),0);
+    const toggle=(id,value,a,b)=>'<div class="cipm-chart-toggle"><button type="button" data-cipm="'+id+'" data-mode="'+a+'" class="'+(value===a?"active":"")+'">'+(a==="DAILY"?"Diário":"Diário")+'</button><button type="button" data-cipm="'+id+'" data-mode="'+b+'" class="'+(value===b?"active":"")+'">'+(b==="ACCUMULATED"?"Acumulado":"Acumulado")+'</button></div>';
+    return dailyReadError+
+      '<section class="card cipm-panel cipm-month-panel"><div><span class="cipm-kicker">PERÍODO DE ANÁLISE</span><h3>Mês de referência</h3><p>Selecione o mês para atualizar os indicadores e gráficos do painel.</p></div><label class="cipm-field">Consultar mês<input class="input" id="cipm-dashboard-month" type="month" value="'+esc(dashboardMonth)+'"></label></section>'+
+      cards+
+      '<section class="card cipm-panel">'+section("Evolução das perdas — últimos 3 dias","Período: "+(lastDates.length?lastDates.map(dateBR).join(" · "):"Sem lançamentos no mês"))+'<div class="cipm-chart">'+(lastDates.length?lineChart(lastDates.map(d=>d.slice(8,10)),lastThreeSeries):'<div class="cipm-empty">Não há lançamentos nos últimos dias deste mês.</div>')+'</div>'+legend(productNames)+'</section>'+
+      '<section class="card cipm-panel">'+section("Resultado acumulado por produto","Resultado total de cada produto no mês")+'<div class="cipm-chart">'+(totals.length?barChart(totals.map(x=>x.name),[{label:"Resultado acumulado",data:totals.map(x=>x.total)}]):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div>'+legend(["Resultado acumulado"])+'</section>'+
+      '<section class="card cipm-panel">'+section("Evolução dos produtos","Acompanhe o resultado diário ou o acumulado de cada produto",toggle("dashboard-product-mode",dashboardProductMode,"DAILY","ACCUMULATED"))+'<div class="cipm-chart">'+(dates.length?lineChart(dates.map(d=>d.slice(8,10)),dashboardProductMode==="DAILY"?dailySeries:cumulativeSeries):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div>'+legend(productNames)+'</section>'+
+      '<section class="card cipm-panel">'+section("Média dos controláveis por semana","Média dos sete indicadores nas quatro semanas do mês")+'<div class="cipm-chart">'+(weekly.length?barChart(["Semana 1","Semana 2","Semana 3","Semana 4"],weeklySeries):'<div class="cipm-empty">Nenhum controlável lançado neste mês.</div>')+'</div>'+legend(dashboardIndicators)+'</section>'+
+      '<section class="card cipm-panel">'+section("Fechamentos e metas","Resultado da primeira quinzena comparado à meta")+'<div class="cipm-table"><table><thead><tr><th>Indicador</th><th>Meta</th><th>1ª quinzena</th><th>Gap 1ª</th></tr></thead><tbody>'+metricRows+'</tbody></table></div></section>'+
+      '<section class="card cipm-panel">'+section("Desperdício do Quiosque · item por item","Itens completos e incompletos, com evolução ao longo do mês",toggle("dashboard-waste-mode",dashboardWasteMode,"DAILY","ACCUMULATED"))+'<div class="cipm-form-grid"><label class="cipm-field">Quiosque'+select("cipm-dashboard-waste-unit",[["CENTRO","Centro"],["PATIO MIX","Pátio Mix"]],dashboardWasteUnit)+'</label></div><div class="cipm-chart">'+(wasteRows.length?lineChart(wasteDates.map(d=>d.slice(8,10)),wasteSeries):'<div class="cipm-empty">Nenhum desperdício registrado para este quiosque neste mês.</div>')+'</div>'+legend(wasteSeries.map(x=>x.label))+'<p class="cipm-chart-note">'+esc(dashboardWasteUnit)+' · '+esc(monthKey+"-01")+" a "+esc(monthKey+"-"+String(new Date(year,monthNum,0).getDate()).padStart(2,"0"))+' · '+wasteNames.length+' itens · Total desperdiçado: '+fmt(wasteTotal)+'. '+(dashboardWasteMode==="ACCUMULATED"?"Acumulado.":"Diário.")+'</p></section>';
   }
   function dailyPage(){
     const items=(cache.dailyItems||[]).filter(x=>x.active);
