@@ -432,8 +432,8 @@ function waterLightEntries(type){data.adminWaterLight??={agua:{},luz:{}};data.ad
 function waterLightConsumption(type,entry){if(!entry)return 0;const diff=n(entry.current)-n(entry.previous);return type==="luz"?diff*20:diff/10}
 function waterLightFormat(value){return n(value).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})}
 function waterLightReportData(type,monthKey=waterLightDate){
- const cfg=waterLightConfig(type),entries=waterLightEntries(type),selected=new Date(monthKey.slice(0,7)+"-01T12:00:00"),start=new Date(selected.getFullYear(),selected.getMonth(),1),end=new Date(selected.getFullYear(),selected.getMonth()+1,0);
- const rows=Object.entries(entries).filter(([key])=>{const d=new Date(key+"T12:00:00");return d>=start&&d<=end}).map(([key,x])=>({key,value:waterLightConsumption(type,x),current:x.current,previous:x.previous,updatedAt:x.updatedAt||x.createdAt||null,updatedBy:x.updatedBy||null})).sort((x,y)=>x.key.localeCompare(y.key));
+ const cfg=waterLightConfig(type),entries=waterLightEntries(type),selected=new Date(monthKey.slice(0,7)+"-01T12:00:00"),startKey=dateKey(new Date(selected.getFullYear(),selected.getMonth(),1)),nextMonthKey=dateKey(new Date(selected.getFullYear(),selected.getMonth()+1,1));
+ const rows=Object.entries(entries).filter(([key])=>key>=startKey&&key<nextMonthKey).map(([key,x])=>({key,value:waterLightConsumption(type,x),current:x.current,previous:x.previous,updatedAt:x.updatedAt||x.createdAt||null,updatedBy:x.updatedBy||null})).sort((x,y)=>x.key.localeCompare(y.key));
  const total=rows.reduce((s,x)=>s+x.value,0),avg=rows.length?total/rows.length:0;
  const max=rows.reduce((best,x)=>!best||x.value>best.value?x:best,null),min=rows.reduce((best,x)=>!best||x.value<best.value?x:best,null);
  const recent=rows.slice(-3),prior=rows.slice(-6,-3),recentAvg=recent.length?recent.reduce((s,x)=>s+x.value,0)/recent.length:0,priorAvg=prior.length?prior.reduce((s,x)=>s+x.value,0)/prior.length:0;
@@ -482,7 +482,7 @@ function waterLightPage(){
  const weekStart=new Date(selected);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
  const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+6);
  const monthStart=new Date(selected.getFullYear(),selected.getMonth(),1),monthEnd=new Date(selected.getFullYear(),selected.getMonth()+1,0);
- const sumRange=(start,end)=>Object.entries(entries).reduce((sum,[key,x])=>{const d=new Date(key+"T12:00:00");return d>=start&&d<=end?sum+waterLightConsumption(type,x):sum},0);
+ const sumRange=(start,end)=>{const endOfDay=new Date(end);endOfDay.setHours(23,59,59,999);return Object.entries(entries).reduce((sum,[key,x])=>{const d=new Date(key+"T12:00:00");return d>=start&&d<=endOfDay?sum+waterLightConsumption(type,x):sum},0)};
  const weekly=sumRange(weekStart,weekEnd),monthly=sumRange(monthStart,monthEnd);
  const fmtDate=d=>d.toLocaleDateString("pt-BR"),report=waterLightReportData(type);
  const chartW=640,chartH=190,pad=28,maxVal=Math.max(1,...report.rows.map(x=>x.value)),coords=report.rows.map((x,i)=>({x:pad+(report.rows.length<=1?0:i*(chartW-2*pad)/(report.rows.length-1)),y:chartH-pad-(x.value/maxVal)*(chartH-2*pad),...x}));
@@ -1387,7 +1387,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.197";
+const APP_VERSION="2.0.198";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
