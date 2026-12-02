@@ -318,11 +318,16 @@
   }
   async function saveInventory(){
     if(unit!=="CENTRO")throw new Error("O Pátio Mix não possui inventário cadastrado.");
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(inventoryDate)||Number.isNaN(new Date(inventoryDate+"T12:00:00").getTime()))throw new Error("Selecione uma data válida para a contagem.");
     if(isManager()&&!isAdmin()){const diff=(new Date(today()+"T12:00:00")-new Date(inventoryDate+"T12:00:00"))/86400000;if(diff<0||diff>2)throw new Error("O GP pode lançar inventário de hoje e dos dois dias anteriores.")}
     const rows=[...document.querySelectorAll("[data-inv]")],groups=new Map();
-    rows.forEach(el=>{const id=el.dataset.inv;groups.set(id,{...(groups.get(id)||{}),[el.dataset.field]:n(el.value)})});
-    for(const [id,vals] of groups){const item=(cache.kioskItems||[]).find(x=>x.id===id),old=(cache.inventory||[]).find(x=>x.count_date===inventoryDate&&x.unit===unit&&x.item_id===id);const payload={count_date:inventoryDate,unit,item_id:id,code:item?.code||"",item_name:item?.name||"",caixa:vals.caixa??0,tubo:vals.tubo??0,qtd_unit:vals.qtd_unit??0,user_name:roleName(),updated_by:profile().user_id||null};if(old)await api(tables.inventory,"PATCH","id=eq."+old.id,payload,"return=minimal");else await api(tables.inventory,"POST","",payload,"return=minimal")}
-    await audit("INVENTARIO","Inventário "+unit+" · "+inventoryDate+" · "+groups.size+" itens");notify("Inventário salvo na nuvem.");await refreshAll();render();
+    rows.forEach(el=>{const id=el.dataset.inv,field=el.dataset.field,value=Number(String(el.value??"").replace(",", "."));if(!id||!["caixa","tubo","qtd_unit"].includes(field))throw new Error("A lista de contagem contém um campo inválido.");if(!Number.isFinite(value)||value<0)throw new Error("Confira as quantidades: não são permitidos valores negativos ou inválidos.");groups.set(id,{...(groups.get(id)||{}),[field]:value})});
+    if(!groups.size)throw new Error("Não há itens ativos para registrar nesta contagem.");
+    const payload=[...groups].map(([id,vals])=>{const item=(cache.kioskItems||[]).find(x=>x.id===id&&x.unit===unit&&x.active);if(!item)throw new Error("Um ingrediente não está mais ativo no catálogo. Atualize a tela e tente novamente.");return {count_date:inventoryDate,unit,item_id:id,code:item.code||"",item_name:item.name||"",caixa:vals.caixa??0,tubo:vals.tubo??0,qtd_unit:vals.qtd_unit??0,user_name:roleName(),updated_by:userId(),updated_at:new Date().toISOString()}});
+    await api(tables.inventory,"POST","on_conflict=count_date,unit,item_id",payload,"resolution=merge-duplicates,return=minimal");
+    await audit("INVENTARIO","Inventário "+unit+" · "+inventoryDate+" · "+groups.size+" itens");
+    notify("Contagem salva na nuvem.");
+    await refreshAll();render();
   }
   async function saveWaste(form){
     const type=$("#cipm-waste-type").value,id=$("#cipm-waste-item").value,item=(cache.wasteItems||[]).find(x=>x.id===id);
