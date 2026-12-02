@@ -111,8 +111,10 @@
     }).join("");
     const legend=items=>'<div class="cipm-chart-legend">'+items.map((x,i)=>'<span><i style="background:'+colorFor(x)+'"></i>'+esc(x)+'</span>').join("")+'</div>';
     const lastDates=dates.slice(-3);
+    // O relatório de Rendimentos grava o sinal de ganho/perda em result_value.
+    // loss_quantity é opcional e fica vazio nos registros importados; usá-lo zerava o gráfico.
     const lossesByDate={};
-    entries.forEach(x=>{if(x.loss_quantity===null||x.loss_quantity===undefined||x.loss_quantity==="")return;const d=String(x.entry_date),name=productNames.find(value=>normalizeName(value)===normalizeName(x.product_name))||x.product_name;lossesByDate[d]??={};lossesByDate[d][name]=(lossesByDate[d][name]||0)+n(x.loss_quantity)});
+    entries.forEach(x=>{if(x.result_value===null||x.result_value===undefined||x.result_value==="")return;const d=String(x.entry_date),name=productNames.find(value=>normalizeName(value)===normalizeName(x.product_name))||x.product_name;lossesByDate[d]??={};lossesByDate[d][name]=(lossesByDate[d][name]||0)+n(x.result_value)});
     const lastThreeSeries=productNames.map(name=>({label:name,data:lastDates.map(d=>lossesByDate[d]?.[name]??0)}));
     const wasteRows=(cache.waste||[]).filter(x=>String(x.waste_date||"").slice(0,7)===monthKey&&String(x.unit||"").toUpperCase()===dashboardWasteUnit);
     const wasteNames=[...new Set([...(cache.wasteItems||[]).filter(x=>x.unit===dashboardWasteUnit).map(x=>x.name),...wasteRows.map(x=>x.item_name)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
