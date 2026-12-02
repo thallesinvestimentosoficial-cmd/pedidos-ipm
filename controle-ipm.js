@@ -14,7 +14,7 @@
   const isManager=()=>["manager","gp","porteiro"].includes(profile().role);
   const canWrite=()=>isAdmin()||isManager();
   const roleName=()=>profile().display_name||profile().username||"Usuário";
-  let tab="dashboard", unit="CENTRO", periodMonth=monthNow(), inventoryDate=today(), wasteDate=today(), cache={}, busy=false;
+  let tab="dashboard", kioskTab="inventory", unit="CENTRO", periodMonth=monthNow(), inventoryDate=today(), wasteDate=today(), cache={}, busy=false;
   const tables={daily:"ipm_daily_entries",dailyItems:"ipm_daily_items",weekly:"ipm_weekly_controls",period:"ipm_period_closings",kioskItems:"ipm_kiosk_items",inventory:"ipm_kiosk_inventory",wasteItems:"ipm_kiosk_waste_items",waste:"ipm_kiosk_waste"};
   async function api(table,method="GET",query="",body=null,prefer=""){
     const token=window.IPM_AUTH?.session?.access_token;
@@ -79,7 +79,7 @@
     const invRows=items.map(x=>{const v=inv.find(z=>z.item_id===x.id)||{};return '<tr><td><b>'+esc(x.name)+'</b><small class="cipm-code">'+esc(x.code)+'</small></td><td><input class="number-input" type="number" min="0" step="0.01" data-inv="'+x.id+'" data-field="caixa" value="'+esc(v.caixa??0)+'"></td><td><input class="number-input" type="number" min="0" step="0.01" data-inv="'+x.id+'" data-field="tubo" value="'+esc(v.tubo??0)+'"></td><td><input class="number-input" type="number" min="0" step="0.01" data-inv="'+x.id+'" data-field="qtd_unit" value="'+esc(v.qtd_unit??0)+'"></td>'+(isAdmin()?'<td><button class="btn secondary" data-cipm="move-item" data-id="'+x.id+'" data-dir="-1">↑</button> <button class="btn secondary" data-cipm="move-item" data-id="'+x.id+'" data-dir="1">↓</button></td>':"")+'</tr>'});
     const wasteItems=(cache.wasteItems||[]).filter(x=>x.unit===unit&&x.active&&x.waste_type==="COMPLETO");
     const wasteRows=(cache.waste||[]).filter(x=>x.unit===unit).sort((a,b)=>b.waste_date.localeCompare(a.waste_date)).slice(0,30).map(x=>'<tr><td>'+dateBR(x.waste_date)+'</td><td>'+esc(x.waste_type)+'</td><td>'+esc(x.item_name)+'</td><td>'+fmt(x.quantity)+'</td><td>'+esc(x.user_name)+'</td></tr>');
-    return '<section class="card cipm-panel">'+section("Controle dos quiosques","Inventário e desperdício por unidade")+'<div class="cipm-form-grid"><label class="cipm-field">Quiosque'+select("cipm-unit",[["CENTRO","Quiosque Centro"],["PATIO MIX","Quiosque Pátio Mix"]],unit)+'</label>'+field("Data do inventário","cipm-inv-date",inventoryDate,"date")+'</div><div class="cipm-tabs"><button data-cipm="kiosk-tab" data-tab="inventory" class="'+(tab==="kiosk"?"active":"")+'">Inventário</button><button data-cipm="kiosk-tab" data-tab="waste">Desperdício</button></div>'+(unit==="CENTRO"&&tab!=="waste"?'<div class="cipm-form-actions"><button class="btn primary" data-cipm="save-inventory" '+(!canWrite()?"disabled":"")+'>Salvar inventário</button><button class="btn secondary" data-cipm="print-inventory">Imprimir A4</button></div>'+table(["Produto","Caixas","Tubos","Qtd. unidade",...(isAdmin()?["Ordem"] :[])],invRows):'<form id="cipm-waste-form" class="cipm-form-grid">'+field("Data","cipm-waste-date",wasteDate,"date")+'<label class="cipm-field">Tipo'+select("cipm-waste-type",[["COMPLETO","Completo"],["INCOMPLETO","Incompleto"]],"COMPLETO")+'</label><label class="cipm-field">Item'+select("cipm-waste-item",wasteItems.map(x=>[x.id,x.name]),wasteItems[0]?.id)+'</label>'+field("Quantidade","cipm-waste-qty","1","number",'min="0.01" step="0.01"')+field("Responsável","cipm-waste-user",roleName())+field("Observação","cipm-waste-note")+'<div class="cipm-form-actions"><button class="btn primary" type="submit" '+(!canWrite()?"disabled":"")+'>Registrar desperdício</button></div></form>'+section("Histórico de desperdícios","Últimos 30 registros do quiosque")+table(["Data","Tipo","Item","Quantidade","Responsável"],wasteRows))+'</section>';
+    return '<section class="card cipm-panel">'+section("Controle dos quiosques","Inventário e desperdício por unidade")+'<div class="cipm-form-grid"><label class="cipm-field">Quiosque'+select("cipm-unit",[["CENTRO","Quiosque Centro"],["PATIO MIX","Quiosque Pátio Mix"]],unit)+'</label>'+field("Data do inventário","cipm-inv-date",inventoryDate,"date")+'</div><div class="cipm-tabs"><button data-cipm="kiosk-tab" data-tab="inventory" class="'+(kioskTab==="inventory"?"active":"")+'">Inventário</button><button data-cipm="kiosk-tab" data-tab="waste" class="cipm-waste-tab">Desperdício</button></div>'+(unit==="CENTRO"&&kioskTab!=="waste"?'<div class="cipm-form-actions"><button class="btn primary" data-cipm="save-inventory" '+(!canWrite()?"disabled":"")+'>Salvar inventário</button><button class="btn secondary" data-cipm="print-inventory">Imprimir A4</button></div>'+table(["Produto","Caixas","Tubos","Qtd. unidade",...(isAdmin()?["Ordem"] :[])],invRows):'<form id="cipm-waste-form" class="cipm-form-grid">'+field("Data","cipm-waste-date",wasteDate,"date")+'<label class="cipm-field">Tipo'+select("cipm-waste-type",[["COMPLETO","Completo"],["INCOMPLETO","Incompleto"]],"COMPLETO")+'</label><label class="cipm-field">Item'+select("cipm-waste-item",wasteItems.map(x=>[x.id,x.name]),wasteItems[0]?.id)+'</label>'+field("Quantidade","cipm-waste-qty","1","number",'min="0.01" step="0.01"')+field("Responsável","cipm-waste-user",roleName())+field("Observação","cipm-waste-note")+'<div class="cipm-form-actions"><button class="btn primary" type="submit" '+(!canWrite()?"disabled":"")+'>Registrar desperdício</button></div></form>'+section("Histórico de desperdícios","Últimos 30 registros do quiosque")+table(["Data","Tipo","Item","Quantidade","Responsável"],wasteRows))+'</section>';
   }
   function reportsPage(){
     const entries=[...(cache.daily||[])].sort((a,b)=>b.entry_date.localeCompare(a.entry_date));
@@ -96,7 +96,7 @@
     const content=$("#content");if(!content)return;
     const views={dashboard,daily:dailyPage,items:itemsPage,weekly:weeklyPage,period:periodPage,kiosk:kioskPage,reports:reportsPage};
     content.innerHTML='<div class="cipm-module">'+tabs()+'<div class="cipm-module-body">'+(busy?'<div class="cipm-loading">Atualizando dados do Controle IPM…</div>':(views[tab]||dashboard)())+'</div></div>';
-    if(!isAdmin()&&tab==="items")content.querySelectorAll("#cipm-item-form").forEach(x=>x.remove());
+    if(!isAdmin()&&tab==="items")content.querySelectorAll("#cipm-item-form").forEach(x=>x.remove());wire();
   }
   async function run(fn){
     try{await fn()}catch(e){console.error("Controle IPM:",e);notify("Não foi possível concluir: "+e.message)}
@@ -142,7 +142,7 @@
   async function action(name,el){
     if(name==="tab"){tab=el.dataset.tab;await refreshAll();render();return}
     if(name==="tab-daily"){tab="daily";render();return}
-    if(name==="kiosk-tab"){tab="kiosk";render();return}
+    if(name==="kiosk-tab"){kioskTab=el.dataset.tab;render();return}
     if(name==="save-week")return saveWeekly();
     if(name==="save-period")return savePeriod();
     if(name==="save-inventory")return saveInventory();
@@ -153,7 +153,7 @@
   }
   function wire(){
     const root=$("#content");if(!root)return;
-    root.addEventListener("click",e=>{const el=e.target.closest("[data-cipm]");if(el)run(()=>action(el.dataset.cipm,el))});
+    root.onclick=e=>{const el=e.target.closest("[data-cipm]");if(el)run(()=>action(el.dataset.cipm,el))};
     $("#cipm-daily-form")?.addEventListener("submit",e=>{e.preventDefault();run(()=>saveDaily(e.currentTarget))});
     $("#cipm-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const name=$("#cipm-item-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.dailyItems,"POST","",{name,active:true},"return=minimal");await refreshAll();render();notify("Item cadastrado.")})});
     $("#cipm-waste-form")?.addEventListener("submit",e=>{e.preventDefault();run(()=>saveWaste(e.currentTarget))});
