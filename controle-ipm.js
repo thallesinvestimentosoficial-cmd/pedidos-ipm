@@ -307,7 +307,7 @@
   function render(){
     const content=$("#content");if(!content)return;
     const views={dashboard,daily:dailyPage,items:itemsPage,weekly:weeklyPage,kiosk:kioskPage,reports:reportsPage,audit:auditPage};
-    content.innerHTML='<div class="cipm-module">'+moduleHero()+'<div class="cipm-module-body">'+(busy?'<div class="cipm-loading">Atualizando dados do Controle IPM…</div>':(views[tab]||dashboard)())+'</div></div>';
+    content.innerHTML='<div class="cipm-module"><div class="cipm-module-body">'+(busy?'<div class="cipm-loading">Atualizando dados do Controle IPM…</div>':(views[tab]||dashboard)())+'</div></div>';
     if(!isAdmin()&&tab==="items")content.querySelectorAll("#cipm-item-form").forEach(x=>x.remove());wire();
   }
   async function run(fn){
