@@ -193,3 +193,17 @@
  #app-shell.controle-ipm-mode .cipm-section-head h3{font-size:19px}
  #app-shell.controle-ipm-mode .cipm-chart svg{min-width:560px}
 }
+
+
+/* Refinamento visual: paleta funcional, neutra e limpa */
+#app-shell.controle-ipm-mode .cipm-month-panel{background:#fff;border:1px solid #e6e9ef;border-left:4px solid #d93636;box-shadow:0 8px 26px rgba(20,30,45,.045)}
+#app-shell.controle-ipm-mode .cipm-kpi{border:1px solid #e6e9ef;border-top:3px solid #d9dee6;background:#fff;box-shadow:0 5px 18px rgba(20,30,45,.035)}
+#app-shell.controle-ipm-mode .cipm-panel{background:#fff;box-shadow:0 5px 20px rgba(20,30,45,.035)}
+#app-shell.controle-ipm-mode .cipm-chart-legend{justify-content:flex-start;gap:8px 16px;padding:8px 2px;color:#737b87;font-size:12px}
+#app-shell.controle-ipm-mode .cipm-chart-legend i{width:10px;height:10px;border-radius:3px;opacity:1}
+#app-shell.controle-ipm-mode .cipm-chart-toggle button{background:#f2f4f7;color:#4c5562;border:1px solid #e5e8ed}
+#app-shell.controle-ipm-mode .cipm-chart-toggle button.active{background:#252b35;border-color:#252b35;color:#fff}
+#app-shell.controle-ipm-mode .cipm-chart-note{font-size:12px;color:#7b8491}
+#app-shell.controle-ipm-mode .cipm-section-head p{font-size:12px}
+#app-shell.controle-ipm-mode .cipm-chart-grid{stroke:#e8ebf0;stroke-dasharray:0}
+#app-shell.controle-ipm-mode .cipm-chart-label{fill:#7b8491}
