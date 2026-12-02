@@ -235,6 +235,8 @@
     await api(tables.waste,"POST","",payload,"return=minimal");await audit("DESPERDICIO","Desperdício "+unit+" · "+type+" · "+item.name+" · "+payload.quantity);notify("Desperdício registrado.");await refreshAll();render();
   }
   async function action(name,el){
+    if(name==="dashboard-product-mode"){dashboardProductMode=el.dataset.mode==="ACCUMULATED"?"ACCUMULATED":"DAILY";render();return}
+    if(name==="dashboard-waste-mode"){dashboardWasteMode=el.dataset.mode==="ACCUMULATED"?"ACCUMULATED":"DAILY";render();return}
     if(name==="tab"){tab=el.dataset.tab;await refreshAll();render();return}
     if(name==="tab-daily"){tab="daily";render();return}
     if(name==="kiosk-tab"){if(unit!=="CENTRO"&&el.dataset.tab==="inventory")return;kioskTab=el.dataset.tab;render();return}
@@ -274,6 +276,7 @@
     const root=$("#content");if(!root)return;
     root.onclick=e=>{const el=e.target.closest("[data-cipm]");if(el)run(()=>action(el.dataset.cipm,el))};
     $("#cipm-dashboard-month")?.addEventListener("change",e=>{dashboardMonth=e.target.value||monthNow();render()});
+    $("#cipm-dashboard-waste-unit")?.addEventListener("change",e=>{dashboardWasteUnit=e.target.value;render()});
     $("#cipm-daily-form")?.addEventListener("submit",e=>{e.preventDefault();run(()=>saveDaily(e.currentTarget))});
     $("#cipm-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const name=$("#cipm-item-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.dailyItems,"POST","",{name,active:true},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Item diário cadastrado: "+name);render();notify("Item cadastrado.")})});
     $("#cipm-waste-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const type=$("#cipm-waste-admin-type").value,name=$("#cipm-waste-admin-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.wasteItems,"POST","",{unit,waste_type:type,name,active:true},"return=minimal");await refreshAll();await audit("ITEM_DESPERDICIO","Item cadastrado: "+unit+" · "+type+" · "+name);render();notify("Item de desperdício cadastrado.")})});
