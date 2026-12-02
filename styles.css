@@ -2701,3 +2701,15 @@ body{background:#e9eef2}
  .primary-product-chip{grid-template-columns:minmax(0,1fr) 17px 17px!important;font-size:8px!important}
  .primary-product-chip button{width:17px!important;height:18px!important;font-size:10px!important}
 }
+
+/* Inteligência de pedidos · ações do histórico */
+.ipm-intel-download-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ipm-intel-download,.ipm-intel-delete{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid #dce6ee;border-radius:13px;background:linear-gradient(180deg,#fff,#f2f6fa);color:#1b4966;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.ipm-intel-download svg,.ipm-intel-delete svg,.ipm-intel-download-all svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ipm-intel-download:hover,.ipm-intel-delete:hover,.ipm-intel-download-all:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(25,48,71,.10)}
+.ipm-intel-download:active,.ipm-intel-delete:active{transform:scale(.96)}
+.ipm-intel-delete{border-color:#f0d8d8;background:linear-gradient(180deg,#fff,#fff5f5);color:#b42332}
+.ipm-intel-download-all{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 17px;border:1px solid #cbd9e5;border-radius:13px;background:linear-gradient(135deg,#fff,#edf4f9);color:#1c405a;font:800 13px/1 inherit;cursor:pointer;box-shadow:0 3px 10px rgba(24,52,75,.05);transition:transform .16s ease,box-shadow .16s ease}
+.ipm-intel-download-all svg{width:18px;height:18px}
+.ipm-intel-download-all:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media(max-width:760px){.ipm-intel-download-actions{gap:6px}.ipm-intel-download,.ipm-intel-delete{flex-basis:38px;width:38px;height:38px;border-radius:11px}.ipm-intel-download-all{width:100%;min-height:46px}.ipm-intel-history-main{flex:1}}
