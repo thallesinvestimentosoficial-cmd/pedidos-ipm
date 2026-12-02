@@ -60,21 +60,33 @@
   const dashboardIndicators=["COMPLETO","INCOMPLETO","BREAK","CONDIMENTOS","STAT","INDIRETOS","LUCRO POTENCIAL"];
   const monthLabel=value=>{const [y,m]=value.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})};
   const svgText=(x,y,value,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="cipm-chart-label">'+esc(value)+'</text>';
+  const palette={red:"#d93636",yellow:"#e2bd32",orange:"#ed9650",blue:"#4b8db8",teal:"#2f9d91",purple:"#8960c8",pink:"#df78a5",green:"#5b9b70",gray:"#89939f",lightBlue:"#72a9d1"};
+  const colorFor=value=>{
+    const key=String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    if(key.includes("bacon")||key==="completo")return palette.red;
+    if(key.includes("casquinha")||key.includes("condimentos"))return palette.yellow;
+    if(key.includes("creme crocante")||key.includes("break"))return palette.orange;
+    if(key.includes("refrigerante")||key.includes("incompleto"))return palette.pink;
+    if(key.includes("molho big")||key.includes("stat"))return palette.blue;
+    if(key.includes("cobertura")||key.includes("indiretos"))return palette.purple;
+    if(key.includes("lucro potencial"))return palette.gray;
+    return [palette.teal,palette.green,palette.lightBlue,palette.orange][Math.abs([...key].reduce((a,c)=>a+c.charCodeAt(0),0))%4];
+  };
   function barChart(labels,series){
     const w=720,h=270,left=42,right=14,top=18,bottom=54,plotH=h-top-bottom,plotW=w-left-right;
     const values=series.flatMap(s=>s.data.map(n)).filter(Number.isFinite),max=Math.max(1,...values.map(Math.abs)),groups=Math.max(1,labels.length),groupW=plotW/groups,barW=Math.max(5,Math.min(28,groupW/(series.length+1)));
     let out='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Gráfico de barras">';
     [0,.25,.5,.75,1].forEach(t=>{const y=top+plotH*t;out+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" class="cipm-chart-grid"/>';out+=svgText(left-8,y+4,fmt(max*(1-t)),"end")});
-    labels.forEach((label,i)=>{series.forEach((s,j)=>{const v=n(s.data[i]),bh=Math.abs(v)/max*plotH,x=left+i*groupW+(groupW-series.length*barW)/2+j*barW,y=top+plotH-bh;out+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(3,barW-3)+'" height="'+bh+'" rx="3" class="cipm-chart-bar" style="opacity:'+Math.max(.35,1-j*.12)+'"><title>'+esc(s.label)+': '+fmt(v)+'</title></rect>'});out+=svgText(left+i*groupW+groupW/2,h-25,label.length>12?label.slice(0,11)+"…":label)});out+='</svg>';return out;
+    labels.forEach((label,i)=>{series.forEach((s,j)=>{const v=n(s.data[i]),bh=Math.abs(v)/max*plotH,x=left+i*groupW+(groupW-series.length*barW)/2+j*barW,y=top+plotH-bh;out+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(3,barW-3)+'" height="'+bh+'" rx="3" class="cipm-chart-bar" style="fill:'+colorFor(s.label)+'"><title>'+esc(s.label)+': '+fmt(v)+'</title></rect>'});out+=svgText(left+i*groupW+groupW/2,h-25,label.length>12?label.slice(0,11)+"…":label)});out+='</svg>';return out;
   }
   function lineChart(labels,series){
     const w=720,h=290,left=42,right=16,top=20,bottom=48,plotH=h-top-bottom,plotW=w-left-right,values=series.flatMap(s=>s.data.map(n)).filter(Number.isFinite),min=Math.min(0,...values),max=Math.max(1,...values),range=max-min||1;
     let out='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Gráfico de linhas">';
     [0,.25,.5,.75,1].forEach(t=>{const y=top+plotH*t;out+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" class="cipm-chart-grid"/>';out+=svgText(left-8,y+4,fmt(max-range*t),"end")});
-    series.forEach((s,j)=>{const pts=s.data.map((v,i)=>{const x=left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),y=top+(max-n(v))/range*plotH;return [x,y]});if(pts.length){out+='<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" class="cipm-chart-line" style="--series-index:'+j+'"/>';pts.forEach((p,i)=>out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" class="cipm-chart-dot"><title>'+esc(s.label)+' · dia '+esc(labels[i])+': '+fmt(s.data[i])+'</title></circle>') }});
+    series.forEach((s,j)=>{const pts=s.data.map((v,i)=>{const x=left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),y=top+(max-n(v))/range*plotH;return [x,y]});if(pts.length){out+='<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" class="cipm-chart-line" style="stroke:'+colorFor(s.label)+'"/>';pts.forEach((p,i)=>out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" class="cipm-chart-dot" style="fill:'+colorFor(s.label)+';stroke:'+colorFor(s.label)+'"><title>'+esc(s.label)+' · dia '+esc(labels[i])+': '+fmt(s.data[i])+'</title></circle>') }});
     const stride=Math.max(1,Math.ceil(labels.length/14));labels.forEach((x,i)=>{if(i%stride===0||i===labels.length-1)out+=svgText(left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),h-18,x)});out+='</svg>';return out;
   }
-  let dashboardProductMode="DAILY",dashboardWasteMode="ACCUMULATED",dashboardWasteUnit="CENTRO";
+  let dashboardProductMode="DAILY",dashboardWasteMode="ACCUMULATED",dashboardWasteUnit="CENTRO",dashboardWasteItem="";
   function dashboard(){
     const [year,monthNum]=dashboardMonth.split("-").map(Number),monthKey=dashboardMonth;
     const entries=(cache.daily||[]).filter(x=>String(x.entry_date||"").slice(0,7)===monthKey);
@@ -103,9 +115,10 @@
     const wasteRows=(cache.waste||[]).filter(x=>String(x.waste_date||"").slice(0,7)===monthKey&&String(x.unit||"").toUpperCase()===dashboardWasteUnit);
     const wasteNames=[...new Set([...(cache.wasteItems||[]).filter(x=>x.unit===dashboardWasteUnit).map(x=>x.name),...wasteRows.map(x=>x.item_name)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     const wasteDates=[...new Set(wasteRows.map(x=>x.waste_date))].sort();
+    if(!wasteNames.some(name=>normalizeName(name)===normalizeName(dashboardWasteItem)))dashboardWasteItem=wasteNames[0]||"";
     const wasteTypes=["COMPLETO","INCOMPLETO"];
-    const wasteSeries=wasteTypes.flatMap(type=>wasteNames.map(name=>{let running=0;return {label:(type==="COMPLETO"?"Completo":"Incompleto")+" · "+name,data:wasteDates.map(date=>{const value=wasteRows.filter(x=>x.waste_date===date&&x.waste_type===type&&normalizeName(x.item_name)===normalizeName(name)).reduce((sum,x)=>sum+n(x.quantity),0);running+=value;return dashboardWasteMode==="ACCUMULATED"?running:value})}}));
-    const wasteTotal=wasteRows.reduce((sum,x)=>sum+n(x.quantity),0);
+    const wasteSeries=wasteTypes.map(type=>{let running=0;return {label:type==="COMPLETO"?"Completo":"Incompleto",data:wasteDates.map(date=>{const value=wasteRows.filter(x=>x.waste_date===date&&x.waste_type===type&&normalizeName(x.item_name)===normalizeName(dashboardWasteItem)).reduce((sum,x)=>sum+n(x.quantity),0);running+=value;return dashboardWasteMode==="ACCUMULATED"?running:value})}});
+    const wasteTotal=wasteRows.filter(x=>normalizeName(x.item_name)===normalizeName(dashboardWasteItem)).reduce((sum,x)=>sum+n(x.quantity),0);
     const toggle=(id,value,a,b)=>'<div class="cipm-chart-toggle"><button type="button" data-cipm="'+id+'" data-mode="'+a+'" class="'+(value===a?"active":"")+'">'+(a==="DAILY"?"Diário":"Diário")+'</button><button type="button" data-cipm="'+id+'" data-mode="'+b+'" class="'+(value===b?"active":"")+'">'+(b==="ACCUMULATED"?"Acumulado":"Acumulado")+'</button></div>';
     return dailyReadError+
       '<section class="card cipm-panel cipm-month-panel"><div><span class="cipm-kicker">PERÍODO DE ANÁLISE</span><h3>Mês de referência</h3><p>Selecione o mês para atualizar os indicadores e gráficos do painel.</p></div><label class="cipm-field">Consultar mês<input class="input" id="cipm-dashboard-month" type="month" value="'+esc(dashboardMonth)+'"></label></section>'+
@@ -115,7 +128,7 @@
       '<section class="card cipm-panel">'+section("Evolução dos produtos","Acompanhe o resultado diário ou o acumulado de cada produto",toggle("dashboard-product-mode",dashboardProductMode,"DAILY","ACCUMULATED"))+'<div class="cipm-chart">'+(dates.length?lineChart(dates.map(d=>d.slice(8,10)),dashboardProductMode==="DAILY"?dailySeries:cumulativeSeries):'<div class="cipm-empty">Nenhum lançamento neste mês.</div>')+'</div>'+legend(productNames)+'</section>'+
       '<section class="card cipm-panel">'+section("Média dos controláveis por semana","Média dos sete indicadores nas quatro semanas do mês")+'<div class="cipm-chart">'+(weekly.length?barChart(["Semana 1","Semana 2","Semana 3","Semana 4"],weeklySeries):'<div class="cipm-empty">Nenhum controlável lançado neste mês.</div>')+'</div>'+legend(dashboardIndicators)+'</section>'+
       '<section class="card cipm-panel">'+section("Fechamentos e metas","Resultado da primeira quinzena comparado à meta")+'<div class="cipm-table"><table><thead><tr><th>Indicador</th><th>Meta</th><th>1ª quinzena</th><th>Gap 1ª</th></tr></thead><tbody>'+metricRows+'</tbody></table></div></section>'+
-      '<section class="card cipm-panel">'+section("Desperdício do Quiosque · item por item","Itens completos e incompletos, com evolução ao longo do mês",toggle("dashboard-waste-mode",dashboardWasteMode,"DAILY","ACCUMULATED"))+'<div class="cipm-form-grid"><label class="cipm-field">Quiosque'+select("cipm-dashboard-waste-unit",[["CENTRO","Centro"],["PATIO MIX","Pátio Mix"]],dashboardWasteUnit)+'</label></div><div class="cipm-chart">'+(wasteRows.length?lineChart(wasteDates.map(d=>d.slice(8,10)),wasteSeries):'<div class="cipm-empty">Nenhum desperdício registrado para este quiosque neste mês.</div>')+'</div>'+legend(wasteSeries.map(x=>x.label))+'<p class="cipm-chart-note">'+esc(dashboardWasteUnit)+' · '+esc(monthKey+"-01")+" a "+esc(monthKey+"-"+String(new Date(year,monthNum,0).getDate()).padStart(2,"0"))+' · '+wasteNames.length+' itens · Total desperdiçado: '+fmt(wasteTotal)+'. '+(dashboardWasteMode==="ACCUMULATED"?"Acumulado.":"Diário.")+'</p></section>';
+      '<section class="card cipm-panel">'+section("Desperdício do Quiosque · item por item","Consulte um item por vez e alterne entre diário e acumulado",toggle("dashboard-waste-mode",dashboardWasteMode,"DAILY","ACCUMULATED"))+'<div class="cipm-form-grid"><label class="cipm-field">Quiosque'+select("cipm-dashboard-waste-unit",[["CENTRO","Centro"],["PATIO MIX","Pátio Mix"]],dashboardWasteUnit)+'</label><label class="cipm-field">Item'+select("cipm-dashboard-waste-item",wasteNames.map(name=>[name,name]),dashboardWasteItem)+'</label></div><div class="cipm-chart">'+(wasteRows.length&&dashboardWasteItem?lineChart(wasteDates.map(d=>d.slice(8,10)),wasteSeries):'<div class="cipm-empty">Nenhum desperdício registrado para este item neste mês.</div>')+'</div>'+legend(["Completo","Incompleto"])+'<p class="cipm-chart-note">'+esc(dashboardWasteItem||"Selecione um item")+' · Total: '+fmt(wasteTotal)+' · '+(dashboardWasteMode==="ACCUMULATED"?"Acumulado":"Diário")+'</p></section>';;
   }
   function dailyPage(){
     const items=(cache.dailyItems||[]).filter(x=>x.active);
@@ -277,6 +290,7 @@
     root.onclick=e=>{const el=e.target.closest("[data-cipm]");if(el)run(()=>action(el.dataset.cipm,el))};
     $("#cipm-dashboard-month")?.addEventListener("change",e=>{dashboardMonth=e.target.value||monthNow();render()});
     $("#cipm-dashboard-waste-unit")?.addEventListener("change",e=>{dashboardWasteUnit=e.target.value;render()});
+    $("#cipm-dashboard-waste-item")?.addEventListener("change",e=>{dashboardWasteItem=e.target.value;render()});
     $("#cipm-daily-form")?.addEventListener("submit",e=>{e.preventDefault();run(()=>saveDaily(e.currentTarget))});
     $("#cipm-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const name=$("#cipm-item-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.dailyItems,"POST","",{name,active:true},"return=minimal");await refreshAll();await audit("ITEM_DIARIO","Item diário cadastrado: "+name);render();notify("Item cadastrado.")})});
     $("#cipm-waste-item-form")?.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(!isAdmin())throw new Error("Somente o GUN pode cadastrar itens.");const type=$("#cipm-waste-admin-type").value,name=$("#cipm-waste-admin-name").value.trim();if(!name)throw new Error("Informe o nome do item.");await api(tables.wasteItems,"POST","",{unit,waste_type:type,name,active:true},"return=minimal");await refreshAll();await audit("ITEM_DESPERDICIO","Item cadastrado: "+unit+" · "+type+" · "+name);render();notify("Item de desperdício cadastrado.")})});
