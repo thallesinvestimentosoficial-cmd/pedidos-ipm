@@ -86,7 +86,8 @@
     series.forEach((s,j)=>{const pts=s.data.map((v,i)=>{const x=left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),y=top+(max-n(v))/range*plotH;return [x,y]});if(pts.length){out+='<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" class="cipm-chart-line" style="stroke:'+colorFor(s.label)+'"/>';pts.forEach((p,i)=>out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" class="cipm-chart-dot" style="fill:'+colorFor(s.label)+';stroke:'+colorFor(s.label)+'"><title>'+esc(s.label)+' · dia '+esc(labels[i])+': '+fmt(s.data[i])+'</title></circle>') }});
     const stride=Math.max(1,Math.ceil(labels.length/14));labels.forEach((x,i)=>{if(i%stride===0||i===labels.length-1)out+=svgText(left+(labels.length<=1?plotW/2:i*plotW/(labels.length-1)),h-18,x)});out+='</svg>';return out;
   }
-  let dashboardProductMode="DAILY",dashboardWasteMode="ACCUMULATED",dashboardWasteUnit="CENTRO",dashboardWasteItem="",dashboardWasteType="COMPLETO";\n  const dashboardWasteHidden=new Set();
+  let dashboardProductMode="DAILY",dashboardWasteMode="ACCUMULATED",dashboardWasteUnit="CENTRO",dashboardWasteItem="",dashboardWasteType="COMPLETO";
+  const dashboardWasteHidden=new Set();
   function dashboard(){
     const [year,monthNum]=dashboardMonth.split("-").map(Number),monthKey=dashboardMonth;
     const entries=(cache.daily||[]).filter(x=>String(x.entry_date||"").slice(0,7)===monthKey);
@@ -344,7 +345,9 @@
   }
   async function action(name,el){
     if(name==="dashboard-product-mode"){dashboardProductMode=el.dataset.mode==="ACCUMULATED"?"ACCUMULATED":"DAILY";render();return}
-    if(name==="dashboard-waste-mode"){dashboardWasteMode=el.dataset.mode==="ACCUMULATED"?"ACCUMULATED":"DAILY";render();return}\n    if(name==="dashboard-waste-type"){dashboardWasteType=el.dataset.type==="INCOMPLETO"?"INCOMPLETO":"COMPLETO";dashboardWasteHidden.clear();render();return}\n    if(name==="dashboard-waste-item-toggle"){const key=String(el.dataset.item||"");const normalized=key.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");if(dashboardWasteHidden.has(normalized))dashboardWasteHidden.delete(normalized);else dashboardWasteHidden.add(normalized);render();return}
+    if(name==="dashboard-waste-mode"){dashboardWasteMode=el.dataset.mode==="ACCUMULATED"?"ACCUMULATED":"DAILY";render();return}
+    if(name==="dashboard-waste-type"){dashboardWasteType=el.dataset.type==="INCOMPLETO"?"INCOMPLETO":"COMPLETO";dashboardWasteHidden.clear();render();return}
+    if(name==="dashboard-waste-item-toggle"){const key=String(el.dataset.item||"");const normalized=key.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");if(dashboardWasteHidden.has(normalized))dashboardWasteHidden.delete(normalized);else dashboardWasteHidden.add(normalized);render();return}
     if(name==="tab"){tab=el.dataset.tab;await refreshAll();render();return}
     if(name==="tab-daily"){tab="daily";render();return}
     if(name==="kiosk-tab"){if(unit!=="CENTRO"&&el.dataset.tab==="inventory")return;kioskTab=el.dataset.tab;render();return}
