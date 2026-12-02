@@ -393,3 +393,53 @@
  #app-shell.controle-ipm-mode .cipm-module-tabs{gap:4px;padding:5px}
  #app-shell.controle-ipm-mode .cipm-module-tabs button{font-size:11px;padding:7px 9px;min-height:32px}
 }
+
+
+/* Contagem: mesma identidade visual, com adaptação por dispositivo sem zoom */
+html,body,#app-shell{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
+body{touch-action:pan-x pan-y}
+#app-shell.controle-ipm-mode .cipm-kiosk-count-table{table-layout:fixed}
+#app-shell.controle-ipm-mode .cipm-kiosk-count-table th:first-child{width:34%}
+#app-shell.controle-ipm-mode .cipm-kiosk-count-table th:not(:first-child){width:22%}
+#app-shell.controle-ipm-mode .cipm-kiosk-count-table input.number-input{
+  width:100%;max-width:128px;min-width:0;min-height:48px;padding:8px 6px;
+  font-size:16px;line-height:1.2;touch-action:manipulation;
+}
+#app-shell.controle-ipm-mode .cipm-kiosk-count-table td,
+#app-shell.controle-ipm-mode .cipm-kiosk-count-table th{overflow-wrap:anywhere}
+@media(min-width:701px) and (max-width:1100px){
+ #app-shell.controle-ipm-mode .cipm-kiosk-sheet{padding:16px}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table{min-width:640px}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table thead th{padding:12px 8px;font-size:11px}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody td{padding:10px 8px}
+}
+@media(max-width:700px){
+ #app-shell.controle-ipm-mode .cipm-kiosk-table-wrap{overflow:visible;border:0}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table,
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody,
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tr,
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table td{display:block;width:100%;min-width:0}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table{border-collapse:separate;border-spacing:0 10px;table-layout:auto}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody tr{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+  padding:12px;border:1px solid #e5e9ef;border-radius:13px;background:#fff;
+  box-shadow:0 3px 10px rgba(20,30,45,.035)
+ }
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody td{padding:0;border:0;min-width:0}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody td:first-child{grid-column:1/-1;padding-bottom:7px;border-bottom:1px solid #edf0f3}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody td:not(:first-child)::before{
+  content:attr(data-label);display:block;margin:0 0 6px;color:#778293;
+  font-size:10px;font-weight:750;line-height:1.25;overflow-wrap:anywhere
+ }
+ #app-shell.controle-ipm-mode .cipm-kiosk-product{min-width:0}
+ #app-shell.controle-ipm-mode .cipm-kiosk-product span{font-size:14px;overflow-wrap:anywhere}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table input.number-input{max-width:none;width:100%;min-height:48px}
+ #app-shell.controle-ipm-mode .cipm-kiosk-save-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody tr{gap:6px;padding:9px}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table tbody td:not(:first-child)::before{font-size:9px}
+ #app-shell.controle-ipm-mode .cipm-kiosk-count-table input.number-input{padding:7px 3px}
+}
