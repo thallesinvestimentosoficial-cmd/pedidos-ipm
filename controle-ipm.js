@@ -214,9 +214,20 @@
     if(isManager()&&!isAdmin()&&date!==today())throw new Error("O GP pode lançar somente na data atual.");
     const existing=(cache.daily||[]).find(x=>x.entry_date===date&&x.product_name.toLowerCase()===item.name.toLowerCase());
     const payload={entry_date:date,manager_name:roleName(),shift:"",daily_item_id:item.id,product_name:item.name,result_value:n($("#cipm-daily-value").value),unit:item.unit||"",notes:$("#cipm-daily-notes").value.trim(),expected_value:null,measured_quantity:null,loss_quantity:null,loss_percent:null,updated_by:userId(),updated_at:new Date().toISOString()};
-    if(existing)throw new Error("Já existe um lançamento deste item nesta data. Consulte o histórico; somente o GUN pode corrigir um lançamento existente.");
-    await api(tables.daily,"POST","",payload,"return=minimal");
-    await audit(existing?"ALTERACAO":"CRIACAO","Lançamento diário: "+item.name+" · "+date+" · resultado "+payload.result_value);notify("Lançamento salvo na nuvem.");await refreshAll();render();
+    if(existing){
+      const previous="Produto: "+existing.product_name+"\\nData: "+dateBR(existing.entry_date)+"\\nResultado atual: "+fmt(existing.result_value)+(existing.unit?" "+existing.unit:"")+(existing.notes?"\\nObservação: "+existing.notes:"");
+      const confirmed=window.confirm("Este produto já possui um lançamento nesta data.\\n\\n"+previous+"\\n\\nDeseja realmente alterar esse registro?");
+      if(!confirmed)return;
+      if(!isAdmin()&&date!==today())throw new Error("Somente o GUN pode alterar lançamentos de datas anteriores.");
+      await api(tables.daily,"PATCH","id=eq."+existing.id,payload,"return=minimal");
+      await audit("ALTERACAO","Lançamento diário alterado após confirmação: "+item.name+" · "+date+" · resultado "+payload.result_value);
+      notify("Lançamento atualizado na nuvem.");
+    }else{
+      await api(tables.daily,"POST","",payload,"return=minimal");
+      await audit("CRIACAO","Lançamento diário: "+item.name+" · "+date+" · resultado "+payload.result_value);
+      notify("Lançamento salvo na nuvem.");
+    }
+    await refreshAll();render();
   }
   async function saveWeekly(){
     const [year,month]=periodMonth.split("-").map(Number),week=Number($("#cipm-week").value);
