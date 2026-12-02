@@ -214,3 +214,35 @@
 #app-shell.controle-ipm-mode .cipm-daily-quick-form textarea{width:100%;min-height:72px;padding:10px;border:1px solid #dce4ec;border-radius:10px;font:inherit;resize:vertical}
 #app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-form-actions{grid-column:1/-1;margin:0;justify-content:flex-end}
 @media(max-width:650px){#app-shell.controle-ipm-mode .cipm-daily-quick-form{grid-template-columns:1fr}#app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-daily-observation,#app-shell.controle-ipm-mode .cipm-daily-quick-form .cipm-form-actions{grid-column:1}}
+
+/* Quadro de controláveis — tabelas compactas e modernas */
+#app-shell.controle-ipm-mode .cipm-control-board{display:grid;gap:18px}
+#app-shell.controle-ipm-mode .cipm-board-header{display:grid;grid-template-columns:1fr minmax(210px,240px);align-items:center;gap:20px;padding:20px 24px;border-left:5px solid #e3a52e;background:#fff}
+#app-shell.controle-ipm-mode .cipm-board-header h3{margin:4px 0;font-size:20px;font-weight:800}
+#app-shell.controle-ipm-mode .cipm-board-header p{margin:0;color:#7b8490;font-size:13px}
+#app-shell.controle-ipm-mode .cipm-board-header input{height:46px;font-weight:700}
+#app-shell.controle-ipm-mode .cipm-board-table{overflow-x:auto;border:1px solid #dfe4ea;border-radius:13px}
+#app-shell.controle-ipm-mode .cipm-board-table table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0}
+#app-shell.controle-ipm-mode .cipm-board-table th,#app-shell.controle-ipm-mode .cipm-board-table td{padding:11px 10px;text-align:center;border-bottom:1px solid #e6e9ed;font-size:13px;white-space:nowrap}
+#app-shell.controle-ipm-mode .cipm-board-table thead th{background:#f1f3f5;color:#313943;font-size:11px;text-transform:uppercase;letter-spacing:.035em}
+#app-shell.controle-ipm-mode .cipm-board-table thead th small{display:block;margin-top:4px;font-size:10px;font-weight:500;letter-spacing:0;color:#75808d;text-transform:none}
+#app-shell.controle-ipm-mode .cipm-board-table tbody th{background:#f8f9fa;text-align:left;font-weight:750;color:#343b45;min-width:180px}
+#app-shell.controle-ipm-mode .cipm-board-table tbody tr:last-child th,#app-shell.controle-ipm-mode .cipm-board-table tbody tr:last-child td{border-bottom:0}
+#app-shell.controle-ipm-mode .cipm-board-table .cipm-highlight-cell{background:#fff9e5;font-weight:800}
+#app-shell.controle-ipm-mode .cipm-board-table .cipm-target-cell{background:#fff2b8;font-weight:800}
+#app-shell.controle-ipm-mode .cipm-status-value,#app-shell.controle-ipm-mode .cipm-month-status{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#app-shell.controle-ipm-mode .cipm-status-value i,#app-shell.controle-ipm-mode .cipm-month-status i,#app-shell.controle-ipm-mode .cipm-board-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#1c9b5b}
+#app-shell.controle-ipm-mode .cipm-month-status.bad i,#app-shell.controle-ipm-mode .cipm-board-legend i.bad{background:#ed8a3a}
+#app-shell.controle-ipm-mode .cipm-muted{color:#a0a7b0}
+#app-shell.controle-ipm-mode .cipm-board-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;color:#747e89;font-size:12px}
+#app-shell.controle-ipm-mode .cipm-board-legend span{display:inline-flex;align-items:center;gap:7px}
+#app-shell.controle-ipm-mode .cipm-board-legend i.good{background:#1c9b5b}
+#app-shell.controle-ipm-mode .cipm-board-legend i.bad{background:#ed8a3a}
+#app-shell.controle-ipm-mode .cipm-board-editor .cipm-form-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){
+ #app-shell.controle-ipm-mode .cipm-board-header{grid-template-columns:1fr;padding:17px}
+ #app-shell.controle-ipm-mode .cipm-board-table table{min-width:680px}
+ #app-shell.controle-ipm-mode .cipm-board-table th,#app-shell.controle-ipm-mode .cipm-board-table td{padding:10px 8px;font-size:12px}
+ #app-shell.controle-ipm-mode .cipm-board-editor .cipm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app-shell.controle-ipm-mode .cipm-board-legend{justify-content:flex-start}
+}
