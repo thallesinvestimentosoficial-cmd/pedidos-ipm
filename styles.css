@@ -2653,3 +2653,54 @@ body{background:#e9eef2}
  #app-shell .top-profile{min-width:0;max-width:48%;}
  #app-shell .top-profile strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+
+/* Cabeçalho único global: menu, página, usuário e versão em uma única faixa */
+.topbar{height:auto!important;min-height:0!important;display:block!important;padding:0!important;background:transparent!important;border:0!important}
+.topbar-ribbon{height:auto!important;min-height:68px!important;padding:10px clamp(12px,2vw,24px)!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;background:linear-gradient(110deg,#10243b 0%,#183b56 100%)!important}
+.ipm-header-top{width:100%;min-width:0;display:flex;align-items:center;gap:clamp(8px,1.5vw,18px)}
+.ipm-header-top .topbar-left{flex:0 0 auto;margin:0}
+.ipm-header-top .pagebar-title{display:flex;align-items:center;min-width:0;flex:1;padding:0;border:0;background:transparent}
+.ipm-header-top .pagebar-title h1{margin:0;color:#fff;font-size:clamp(14px,1.5vw,19px);line-height:1.2;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipm-header-top .pagebar-title p{margin:3px 0 0;color:#b8c9d8;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipm-header-top .top-profile{flex:0 1 auto;min-width:0;max-width:min(27vw,260px);padding:5px 10px;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:30px;background:rgba(255,255,255,.08);cursor:pointer}
+.ipm-header-top .top-profile .user-avatar{width:34px;height:34px;flex:0 0 34px;background:#e5b72e;color:#142238}
+.ipm-header-top .top-profile strong{display:block;max-width:180px;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipm-header-top .top-profile small{display:block;color:#b8c9d8;font-size:9px}
+.ipm-header-top .top-actions{display:flex;align-items:center;flex:0 0 auto;margin:0}
+.ipm-header-top .today,.ipm-header-main,.pagebar,.ipm-header-main .global-back-button{display:none!important}
+.ipm-header-top .app-version-badge{min-height:36px;padding:6px 10px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.08);color:#fff}
+.ipm-header-top .app-version-badge strong{color:#fff}
+#app-shell.controle-ipm-mode .cipm-hero{display:none!important}
+#app-shell.controle-ipm-mode .cipm-module{gap:0}
+#app-shell.controle-ipm-mode .cipm-module-body{padding-top:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,select,textarea,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:700px){
+ .topbar-ribbon{position:sticky;top:0;z-index:50;min-height:calc(58px + env(safe-area-inset-top))!important;padding:calc(6px + env(safe-area-inset-top)) 10px 6px!important}
+ .ipm-header-top{gap:7px}
+ .menu-toggle{width:38px;height:38px;flex:0 0 38px;border-radius:11px}
+ .ipm-header-top .pagebar-title{flex:1;min-width:0}
+ .ipm-header-top .pagebar-title h1{font-size:14px}
+ .ipm-header-top .pagebar-title p{font-size:8px;max-width:100%}
+ .ipm-header-top .top-profile{max-width:29vw;padding:4px 6px;gap:5px}
+ .ipm-header-top .top-profile .user-avatar{width:27px;height:27px;flex-basis:27px;font-size:9px}
+ .ipm-header-top .top-profile strong{max-width:75px;font-size:9px}
+ .ipm-header-top .top-profile small{font-size:8px}
+ .ipm-header-top .app-version-badge{min-height:32px;padding:5px 7px;border-radius:9px}
+ .ipm-header-top .app-version-label{font-size:8px}
+ .ipm-header-top .app-version-badge strong{font-size:10px}
+ .content{padding-top:12px}
+}
+@media(max-width:390px){
+ .ipm-header-top{gap:5px}
+ .ipm-header-top .top-profile{max-width:25vw}
+ .ipm-header-top .top-profile strong{max-width:58px}
+ .ipm-header-top .pagebar-title p{display:none}
+ .ipm-header-top .app-version-badge{padding:4px 5px}
+}
+@media(min-width:701px){
+ .topbar-ribbon{position:sticky;top:0;z-index:30}
+ .ipm-header-top .pagebar-title h1{font-size:18px}
+}
