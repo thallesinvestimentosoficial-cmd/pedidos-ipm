@@ -165,7 +165,7 @@
     try{await biometricLogin()}catch(error){$("#login-error").textContent=error.message||"Não foi possível entrar com biometria."}
     finally{biometricButton.disabled=false;biometricButton.textContent="◉ Entrar com biometria"}
   });
-  async function authenticate(username, password, remember) {
+  async function authenticate(username, password, enableBiometric) {
     const r = await fetch(SUPABASE_URL + "/functions/v1/username-login", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
@@ -175,8 +175,21 @@
     if (!r.ok || !result.session?.access_token) throw new Error(result.error || "Usuário ou senha inválidos.");
     session = result.session;
     const profile = await loadProfile(session.access_token);
-    if (remember) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    else localStorage.removeItem(STORAGE_KEY);
+    if (enableBiometric) {
+      try {
+        await enrollPasskey();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+        localStorage.setItem("pedidos-ipm-biometric-enabled", "1");
+      } catch (error) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem("pedidos-ipm-biometric-enabled");
+        biometricToggle.checked = false;
+        throw new Error("Login validado, mas não foi possível ativar a biometria: " + (error.message || "tente novamente."));
+      }
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("pedidos-ipm-biometric-enabled");
+    }
     continueAfterLogin(profile);
   }
   async function restore() {
@@ -203,7 +216,7 @@
     window.IPM_STARTUP?.loading("Autenticando acesso...");
     $("#login-error").textContent = "";
     try {
-      await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value, $("#keep-connected").checked);
+      await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value, biometricToggle.checked);
     } catch (e) {
       showLogin(e.message || "Não foi possível entrar.");
     } finally {
