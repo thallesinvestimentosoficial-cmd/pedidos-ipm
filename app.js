@@ -1412,6 +1412,14 @@ function wireTrainerOrders(){
 function countRequiredCategories(){return countGroup==="regular"?["congelados","resfriados","outros_aereo","outros_cart1","outros_cart2","outros_cart3","outros_cart4","outros_unassigned","paes"]:[countGroup==="hortifruti"?"hortifruti":"smart"];}
 function countAllSaved(){return countRequiredCategories().every(id=>id==="paes"?(!!breadCycle&&data.countSaved["paes_"+breadCycle]===true):data.countSaved[id]===true);}
 function updateCountExportState(){const ready=countGroup!=="regular"||countSubcategory!=="paes"||!!breadCycle;["print-count","pdf-count","share-count"].forEach(id=>{const b=$("#"+id);if(b)b.disabled=!ready});const hint=$("#count-export-hint");if(hint)hint.textContent=!ready?"Selecione o ciclo dos pães para liberar a impressão.":"Impressão liberada: somente produtos com quantidades acima de zero serão incluídos.";}
+function readBreadOrderQuantities(p){
+ const freshInput=[...document.querySelectorAll("[data-bread-order]")].find(input=>input.dataset.breadOrder===p.id);
+ const frozenInput=[...document.querySelectorAll("[data-bread-frozen-order]")].find(input=>input.dataset.breadFrozenOrder===p.id);
+ return {
+  fresh:freshInput?(freshInput.value.trim()===""?0:n(freshInput.value)):n(data.breadOrderQuantities?.[p.id]),
+  frozen:frozenInput?(frozenInput.value.trim()===""?0:n(frozenInput.value)):n(data.breadFrozenOrderQuantities?.[p.id])
+ };
+}
 function countReportText(){
  const title=countGroup==="regular"?"Pedido Regular":countGroup==="hortifruti"?"Hortifruti":"SMART · Batata e brindes";
  const ids=countRequiredCategories();
@@ -1419,13 +1427,13 @@ function countReportText(){
  const otherCarts=ids.filter(id=>id.startsWith("outros_")).map(id=>id.slice("outros_".length));
  const belongsToReport=p=>p.category==="outros"?otherCarts.includes(p.otherCart||"unassigned"):ids.includes(p.category);
  const list=products.filter(belongsToReport).filter(p=>{
-  if(p.category==="paes")return n(data.breadOrderQuantities?.[p.id])>0||n(data.breadFrozenOrderQuantities?.[p.id])>0;
+  if(p.category==="paes"){const order=readBreadOrderQuantities(p);return order.fresh>0||order.frozen>0}
   return n(data.manualOrderQuantities?.[p.id])>0;
  });
  const lines=list.map(p=>{
   if(p.category==="paes"){
-   const fresh=n(data.breadOrderQuantities?.[p.id]),frozen=n(data.breadFrozenOrderQuantities?.[p.id]);
-   return [p.name,"Pedir frescos: "+(fresh>0?fmt(fresh):"—"),"Pedir congelados: "+(frozen>0?fmt(frozen):"—")].join(" | ");
+   const order=readBreadOrderQuantities(p);
+   return [p.name,"Pedir frescos: "+(order.fresh>0?fmt(order.fresh):"—"),"Pedir congelados: "+(order.frozen>0?fmt(order.frozen):"—")].join(" | ");
   }
   const st=stock(p),asked=n(data.manualOrderQuantities?.[p.id]);
   return [p.name,"Estoque: "+fmt(st.stock),"A receber: "+fmt(st.incoming),"Qtd. pedir: "+fmt(asked)].join(" | ");
@@ -1438,8 +1446,9 @@ function exportCount(mode){
  if(!report.list.length){toast("Não há produtos com quantidade maior que zero em Pedir para incluir no PDF.");return}
  const rows=report.list.map(p=>{
   const st=stock(p);
+  const order=readBreadOrderQuantities(p);
   const asked=p.category==="paes"
-   ?("Frescos: "+(n(data.breadOrderQuantities?.[p.id])>0?fmt(data.breadOrderQuantities[p.id]):"—")+" · Congelados: "+(n(data.breadFrozenOrderQuantities?.[p.id])>0?fmt(data.breadFrozenOrderQuantities[p.id]):"—"))
+   ?("Frescos: "+(order.fresh>0?fmt(order.fresh):"—")+" · Congelados: "+(order.frozen>0?fmt(order.frozen):"—"))
    :fmt(data.manualOrderQuantities?.[p.id]);
   return '<tr><td>'+p.name+'</td><td>'+fmt(st.stock)+'</td><td>'+fmt(st.incoming)+'</td><td>'+asked+'</td></tr>';
  }).join("");
