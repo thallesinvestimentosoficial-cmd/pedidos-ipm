@@ -1,6 +1,6 @@
 (() => {
   const markup = `
-    <section class="ipm-startup" id="ipm-startup" aria-live="polite" aria-label="Inicialização do IPM 2.0">
+    <section class="ipm-startup" id="ipm-startup" aria-live="polite" aria-label="Inicialização do IPM 2.1">
       <div class="startup-grid"></div><div class="startup-scanline"></div>
       <div class="startup-content">
         <div class="robot-eye" aria-hidden="true">
@@ -9,10 +9,10 @@
           <div class="eye-cross eye-cross-x"></div><div class="eye-cross eye-cross-y"></div>
         </div>
         <div class="startup-brand">IPM <span>2.0</span></div>
-        <div class="startup-version" id="startup-version">VERSÃO 2.0.226</div>
+        <div class="startup-version" id="startup-version">VERSÃO 2.1.001</div>
         <div class="startup-status" id="startup-status">PREPARANDO AMBIENTE</div>
         <div class="startup-progress"><span></span></div>
-        <div class="startup-caption" id="startup-caption">IPM 2.0 inicializando módulos...</div>
+        <div class="startup-caption" id="startup-caption">IPM 2.1 inicializando módulos...</div>
         <div class="startup-telemetry"><span>SECURE CORE</span><i></i><span>SYNC READY</span></div>
         <div class="startup-welcome" id="startup-welcome" hidden><b>Bem-vindo!</b><strong id="startup-user"></strong><small>Seu ambiente está pronto.</small></div>
       </div>
@@ -24,7 +24,7 @@
   const welcomeBox = document.getElementById("startup-welcome");
   let timer;
   const api = {
-    loading(message = "IPM 2.0 inicializando módulos...") {
+    loading(message = "IPM 2.1 inicializando módulos...") {
       clearTimeout(timer);
       root.classList.remove("is-welcome");
       root.classList.add("is-visible");
