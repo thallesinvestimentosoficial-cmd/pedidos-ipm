@@ -162,7 +162,7 @@ function showPdfInCurrentPage(blob,filename,mode,title="IPM 2.0",summary="Relat√
  document.body.appendChild(overlay);
  return true;
 }
-async async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
+async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
  try{
   const blob=await buildReportPdf(String(html||""),filename);
   return showPdfInCurrentPage(blob,filename,"print");
