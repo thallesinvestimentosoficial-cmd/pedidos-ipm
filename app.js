@@ -131,17 +131,21 @@ function showPdfInCurrentPage(blob,filename,mode,title="IPM 2.0",summary="Relat�
  frame.title="Prévia do relatório PDF";frame.src=url;
  frame.style.cssText="flex:1;width:100%;min-height:0;border:0;background:#fff";
  share.addEventListener("click",()=>{
-  if(!navigator.share||!navigator.canShare?.({files:[file]})){
-   status.textContent="Compartilhamento de arquivos indisponível. Use Imprimir / Salvar para guardar o PDF.";
-   return;
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+   try{
+    Promise.resolve(navigator.share({files:[file],title:title||"IPM 2.0",text:summary||"Relatório PDF"})).then(()=>{
+     status.textContent="Compartilhamento concluído.";
+    }).catch(error=>{
+     if(error?.name!=="AbortError")status.textContent="Falha ao compartilhar: "+(error?.message||"tente novamente");
+    });
+    return;
+   }catch(error){status.textContent="Falha ao compartilhar: "+(error?.message||"tente novamente");return}
   }
-  try{
-   Promise.resolve(navigator.share({files:[file],title:title||"IPM 2.0",text:summary||"Relatório PDF"})).then(()=>{
-    status.textContent="Compartilhamento concluído.";
-   }).catch(error=>{
-    if(error?.name!=="AbortError")status.textContent="Falha ao compartilhar: "+(error?.message||"tente novamente");
-   });
-  }catch(error){status.textContent="Falha ao compartilhar: "+(error?.message||"tente novamente")}
+  const downloadUrl=URL.createObjectURL(file);
+  const link=document.createElement("a");link.href=downloadUrl;link.download=filename||"relatorio-ipm.pdf";link.style.display="none";
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(downloadUrl),60000);
+  status.textContent="Seu navegador não oferece compartilhamento direto. O PDF foi baixado; agora você pode anexá-lo no WhatsApp ou e-mail.";
  });
  print.addEventListener("click",()=>{
   try{
@@ -158,92 +162,12 @@ function showPdfInCurrentPage(blob,filename,mode,title="IPM 2.0",summary="Relat�
  document.body.appendChild(overlay);
  return true;
 }
-async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
- let popup=null;
+async async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
  try{
-  if(isIOSDevice()){
-   const source=String(html||"");
-   const blob=await buildReportPdf(source,filename);
-   return showPdfInCurrentPage(blob,filename,"print");
-  }
-  popup=window.open("","_blank");
-  if(!popup){toast("Permita pop-ups para abrir o relatório.");return false;}
-  const source=String(html||"");
-  const printableBase=source.includes("ipm-waterlight-report")?source:standardizeReportHtml(source);
-  const previewDocument=new DOMParser().parseFromString(printableBase,"text/html");
-  previewDocument.querySelectorAll("nav.toolbar,.toolbar").forEach(element=>element.remove());
-  const printable="<!doctype html>"+previewDocument.documentElement.outerHTML;
-  const toolbar='<div id="ipm-native-print-toolbar" style="position:sticky;top:0;z-index:999999;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:12px 16px;background:#172d45;color:#fff;font:700 14px Arial,sans-serif;flex-wrap:wrap"><span id="ipm-pdf-status" style="margin-right:auto;font-size:12px;color:#d5e1ed">Preparando PDF para compartilhar...</span><button id="ipm-preview-share" type="button" disabled style="border:0;border-radius:9px;padding:11px 16px;background:#16865b;color:#fff;font-weight:800;opacity:.55">Compartilhar PDF</button><button type="button" onclick="window.print()" style="border:0;border-radius:9px;padding:11px 16px;background:#d92732;color:#fff;font-weight:800">Imprimir / Salvar PDF</button><button type="button" onclick="window.close()" style="border:1px solid #ffffff66;border-radius:9px;padding:11px 16px;background:transparent;color:#fff;font-weight:800">Fechar</button></div>';
-  const printStyle='<style id="ipm-native-print-style">html{background:#edf1f5}body{padding-top:0!important}#ipm-native-print-toolbar{position:sticky;top:0;z-index:999999}#ipm-native-print-toolbar button{cursor:pointer}#ipm-preview-share:disabled{cursor:wait}@media print{#ipm-native-print-toolbar{display:none!important}html,body{background:#fff!important}}</style>';
-  let output=printable;
-  if(output.toLowerCase().includes("</head>"))output=output.replace("</head>",printStyle+"</head>");
-  else output=output.replace(/<body([^>]*)>/i,'<head><meta charset="utf-8">'+printStyle+'</head><body$1>');
-  if(/<body[^>]*>/i.test(output))output=output.replace(/<body([^>]*)>/i,"<body$1>"+toolbar);
-  else output=toolbar+output;
-  popup.document.open();
-  popup.document.write(output);
-  popup.document.close();
-  popup.focus();
-  const shareButton=popup.document.getElementById("ipm-preview-share");
-  const status=popup.document.getElementById("ipm-pdf-status");
-  let preparedFile=null;
-  shareButton?.addEventListener("click",()=>{
-   if(!preparedFile){if(status)status.textContent="O PDF ainda está sendo preparado.";return}
-   // O Safari do iPhone pode bloquear navigator.share quando a ação parte
-   // da aba de prévia aberta por window.open. Entregamos o arquivo à aba
-   // principal e pedimos um segundo toque nela, dentro do contexto correto.
-   try{
-    window.__ipmPendingPdfShare={file:preparedFile,title:"IPM 2.0 · Relatório PDF",text:"Relatório gerado pelo IPM 2.0."};
-    document.getElementById("ipm-pdf-share-handoff")?.remove();
-    const panel=document.createElement("div");
-    panel.id="ipm-pdf-share-handoff";
-    panel.style.cssText="position:fixed;z-index:2147483647;left:14px;right:14px;bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px;border-radius:14px;background:#172d45;color:#fff;box-shadow:0 8px 32px #0005;font:600 14px Arial,sans-serif";
-    const message=document.createElement("span");
-    message.textContent="PDF pronto. Toque em “Compartilhar agora” nesta tela do IPM.";
-    message.style.cssText="flex:1;min-width:180px;line-height:1.4";
-    const action=document.createElement("button");
-    action.type="button";action.textContent="Compartilhar agora";
-    action.style.cssText="border:0;border-radius:9px;padding:12px 15px;background:#16865b;color:#fff;font-weight:800";
-    const close=document.createElement("button");
-    close.type="button";close.textContent="Fechar";
-    close.style.cssText="border:1px solid #ffffff66;border-radius:9px;padding:12px 14px;background:transparent;color:#fff;font-weight:700";
-    action.addEventListener("click",()=>{
-     const pending=window.__ipmPendingPdfShare;
-     if(!pending)return;
-     if(!navigator.share||!navigator.canShare?.({files:[pending.file]})){
-      message.textContent="Este navegador não permite compartilhar o arquivo. Use “Imprimir / Salvar PDF” na prévia.";
-      return;
-     }
-     try{
-      Promise.resolve(navigator.share({files:[pending.file],title:pending.title,text:pending.text})).then(()=>{
-       message.textContent="Compartilhamento concluído.";
-       panel.remove();delete window.__ipmPendingPdfShare;
-      }).catch(error=>{
-       if(error?.name==="AbortError")return;
-       message.textContent="Não foi possível compartilhar: "+(error?.message||"tente novamente");
-      });
-     }catch(error){message.textContent="Não foi possível compartilhar: "+(error?.message||"tente novamente")}
-    });
-    close.addEventListener("click",()=>{panel.remove();delete window.__ipmPendingPdfShare});
-    panel.append(message,action,close);
-    document.body.appendChild(panel);
-    if(status)status.textContent="Volte à aba do IPM e toque em “Compartilhar agora”.";
-   }catch(error){
-    if(status)status.textContent="Não foi possível preparar o compartilhamento: "+(error?.message||"tente novamente");
-   }
-  });
-  buildReportPdf(source,filename).then(blob=>{
-   preparedFile=makePdfFile(blob,filename);
-   if(shareButton){shareButton.disabled=false;shareButton.style.opacity="1"}
-   if(status)status.textContent="PDF pronto para compartilhar.";
-  }).catch(error=>{
-   console.error("IPM PDF prévia:",error);
-   if(status)status.textContent="Prévia pronta; falha ao preparar anexo PDF.";
-  });
-  return true;
+  const blob=await buildReportPdf(String(html||""),filename);
+  return showPdfInCurrentPage(blob,filename,"print");
  }catch(error){
-  if(popup&&!popup.closed)popup.close();
-  showPdfError(error,"abrir o relatório");
+  showPdfError(error,"gerar a prévia");
   return false;
  }
 }
