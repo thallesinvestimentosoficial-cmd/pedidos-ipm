@@ -27,7 +27,7 @@ async function buildReportPdf(html,filename){
  const style=document.createElement("style");
  style.textContent=Array.from(parsed.querySelectorAll("style")).map(x=>x.textContent).join("\n")+String.raw`
   #ipm-pdf-render-host,#ipm-pdf-render-host *{box-sizing:border-box}
-  #ipm-pdf-render-host .sheet{width:${pageWidth}px!important;max-width:${pageWidth}px!important;min-width:0!important;margin:0!important;padding:${isProjectionReport?'8px':'12px'}!important;background:#fff!important;overflow:visible!important}
+  #ipm-pdf-render-host .sheet{width:${pageWidth}px!important;max-width:${pageWidth}px!important;min-width:0!important;margin:0!important;padding:6px!important;background:#fff!important;overflow:visible!important}
   #ipm-pdf-render-host .summary-grid{width:100%!important;table-layout:fixed!important}
   #ipm-pdf-render-host .summary-grid td{width:50%!important}
   #ipm-pdf-render-host .chart-mini svg{width:100%!important;height:48px!important;max-height:48px!important}
@@ -42,7 +42,7 @@ async function buildReportPdf(html,filename){
  try{
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const blob=await window.html2pdf().set({
-   margin:[5,5,6,5],
+   margin:[2,2,2,2],
    filename,
    image:{type:"jpeg",quality:.96},
    html2canvas:{scale:isProjectionReport?1.5:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0},
@@ -1415,7 +1415,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.212";
+const APP_VERSION="2.0.213";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
