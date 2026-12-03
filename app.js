@@ -11,6 +11,7 @@ const canWriteCloudState=()=>["admin","gun","manager","gp","porteiro"].includes(
 async function cloudRequest(path,options={}){const token=authToken();if(!token)throw new Error("Sessão não autenticada");const r=await fetch("https://pthjfsjqkhzwqibvywxv.supabase.co/rest/v1/"+path,{...options,headers:{apikey:"sb_publishable_7NzwxzFq7-KI0W1wsfPxRA_6oX5bFUg",Authorization:"Bearer "+token,"Content-Type":"application/json",...(options.headers||{})}});if(!r.ok){const msg=await r.text();throw new Error("Falha na sincronização ("+r.status+"): "+msg.slice(0,180))}return r.status===204?null:r.json().catch(()=>null)}
 function normalizePrimaryCalendarRow(row){return {id:row.id,date:String(row.date||"").slice(0,10),product:row.product,giro:row.giro??"",note:row.note??"",createdAt:row.created_at||row.createdAt||new Date().toISOString(),updatedAt:row.updated_at||row.updatedAt||null};}
 async function loadPrimaryCalendarFromCloud(){const rows=await cloudRequest("primary_calendar?select=id,date,product,giro,note,created_at,updated_at&order=date.asc");data.primaryCalendar=(rows||[]).map(normalizePrimaryCalendarRow);return data.primaryCalendar;}
+async function mergePendingPrimaryCalendarToCloud(localItems){const remoteItems=await loadPrimaryCalendarFromCloud(),byId=new Map(remoteItems.map(item=>[item.id,item]));for(const local of localItems||[]){if(!local?.id||!local.date||!local.product)continue;const remote=byId.get(local.id);const localTime=Date.parse(local.updatedAt||local.createdAt||0)||0;const remoteTime=Date.parse(remote?.updatedAt||remote?.createdAt||0)||0;const differs=!remote||remote.date!==local.date||remote.product!==local.product||String(remote.giro??"")!==String(local.giro??"")||String(remote.note??"")!==String(local.note??"");if(!remote||(differs&&localTime>remoteTime)){const saved=await savePrimaryCalendarItemCloud(local);byId.set(saved.id,saved)}}data.primaryCalendar=[...byId.values()].sort((a,b)=>String(a.date).localeCompare(String(b.date)));persistPrimaryCalendarLocal();return data.primaryCalendar;}
 async function pullPrimaryCalendarState(){if(!cloudReady)return;if(document.activeElement?.closest("#primary-calendar-form")&&document.activeElement.matches("input,textarea,select"))return;try{const rows=await cloudRequest("primary_calendar?select=id,date,product,giro,note,created_at,updated_at&order=date.asc");const next=(rows||[]).map(normalizePrimaryCalendarRow);if(JSON.stringify(next)!==JSON.stringify(data.primaryCalendar||[])){data.primaryCalendar=next;localStorage.setItem("pedidos-ipm",JSON.stringify(data));if(page==="primary_calendar")render()}}catch(error){console.warn("Não foi possível atualizar o calendário compartilhado:",error)}}
 async function savePrimaryCalendarItemCloud(item){const rows=await cloudRequest("primary_calendar?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({id:item.id,date:item.date,product:item.product,giro:String(item.giro??""),note:item.note||null})});return normalizePrimaryCalendarRow(rows?.[0]||item);}
 async function deletePrimaryCalendarItemCloud(id){await cloudRequest("primary_calendar?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}});}
@@ -20,7 +21,8 @@ async function writeCloudState(){const uid=authUserId();if(!uid||!cloudReady)thr
 async function pullCloudState(){
  if(!cloudReady)return;
  const canWrite=canWriteCloudState(),pending=localStorage.getItem("ipm-cloud-pending")==="1";
- if((canWrite&&(cloudDirty||pending))||countDirtyCategories.size||document.activeElement?.matches("input,textarea,select")){await pullPrimaryCalendarState();return}
+ if(canWrite&&(cloudDirty||pending))return;
+ if(countDirtyCategories.size||document.activeElement?.matches("input,textarea,select")){await pullPrimaryCalendarState();return}
  try{
   const rows=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");
   if(rows?.length&&rows[0].payload&&rows[0].updated_at!==cloudUpdatedAt){
@@ -1548,6 +1550,7 @@ async function startApp(){
  const canWrite=canWriteCloudState();
  const hadPendingLocal=canWrite&&localStorage.getItem("ipm-cloud-pending")==="1";
  data={...defaults,...(readLocal("pedidos-ipm",defaults)||{})};
+ const localPrimaryCalendar=Array.isArray(data.primaryCalendar)?data.primaryCalendar.map(item=>({...item})):[];
  data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
  data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
  ensureInitialEquipmentList();
@@ -1589,6 +1592,7 @@ async function startApp(){
    localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));
    cloudReady=true;
    await loadPrimaryCalendarFromCloud();
+   if(preserveLocal)await mergePendingPrimaryCalendarToCloud(localPrimaryCalendar);
    if(preserveLocal){
     cloudDirty=true;localChangeVersion++;
     await writeCloudState();
