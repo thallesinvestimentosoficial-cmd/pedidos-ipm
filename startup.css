@@ -38,3 +38,5 @@
 @keyframes startup-scan{from{transform:translateY(-120%)}to{transform:translateY(500%)}}
 @keyframes welcome-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.robot-eye:after,.eye-orbit,.eye-core,.eye-pupil,.startup-progress span,.startup-scanline{animation-duration:8s!important}}
+
+.startup-version{margin-top:7px;color:#a8c7da;font-size:10px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;text-shadow:0 0 12px #25cfff44}
