@@ -232,5 +232,6 @@
     showLogin();
     $("#login-password").value = "";
   });
-  refreshBiometricButton();\n  restore();
+  refreshBiometricButton();
+  restore();
 })();
