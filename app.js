@@ -61,6 +61,12 @@ async function buildReportPdf(html,filename){
   #ipm-pdf-render-host .sheet,#ipm-pdf-render-host main,#ipm-pdf-render-host article{display:block!important;width:${pageWidth}px!important;min-width:${pageWidth}px!important;max-width:${pageWidth}px!important;margin:0!important;float:none!important;left:auto!important;right:auto!important;transform:none!important}
   #ipm-pdf-render-host .sheet>*{max-width:100%!important}
   #ipm-pdf-render-host table{width:100%!important;max-width:100%!important;table-layout:auto}
+  #ipm-pdf-render-host .table-card{width:100%!important;max-width:100%!important;overflow:visible!important;border-radius:12px!important}
+  #ipm-pdf-render-host .table-card table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+  #ipm-pdf-render-host .table-card th:first-child,#ipm-pdf-render-host .table-card td:first-child{width:48%!important}
+  #ipm-pdf-render-host .table-card th:not(:first-child),#ipm-pdf-render-host .table-card td:not(:first-child){width:17.333%!important}
+  #ipm-pdf-render-host .table-card th,#ipm-pdf-render-host .table-card td{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+  #ipm-pdf-render-host .sheet{position:relative!important;left:0!important;right:auto!important;transform:none!important}
   #ipm-pdf-render-host img,#ipm-pdf-render-host svg,#ipm-pdf-render-host canvas{max-width:100%!important}
   @page{size:A4 portrait;margin:0}
 
