@@ -93,8 +93,48 @@ async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
   let preparedFile=null;
   shareButton?.addEventListener("click",()=>{
    if(!preparedFile){if(status)status.textContent="O PDF ainda está sendo preparado.";return}
-   if(!navigator.share||!navigator.canShare?.({files:[preparedFile]})){if(status)status.textContent="Compartilhamento de arquivos indisponível neste navegador.";return}
-   navigator.share({files:[preparedFile],title:"IPM 2.0 · Relatório PDF",text:"Relatório gerado pelo IPM 2.0."}).then(()=>{if(status)status.textContent="PDF compartilhado."}).catch(error=>{if(error?.name!=="AbortError"&&status)status.textContent="Não foi possível abrir o compartilhamento: "+(error?.message||"tente novamente")});
+   // O Safari do iPhone pode bloquear navigator.share quando a ação parte
+   // da aba de prévia aberta por window.open. Entregamos o arquivo à aba
+   // principal e pedimos um segundo toque nela, dentro do contexto correto.
+   try{
+    window.__ipmPendingPdfShare={file:preparedFile,title:"IPM 2.0 · Relatório PDF",text:"Relatório gerado pelo IPM 2.0."};
+    document.getElementById("ipm-pdf-share-handoff")?.remove();
+    const panel=document.createElement("div");
+    panel.id="ipm-pdf-share-handoff";
+    panel.style.cssText="position:fixed;z-index:2147483647;left:14px;right:14px;bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px;border-radius:14px;background:#172d45;color:#fff;box-shadow:0 8px 32px #0005;font:600 14px Arial,sans-serif";
+    const message=document.createElement("span");
+    message.textContent="PDF pronto. Toque em “Compartilhar agora” nesta tela do IPM.";
+    message.style.cssText="flex:1;min-width:180px;line-height:1.4";
+    const action=document.createElement("button");
+    action.type="button";action.textContent="Compartilhar agora";
+    action.style.cssText="border:0;border-radius:9px;padding:12px 15px;background:#16865b;color:#fff;font-weight:800";
+    const close=document.createElement("button");
+    close.type="button";close.textContent="Fechar";
+    close.style.cssText="border:1px solid #ffffff66;border-radius:9px;padding:12px 14px;background:transparent;color:#fff;font-weight:700";
+    action.addEventListener("click",()=>{
+     const pending=window.__ipmPendingPdfShare;
+     if(!pending)return;
+     if(!navigator.share||!navigator.canShare?.({files:[pending.file]})){
+      message.textContent="Este navegador não permite compartilhar o arquivo. Use “Imprimir / Salvar PDF” na prévia.";
+      return;
+     }
+     try{
+      Promise.resolve(navigator.share({files:[pending.file],title:pending.title,text:pending.text})).then(()=>{
+       message.textContent="Compartilhamento concluído.";
+       panel.remove();delete window.__ipmPendingPdfShare;
+      }).catch(error=>{
+       if(error?.name==="AbortError")return;
+       message.textContent="Não foi possível compartilhar: "+(error?.message||"tente novamente");
+      });
+     }catch(error){message.textContent="Não foi possível compartilhar: "+(error?.message||"tente novamente")}
+    });
+    close.addEventListener("click",()=>{panel.remove();delete window.__ipmPendingPdfShare});
+    panel.append(message,action,close);
+    document.body.appendChild(panel);
+    if(status)status.textContent="Volte à aba do IPM e toque em “Compartilhar agora”.";
+   }catch(error){
+    if(status)status.textContent="Não foi possível preparar o compartilhamento: "+(error?.message||"tente novamente");
+   }
   });
   buildReportPdf(source,filename).then(blob=>{
    preparedFile=makePdfFile(blob,filename);
