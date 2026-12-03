@@ -108,7 +108,7 @@
   const PASSKEY_URL = SUPABASE_URL + "/functions/v1/passkey-auth";
   const passkeyAvailable = () => !!(window.PublicKeyCredential && navigator.credentials);
   const fromB64 = value => { const s=String(value).replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(s+"===".slice((s.length+3)%4)),x=>x.charCodeAt(0)); };
-  const toB64 = value => btoa(String.fromCharCode(...new Uint8Array(value))).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  const toB64 = value => btoa(String.fromCharCode(...new Uint8Array(value))).split("+").join("-").split("/").join("_").replace(/=+$/, "");
   async function passkeyRequest(body, token="") {
     const response=await fetch(PASSKEY_URL,{method:"POST",headers:{ "Content-Type":"application/json", apikey:SUPABASE_KEY, ...(token?{Authorization:"Bearer "+token}:{}) },body:JSON.stringify(body)});
     const result=await response.json().catch(()=>({}));
