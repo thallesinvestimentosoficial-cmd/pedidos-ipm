@@ -71,10 +71,29 @@ function openPdfBlob(blob,filename,mode){
  const a=document.createElement("a");a.href=url;a.download=String(filename||"relatorio-ipm.pdf");a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return true;
 }
 async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
- let popup=null;try{popup=window.open("","_blank");if(!popup){toast("Permita pop-ups para abrir a impressão do PDF.");return false;}
- popup.document.write("<!doctype html><title>Gerando PDF</title><body style='font:16px Arial;padding:28px'>Gerando PDF para impressão...</body>");
- const blob=await buildReportPdf(html,filename);popup.location.href=URL.createObjectURL(blob);return true;
- }catch(error){if(popup&&!popup.closed)popup.close();showPdfError(error,"gerar");return false}
+ let popup=null;
+ try{
+  popup=window.open("","_blank");
+  if(!popup){toast("Permita pop-ups para abrir o relatório.");return false;}
+  const source=String(html||"");
+  const printable=source.includes("ipm-waterlight-report")?source:standardizeReportHtml(source);
+  const toolbar='<div id="ipm-native-print-toolbar" style="position:sticky;top:0;z-index:999999;display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;background:#172d45;color:#fff;font:700 14px Arial,sans-serif"><button type="button" onclick="window.print()" style="border:0;border-radius:9px;padding:11px 16px;background:#d92732;color:#fff;font-weight:800">Imprimir / Salvar PDF</button><button type="button" onclick="window.close()" style="border:1px solid #ffffff66;border-radius:9px;padding:11px 16px;background:transparent;color:#fff;font-weight:800">Fechar</button></div>';
+  const printStyle='<style id="ipm-native-print-style">html{background:#edf1f5}body{padding-top:0!important}#ipm-native-print-toolbar{position:sticky;top:0;z-index:999999}#ipm-native-print-toolbar button{cursor:pointer}@media print{#ipm-native-print-toolbar{display:none!important}html,body{background:#fff!important}}</style>';
+  let output=printable;
+  if(output.toLowerCase().includes("</head>"))output=output.replace("</head>",printStyle+"</head>");
+  else output=output.replace(/<body([^>]*)>/i,'<head><meta charset="utf-8">'+printStyle+'</head><body$1>');
+  if(/<body[^>]*>/i.test(output))output=output.replace(/<body([^>]*)>/i,"<body$1>"+toolbar);
+  else output=toolbar+output;
+  popup.document.open();
+  popup.document.write(output);
+  popup.document.close();
+  popup.focus();
+  return true;
+ }catch(error){
+  if(popup&&!popup.closed)popup.close();
+  showPdfError(error,"abrir o relatório");
+  return false;
+ }
 }
 async function downloadReportPdf(html,filename){
  try{const blob=await buildReportPdf(html,filename),file=makePdfFile(blob,filename);
@@ -1367,7 +1386,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.209";
+const APP_VERSION="2.0.210";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
