@@ -56,7 +56,7 @@ async function buildReportPdf(html,filename){
    image:{type:"jpeg",quality:.96},
    html2canvas:{scale:isProjectionReport?1.5:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0},
    jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
-   pagebreak:{mode:["css","legacy"],before:[".logs-start"],avoid:[".logs-start",".combined-log","tr"]}
+   pagebreak:{mode:["css","legacy"],before:[".logs-start"],avoid:[".combined-log tr"]}
   }).from(clone).outputPdf("blob");
   if(!(blob instanceof Blob)||blob.size<1000)throw new Error("O PDF gerado está vazio.");
   return blob;
