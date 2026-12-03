@@ -155,7 +155,7 @@
   const usernameField=$("#login-username");
   function refreshBiometricButton(){
     const username=usernameField.value.trim().toLowerCase();
-    biometricButton.hidden=!(passkeyAvailable()&&username&&localStorage.getItem("pedidos-ipm-passkey:"+username)==="1");
+    biometricButton.hidden=!(passkeyAvailable()&&username);
   }
   usernameField.addEventListener("input",refreshBiometricButton);
   usernameField.addEventListener("change",refreshBiometricButton);
