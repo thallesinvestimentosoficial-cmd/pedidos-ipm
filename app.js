@@ -53,65 +53,38 @@ async function buildReportPdf(html,filename){
   return blob;
  }finally{host.remove()}
 }
-async function printReportPdf(html,filename,backLabel="Voltar para Água e Luz"){
- let preview=null,objectUrl=null;
+function openNativeReportPdf(html,filename,backLabel="Voltar ao IPM",openedWindow=null){
+ let preview=openedWindow;
  try{
-  // Abre a janela imediatamente durante o toque do usuário, evitando bloqueio de pop-up no iOS.
-  preview=window.open("","_blank");
-  if(!preview){toast("O navegador bloqueou a janela do relatório. Permita pop-ups e tente novamente.");return}
-  const backToolbar='<nav class="ipm-pdf-toolbar" aria-label="Navegação do relatório"><button class="ipm-pdf-back" type="button" onclick="if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else if(history.length>1){history.back()}else{location.href=\'./\'}">← '+backLabel+'</button><button id="ipm-pdf-open" class="ipm-pdf-print" type="button" disabled>Preparando PDF…</button></nav>';
-  const toolbarStyle='<style>.ipm-pdf-toolbar{position:sticky;top:0;z-index:99999;max-width:1100px;margin:0 auto 14px;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;background:#f1f5f9}.ipm-pdf-toolbar button{border:0;border-radius:10px;padding:12px 17px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(20,40,60,.10)}.ipm-pdf-back{background:#e3eaf1;color:#263b50}.ipm-pdf-print{background:#172d45;color:#fff}.ipm-pdf-print:disabled{opacity:.6;cursor:wait}@media print{.ipm-pdf-toolbar{display:none!important}}</style>';
-  const page=html.replace("</head>",toolbarStyle+"</head>").replace(/<body([^>]*)>/i,match=>match+backToolbar);
+  if(!preview||preview.closed)preview=window.open("","_blank");
+  if(!preview){toast("O navegador bloqueou a prévia. Permita pop-ups para abrir e salvar o PDF.");return false;}
+  const safeTitle=String(filename||"relatorio-ipm.pdf").replace(/[<>&"]/g,"");
+  const toolbar='<nav class="ipm-native-report-toolbar" aria-label="Ações do relatório"><button type="button" id="ipm-native-report-back">← '+backLabel+'</button><strong>Relatório pronto</strong><button type="button" id="ipm-native-report-print">Imprimir · Salvar PDF · Compartilhar</button><p>No iPhone: toque em “Imprimir”; na prévia, amplie a folha com dois dedos e use o botão Compartilhar para salvar em Arquivos ou enviar. No Android, escolha “Salvar como PDF”.</p></nav>';
+  const styles='<style id="ipm-native-report-styles">.ipm-native-report-toolbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1100px;margin:0 auto 14px;padding:12px 16px;background:#eef2f6;color:#24384d;font:14px Arial,sans-serif}.ipm-native-report-toolbar button{border:0;border-radius:10px;padding:12px 15px;background:#e0e7ef;color:#24384d;font-weight:800;font-size:13px}.ipm-native-report-toolbar #ipm-native-report-print{background:#172d45;color:#fff}.ipm-native-report-toolbar p{flex:1 0 100%;margin:0;color:#53677c;font-size:12px;line-height:1.45}.ipm-native-report-toolbar strong{font-size:13px}@media print{.ipm-native-report-toolbar{display:none!important}html,body{background:#fff!important}.sheet{box-shadow:none!important}}</style>';
+  let page=String(html||"");
+  if(!/<html[\s>]/i.test(page))page='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"></head><body>'+page+'</body></html>';
+  page=page.replace(/<title>[\s\S]*?<\/title>/i,"<title>"+safeTitle+"</title>");
+  if(/<\/head>/i.test(page))page=page.replace(/<\/head>/i,styles+"</head>");
+  else page=page.replace(/<html([^>]*)>/i,'<html$1><head><meta charset="utf-8">'+styles+'</head>');
+  if(/<body([^>]*)>/i.test(page))page=page.replace(/<body([^>]*)>/i,m=>m+toolbar);
+  else page=page.replace(/<\/head>/i,"</head><body>"+toolbar);
   preview.document.open();preview.document.write(page);preview.document.close();
+  const back=preview.document.getElementById("ipm-native-report-back");
+  const print=preview.document.getElementById("ipm-native-report-print");
+  if(back)back.addEventListener("click",()=>{if(preview.history.length>1)preview.history.back();else preview.close();});
+  if(print)print.addEventListener("click",()=>{preview.focus();preview.print();});
   preview.focus();
-  // O PDF é preparado na janela principal; o botão da prévia apenas abre o PDF
-  // já pronto no visualizador nativo do iOS/Android, onde ficam imprimir e compartilhar.
-  const blob=await buildReportPdf(html,filename);
-  objectUrl=URL.createObjectURL(blob);
-  if(!preview||preview.closed){URL.revokeObjectURL(objectUrl);return}
-  preview.__ipmPdfUrl=objectUrl;
-  const button=preview.document.getElementById("ipm-pdf-open");
-  if(button){
-   button.disabled=false;
-   button.textContent="Abrir PDF · Imprimir / Salvar";
-   button.addEventListener("click",()=>{if(preview.__ipmPdfUrl)preview.location.href=preview.__ipmPdfUrl;});
-  }
- }catch(e){
-  console.error("Falha ao preparar PDF para impressão:",e);
-  if(preview&&!preview.closed){
-   const button=preview.document.getElementById("ipm-pdf-open");
-   if(button){button.disabled=false;button.textContent="Tentar impressão";button.onclick=()=>preview.print();}
-  }
-  toast(e.message||"Não foi possível preparar o PDF para impressão.");
+  return true;
+ }catch(error){
+  console.error("Falha ao abrir relatório nativo:",error);
+  if(preview&&!preview.closed)try{preview.close()}catch(_){}
+  toast("Não foi possível abrir o relatório: "+(error?.message||"erro inesperado"));
+  return false;
  }
 }
-async function downloadReportPdf(html,filename){try{const blob=await buildReportPdf(html,filename),file=new File([blob],filename,{type:"application/pdf"});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:filename.replace(/\\.pdf$/i,""),files:[file]});toast("PDF pronto para salvar. Escolha Salvar em Arquivos.");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.type="application/pdf";a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast("Arquivo PDF gerado para download.")}catch(e){if(e.name!=="AbortError")toast(e.message||"Não foi possível gerar o PDF.")}}
-async function shareReportPdf(html,filename,title,summary){
- try{
-  const blob=await buildReportPdf(html,filename);
-  const file=new File([blob],filename,{type:"application/pdf"});
-  const prior=document.getElementById("ipm-pdf-share-dialog");if(prior)prior.remove();
-  const overlay=document.createElement("div");
-  overlay.id="ipm-pdf-share-dialog";
-  overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#0b1729a8;display:flex;align-items:center;justify-content:center;padding:22px";
-  const panel=document.createElement("section");
-  panel.style.cssText="width:min(100%,420px);background:#fff;border-radius:20px;padding:24px;color:#172d43;box-shadow:0 20px 60px #0005;font-family:Arial,sans-serif;text-align:center";
-  const heading=document.createElement("h2");heading.textContent="PDF pronto para compartilhar";heading.style.cssText="font-size:20px;margin:0 0 9px";
-  const detail=document.createElement("p");detail.textContent="O relatório foi gerado. Toque abaixo para abrir as opções de compartilhamento do iPhone.";detail.style.cssText="font-size:14px;line-height:1.5;color:#607086;margin:0 0 20px";
-  const share=document.createElement("button");share.type="button";share.textContent="Compartilhar arquivo PDF";share.style.cssText="width:100%;border:0;border-radius:12px;background:#385568;color:white;padding:15px;font-size:15px;font-weight:800";
-  const close=document.createElement("button");close.type="button";close.textContent="Fechar";close.style.cssText="width:100%;border:0;background:#edf1f5;color:#34465a;border-radius:12px;padding:13px;margin-top:10px;font-size:14px;font-weight:700";
-  const download=document.createElement("button");download.type="button";download.textContent="Baixar PDF";download.style.cssText="width:100%;border:0;background:transparent;color:#385568;padding:12px;margin-top:4px;font-size:14px;font-weight:700";
-  const saveFile=()=>{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);};
-  share.addEventListener("click",async()=>{
-   if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[file]})){saveFile();toast("Compartilhamento de arquivos não disponível. O PDF foi baixado.");overlay.remove();return;}
-   try{await navigator.share({title:title||filename.replace(/\\.pdf$/i,""),text:summary||title||"",files:[file]});overlay.remove();}
-   catch(e){if(e.name!=="AbortError")toast("O iPhone não autorizou o compartilhamento. Tente Baixar PDF e compartilhar pelo app Arquivos.");}
-  });
-  download.addEventListener("click",()=>{saveFile();overlay.remove();toast("PDF baixado. Você pode compartilhá-lo pelo app Arquivos.");});
-  close.addEventListener("click",()=>overlay.remove());
-  panel.append(heading,detail,share,download,close);overlay.appendChild(panel);document.body.appendChild(overlay);
- }catch(e){if(e.name!=="AbortError")toast(e.message||"Não foi possível gerar o PDF.");}
-}
+function printReportPdf(html,filename,backLabel="Voltar ao IPM"){return openNativeReportPdf(html,filename,backLabel);}
+async function downloadReportPdf(html,filename){return openNativeReportPdf(html,filename,"Voltar ao IPM");}
+async function shareReportPdf(html,filename,title,summary){return openNativeReportPdf(html,filename,"Voltar ao IPM");}
 
 const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const days=Array.from({length:11},(_,i)=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d});
