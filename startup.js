@@ -9,7 +9,7 @@
           <div class="eye-cross eye-cross-x"></div><div class="eye-cross eye-cross-y"></div>
         </div>
         <div class="startup-brand">IPM <span>2.1</span></div>
-        <div class="startup-version" id="startup-version">VERSÃO 2.1.001</div>
+        <div class="startup-version" id="startup-version">VERSÃO 2.1.002</div>
         <div class="startup-status" id="startup-status">PREPARANDO AMBIENTE</div>
         <div class="startup-progress"><span></span></div>
         <div class="startup-caption" id="startup-caption">IPM 2.1 inicializando módulos...</div>
