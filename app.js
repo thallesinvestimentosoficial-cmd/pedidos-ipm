@@ -57,7 +57,7 @@ async function buildReportPdf(html,filename){
  const style=document.createElement("style");
  style.textContent=Array.from(parsed.querySelectorAll("style")).map(x=>x.textContent).join("\n")+String.raw`
   #ipm-pdf-render-host,#ipm-pdf-render-host *{box-sizing:border-box}
-  html,body{width:794px!important;min-width:794px!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  html,body{width:${pageWidth}px!important;min-width:${pageWidth}px!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
   #ipm-pdf-render-host .sheet,#ipm-pdf-render-host main,#ipm-pdf-render-host article{display:block!important;width:${pageWidth}px!important;min-width:${pageWidth}px!important;max-width:${pageWidth}px!important;margin:0!important;float:none!important;left:auto!important;right:auto!important;transform:none!important}
   #ipm-pdf-render-host .sheet>*{max-width:100%!important}
   #ipm-pdf-render-host table{width:100%!important;max-width:100%!important;table-layout:auto}
