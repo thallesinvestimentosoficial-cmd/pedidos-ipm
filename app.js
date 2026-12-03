@@ -168,7 +168,10 @@ async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
   popup=window.open("","_blank");
   if(!popup){toast("Permita pop-ups para abrir o relatório.");return false;}
   const source=String(html||"");
-  const printable=source.includes("ipm-waterlight-report")?source:standardizeReportHtml(source);
+  const printableBase=source.includes("ipm-waterlight-report")?source:standardizeReportHtml(source);
+  const previewDocument=new DOMParser().parseFromString(printableBase,"text/html");
+  previewDocument.querySelectorAll("nav.toolbar,.toolbar").forEach(element=>element.remove());
+  const printable="<!doctype html>"+previewDocument.documentElement.outerHTML;
   const toolbar='<div id="ipm-native-print-toolbar" style="position:sticky;top:0;z-index:999999;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:12px 16px;background:#172d45;color:#fff;font:700 14px Arial,sans-serif;flex-wrap:wrap"><span id="ipm-pdf-status" style="margin-right:auto;font-size:12px;color:#d5e1ed">Preparando PDF para compartilhar...</span><button id="ipm-preview-share" type="button" disabled style="border:0;border-radius:9px;padding:11px 16px;background:#16865b;color:#fff;font-weight:800;opacity:.55">Compartilhar PDF</button><button type="button" onclick="window.print()" style="border:0;border-radius:9px;padding:11px 16px;background:#d92732;color:#fff;font-weight:800">Imprimir / Salvar PDF</button><button type="button" onclick="window.close()" style="border:1px solid #ffffff66;border-radius:9px;padding:11px 16px;background:transparent;color:#fff;font-weight:800">Fechar</button></div>';
   const printStyle='<style id="ipm-native-print-style">html{background:#edf1f5}body{padding-top:0!important}#ipm-native-print-toolbar{position:sticky;top:0;z-index:999999}#ipm-native-print-toolbar button{cursor:pointer}#ipm-preview-share:disabled{cursor:wait}@media print{#ipm-native-print-toolbar{display:none!important}html,body{background:#fff!important}}</style>';
   let output=printable;
