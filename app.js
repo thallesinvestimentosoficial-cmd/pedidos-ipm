@@ -251,7 +251,7 @@ function wireHistory(){
  root.querySelector("#audit-search")?.addEventListener("input",event=>{const q=event.target.value.toLocaleLowerCase("pt-BR");root.querySelectorAll("[data-audit-card]").forEach(card=>card.hidden=!card.textContent.toLocaleLowerCase("pt-BR").includes(q))});
  root.querySelector("#audit-retry")?.addEventListener("click",async event=>{
   const button=event.currentTarget;button.disabled=true;button.textContent="Enviando...";
-  try{data.audit.forEach(x=>{if(x.syncStatus!=="synced")x.syncStatus="pending"});persistLocalState();await flushCloudSave();data.audit.forEach(x=>{if(x.syncStatus!=="synced")x.syncStatus="synced"});persistLocalState();toast("Auditoria confirmada na nuvem.");render()}
+  try{data.audit.forEach(x=>{if(x.syncStatus!=="synced")x.syncStatus="pending"});persistLocalState();const confirmed=await flushCloudSave();if(!confirmed)throw new Error("Nuvem ainda não está conectada.");data.audit.forEach(x=>{if(x.syncStatus!=="synced")x.syncStatus="synced"});persistLocalState();toast("Auditoria confirmada na nuvem.");render()}
   catch(error){data.audit.forEach(x=>{if(x.syncStatus!=="synced")x.syncStatus="error"});persistLocalState();toast("A nuvem não confirmou o envio. Os registros foram mantidos neste aparelho.");render()}
  });
  root.querySelectorAll("[data-audit-status]").forEach(select=>select.addEventListener("change",()=>{
@@ -259,7 +259,7 @@ function wireHistory(){
   const next=select.value;
   if(next==="corrigida"&&!item.correction){const correction=prompt("Descreva a correção realizada:");if(!correction?.trim()){select.value=item.status||"aberta";return}item.correction=correction.trim()}
   if(next==="validada"){const test=prompt("Informe o teste realizado e o resultado que confirmou a correção:");if(!test?.trim()){select.value=item.status||"aberta";return}item.testResult=test.trim();item.validatedAt=new Date().toISOString()}
-  item.status=next;item.updatedAt=new Date().toISOString();save();audit("Status da ocorrência atualizado",(item.action||"Ocorrência")+" · "+(statusLabel[next]||next),{status:"em_analise"});render();
+  item.status=next;item.updatedAt=new Date().toISOString();save();audit("Status da ocorrência atualizado",(item.action||"Ocorrência")+" · "+(({aberta:"Aberta",em_analise:"Em análise",corrigida:"Corrigida",validada:"Validada"})[next]||next),{status:"em_analise"});render();
  }));
  root.querySelectorAll("[data-audit-correction]").forEach(button=>button.addEventListener("click",()=>{
   const item=data.audit.find(x=>String(x.id||"")===button.dataset.auditCorrection);if(!item)return;
