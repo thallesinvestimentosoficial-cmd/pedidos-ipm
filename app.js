@@ -31,7 +31,12 @@ async function buildReportPdf(html,filename){
   #ipm-pdf-render-host .summary-grid{width:100%!important;table-layout:fixed!important}
   #ipm-pdf-render-host .summary-grid td{width:50%!important}
   #ipm-pdf-render-host .chart-mini svg{width:100%!important;height:48px!important;max-height:48px!important}
-  #ipm-pdf-render-host .combined-log table{width:100%!important;table-layout:fixed!important}
+  #ipm-pdf-render-host .logs-start{break-before:page!important;page-break-before:always!important}
+  #ipm-pdf-render-host .combined-log{break-inside:auto!important;page-break-inside:auto!important}
+  #ipm-pdf-render-host .combined-log .log-head{break-after:avoid!important;page-break-after:avoid!important}
+  #ipm-pdf-render-host .combined-log table{width:100%!important;table-layout:fixed!important;break-inside:auto!important;page-break-inside:auto!important}
+  #ipm-pdf-render-host .combined-log thead{display:table-header-group!important}
+  #ipm-pdf-render-host .combined-log tr{break-inside:avoid!important;page-break-inside:avoid!important}
   #ipm-pdf-render-host .html2pdf__page-break{display:block!important;height:0!important;break-before:page!important;page-break-before:always!important}
  `;
  host.appendChild(style);
@@ -47,7 +52,7 @@ async function buildReportPdf(html,filename){
    image:{type:"jpeg",quality:.96},
    html2canvas:{scale:isProjectionReport?1.5:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0},
    jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
-   pagebreak:{mode:["css","legacy"],avoid:["tr"]}
+   pagebreak:{mode:["css","legacy"],before:[".logs-start"],avoid:[".combined-log tr"]}
   }).from(clone).outputPdf("blob");
   if(!(blob instanceof Blob)||blob.size<1000)throw new Error("O PDF gerado está vazio.");
   return blob;
