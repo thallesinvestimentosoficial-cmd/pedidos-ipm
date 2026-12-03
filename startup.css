@@ -1,10 +1,25 @@
-/* Inicialização holográfica — Pedidos IPM 2.0 */
+/* Inicialização holográfica futurista — IPM 2.1 */
 .ipm-startup{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#102d46 0%,#071523 43%,#030914 100%);color:#effaff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .ipm-startup.is-visible{opacity:1;visibility:visible;pointer-events:auto}
 .startup-grid{position:absolute;inset:-30%;opacity:.18;background-image:linear-gradient(#39c9f522 1px,transparent 1px),linear-gradient(90deg,#39c9f522 1px,transparent 1px);background-size:38px 38px;transform:perspective(500px) rotateX(58deg) scale(1.5);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
 .startup-scanline{position:absolute;inset:-20% 0 auto;height:30%;background:linear-gradient(transparent,#31dfff0c,transparent);animation:startup-scan 3.4s linear infinite}
 .startup-content{position:relative;z-index:1;width:min(86vw,390px);display:flex;align-items:center;flex-direction:column;text-align:center}
-.robot-eye{position:relative;width:218px;height:218px;margin:0 auto 20px;display:grid;place-items:center;filter:drop-shadow(0 0 22px #17cfff55)}
+.robot-eye{position:relative;width:238px;height:238px;margin:0 auto 16px;display:grid;place-items:center;isolation:isolate;filter:drop-shadow(0 0 24px #17cfff77)}
+.robot-eye:before,.robot-eye:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.robot-eye:before{inset:4px;background:radial-gradient(circle,transparent 48%,#0ce8ff0b 49%,transparent 68%),conic-gradient(from 18deg,transparent 0 9%,#43eaff 10% 11%,transparent 12% 24%,#167da9 25% 26%,transparent 27% 55%,#48eaff 56% 57%,transparent 58% 100%);mask:radial-gradient(circle,transparent 0 57%,#000 58% 60%,transparent 61%);animation:eye-spin 14s linear infinite}
+.robot-eye:after{inset:15px;border:1px solid #4deaff55;box-shadow:0 0 0 8px #28cfff0a,0 0 28px #18cfff33,inset 0 0 28px #18cfff20;animation:eye-breathe 3s ease-in-out infinite}
+.robot-eye .eye-orbit{z-index:2}
+.robot-eye .orbit-a{inset:20px;border-width:4px;border-top-color:#9cf8ff;border-right-color:#19bfe9;border-bottom-color:#12658e;filter:drop-shadow(0 0 5px #31dfff)}
+.robot-eye .orbit-b{inset:42px;border-width:2px;border-left-color:#a7f7ff;border-bottom-color:#258fb8}
+.robot-eye .orbit-c{inset:61px;border-width:2px;border-top-color:#e0ffff;border-right-color:#31cfff}
+.robot-eye .eye-core{z-index:3;width:82px;height:82px;background:radial-gradient(circle,#061727 0 25%,#0b4260 31%,#20c9ed 38%,#071d32 48%,#06111f 67%);box-shadow:0 0 0 7px #22dfff12,0 0 0 13px #35dfff19,0 0 24px #29dfff,inset 0 0 22px #31dfffaa}
+.robot-eye .eye-pupil{width:27px;height:27px;box-shadow:0 0 22px #4deaff,0 0 42px #4deaff77}
+.robot-eye .eye-cross{z-index:0;background:linear-gradient(90deg,transparent,#4bdfff88,transparent);box-shadow:0 0 10px #32dfff77}
+.robot-eye .eye-cross-x{width:270px;height:1px}.robot-eye .eye-cross-y{height:270px;width:1px;background:linear-gradient(transparent,#4bdfff88,transparent)}
+.robot-eye .eye-glint{z-index:4}
+.robot-eye .eye-core:before{content:"";position:absolute;inset:-18px;border:1px dashed #70eaff77;border-radius:50%;animation:eye-spin 9s linear infinite reverse}
+.robot-eye .eye-core:after{content:"";position:absolute;inset:-31px;border:1px solid #3adfff33;border-left-color:#75f4ff;border-radius:50%;transform:rotate(-35deg);box-shadow:0 0 12px #1bdfff33}
+
 .robot-eye:before,.robot-eye:after{content:"";position:absolute;border-radius:50%;inset:8px;border:1px solid #50dfff55;box-shadow:inset 0 0 24px #1acfff18,0 0 24px #16cfff18}
 .robot-eye:after{inset:24px;border-style:dashed;border-color:#7deaff65;animation:eye-spin 18s linear infinite reverse}
 .eye-orbit{position:absolute;border-radius:50%;border:5px solid transparent}
@@ -32,6 +47,7 @@
 .ipm-startup.is-welcome .robot-eye{transform:scale(.88);transition:transform .4s ease}
 #login-submit.is-loading{opacity:.8;cursor:wait}
 @keyframes eye-spin{to{transform:rotate(360deg)}}
+@keyframes eye-breathe{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.025)}}
 @keyframes eye-open{0%,100%{transform:scaleY(.72)}45%,65%{transform:scaleY(1)}}
 @keyframes pupil-pulse{0%,100%{transform:scale(.8)}50%{transform:scale(1.12)}}
 @keyframes startup-progress{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
