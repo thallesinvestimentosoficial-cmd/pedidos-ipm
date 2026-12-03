@@ -57,6 +57,13 @@ async function buildReportPdf(html,filename){
  const style=document.createElement("style");
  style.textContent=Array.from(parsed.querySelectorAll("style")).map(x=>x.textContent).join("\n")+String.raw`
   #ipm-pdf-render-host,#ipm-pdf-render-host *{box-sizing:border-box}
+  html,body{width:794px!important;min-width:794px!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  #ipm-pdf-render-host .sheet,#ipm-pdf-render-host main,#ipm-pdf-render-host article{display:block!important;width:${pageWidth}px!important;min-width:${pageWidth}px!important;max-width:${pageWidth}px!important;margin:0!important;float:none!important;left:auto!important;right:auto!important;transform:none!important}
+  #ipm-pdf-render-host .sheet>*{max-width:100%!important}
+  #ipm-pdf-render-host table{width:100%!important;max-width:100%!important;table-layout:auto}
+  #ipm-pdf-render-host img,#ipm-pdf-render-host svg,#ipm-pdf-render-host canvas{max-width:100%!important}
+  @page{size:A4 portrait;margin:0}
+
   #ipm-pdf-render-host .sheet{width:${pageWidth}px!important;max-width:${pageWidth}px!important;min-width:0!important;margin:0!important;padding:6px!important;background:#fff!important;overflow:visible!important}
   #ipm-pdf-render-host .summary-grid{width:100%!important;table-layout:fixed!important}
   #ipm-pdf-render-host .summary-grid td{width:50%!important}
@@ -76,6 +83,14 @@ async function buildReportPdf(html,filename){
  `;
  host.appendChild(style);
  const clone=target.cloneNode(true);
+ clone.style.setProperty("display","block","important");
+ clone.style.setProperty("width",pageWidth+"px","important");
+ clone.style.setProperty("min-width",pageWidth+"px","important");
+ clone.style.setProperty("max-width",pageWidth+"px","important");
+ clone.style.setProperty("margin","0","important");
+ clone.style.setProperty("float","none","important");
+ clone.style.setProperty("transform","none","important");
+ clone.querySelectorAll(".sheet,main,article").forEach(el=>{el.style.setProperty("width",pageWidth+"px","important");el.style.setProperty("min-width",pageWidth+"px","important");el.style.setProperty("max-width",pageWidth+"px","important");el.style.setProperty("margin","0","important");el.style.setProperty("float","none","important");el.style.setProperty("transform","none","important");});
  if(isPrimaryCalendar){clone.style.setProperty("display","block","important");clone.style.setProperty("width",pageWidth+"px","important");clone.style.setProperty("min-width",pageWidth+"px","important");clone.style.setProperty("max-width",pageWidth+"px","important");clone.style.setProperty("margin","0","important");clone.style.setProperty("padding","0","important");clone.style.setProperty("overflow","visible","important");clone.style.setProperty("position","relative","important");clone.style.setProperty("left","0","important");clone.style.setProperty("transform","none","important");clone.querySelectorAll(".primary-calendar-sheet").forEach(el=>{el.style.setProperty("display","block","important");el.style.setProperty("width",pageWidth+"px","important");el.style.setProperty("min-width",pageWidth+"px","important");el.style.setProperty("max-width",pageWidth+"px","important");el.style.setProperty("height","760px","important");el.style.setProperty("margin","0","important");el.style.setProperty("padding","0","important");el.style.setProperty("overflow","visible","important");el.style.setProperty("transform","none","important");});clone.querySelectorAll(".primary-weekdays,.primary-calendar-grid").forEach(el=>{el.style.setProperty("display","grid","important");el.style.setProperty("width",pageWidth+"px","important");el.style.setProperty("min-width",pageWidth+"px","important");el.style.setProperty("max-width",pageWidth+"px","important");el.style.setProperty("grid-template-columns","repeat(7,minmax(0,1fr))","important");el.style.setProperty("direction","ltr","important");el.style.setProperty("transform","none","important");});clone.querySelectorAll(".primary-day").forEach(el=>{el.style.setProperty("min-width","0","important");el.style.setProperty("width","auto","important");});}
  clone.querySelectorAll(".toolbar,.bar,nav").forEach(x=>x.remove());
  host.appendChild(clone);
