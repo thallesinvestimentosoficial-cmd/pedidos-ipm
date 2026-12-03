@@ -150,7 +150,7 @@
     localStorage.setItem(STORAGE_KEY,JSON.stringify(session));
     continueAfterLogin(profile);
   }
-  async function authenticate(username, password) {
+  async function authenticate(username, password, remember) {
     const r = await fetch(SUPABASE_URL + "/functions/v1/username-login", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
@@ -160,8 +160,8 @@
     if (!r.ok || !result.session?.access_token) throw new Error(result.error || "Usuário ou senha inválidos.");
     session = result.session;
     const profile = await loadProfile(session.access_token);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    localStorage.removeItem("pedidos-ipm-biometric-enabled");
+    if (remember) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    else localStorage.removeItem(STORAGE_KEY);
     continueAfterLogin(profile);
   }
   async function restore() {
@@ -188,7 +188,7 @@
     window.IPM_STARTUP?.loading("Autenticando acesso...");
     $("#login-error").textContent = "";
     try {
-      await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value);
+      await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value, $("#remember-login").checked);
     } catch (e) {
       showLogin(e.message || "Não foi possível entrar.");
     } finally {
