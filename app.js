@@ -48,7 +48,8 @@ async function buildReportPdf(html,filename){
  const target=parsed.querySelector(".sheet")||parsed.querySelector("main")||parsed.body;
  if(!target||!target.children.length)throw new Error("O conteúdo do relatório não foi encontrado.");
  const isProjectionReport=/projecoes-completas-ipm/i.test(filename||"");
- const pageWidth=794;
+ const isPrimaryCalendar=/calendario-datas-primarias-ipm/i.test(filename||"");
+ const pageWidth=isPrimaryCalendar?1123:794;
  const host=document.createElement("div");
  host.id="ipm-pdf-render-host";
  host.setAttribute("aria-hidden","true");
