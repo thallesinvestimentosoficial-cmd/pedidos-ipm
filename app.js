@@ -506,37 +506,47 @@ function waterLightPage(){
  const trendText=report.trend==="Dados insuficientes"?"Aguardando mais registros para identificar a tendência.":"Tendência recente: "+report.trend.toLowerCase()+".";
  return '<div class="wl-wrap"><div class="wl-choice"><button type="button" class="'+(type==="agua"?"active":"")+'" data-wl-type="agua">Água <small>Metros cúbicos</small></button><button type="button" class="'+(type==="luz"?"active":"")+'" data-wl-type="luz">Luz <small>Quilowatts</small></button></div><section class="card wl-entry"><div class="wl-entry-head"><div><span class="eyebrow">CONTROLE DIÁRIO</span><h2>Leitura de '+cfg.label+'</h2></div><label>Data da leitura<input id="wl-date" type="date" value="'+waterLightDate+'"></label></div>'+('<form id="wl-form"><div class="wl-fields"><label>Leitura anterior automática ('+cfg.unit+')<input name="previous" type="number" min="0" step="0.001" value="'+previous+'" readonly required><small>Preenchida pela leitura atual do dia anterior ('+fmtDate(prevDate)+').</small></label><label>Leitura atual ('+cfg.unit+')<input name="current" type="number" min="0" step="0.001" value="'+current+'" required></label></div><div class="wl-form-actions"><button class="btn primary" type="submit">'+(entry?"Atualizar leitura":"Salvar leitura")+'</button></div></form>')+''+daily+'</section><div class="wl-reports"><article class="card wl-report"><span class="eyebrow">RELATÓRIO DA SEMANA</span><small>'+fmtDate(weekStart)+' a '+fmtDate(weekEnd)+'</small><strong>'+waterLightFormat(weekly)+' <small>'+cfg.unit+'</small></strong><span>Consumo total da semana</span></article><article class="card wl-report"><span class="eyebrow">ACUMULADO DO MÊS</span><small>'+report.month+'</small><strong>'+waterLightFormat(monthly)+' <small>'+cfg.unit+'</small></strong><span>Consumo acumulado no mês</span></article></div><section class="card wl-analysis"><div class="wl-analysis-head"><div><span class="eyebrow">ANÁLISE DO MÊS</span><h3>Consumo diário de '+cfg.label+'</h3><p>Gráfico de consumo, média diária e comparação dos registros.</p></div><div class="wl-report-actions"><button type="button" class="btn secondary" data-wl-print>Imprimir</button><button type="button" class="btn secondary" data-wl-download>Baixar PDF</button><button type="button" class="btn primary" data-wl-share>Compartilhar PDF</button></div></div>'+chart+'<div class="wl-highlights"><article><small>Dia de maior consumo</small><strong>'+(report.max?fmtDate(new Date(report.max.key+"T12:00:00")):"—")+'</strong><span>'+(report.max?waterLightFormat(report.max.value)+" "+cfg.unit:"Sem dados")+'</span></article><article><small>Dia de menor consumo</small><strong>'+(report.min?fmtDate(new Date(report.min.key+"T12:00:00")):"—")+'</strong><span>'+(report.min?waterLightFormat(report.min.value)+" "+cfg.unit:"Sem dados")+'</span></article><article><small>Média diária registrada</small><strong>'+waterLightFormat(report.avg)+' '+cfg.unit+'</strong><span>'+trendText+'</span></article></div></section><section class="card wl-analysis wl-monthly-print"><div class="wl-analysis-head"><div><span class="eyebrow">RELATÓRIO CONSOLIDADO</span><h3>Acumulado mensal · Água e Luz</h3><p>Escolha o mês completo para imprimir ou salvar o relatório conjunto.</p></div><div class="wl-report-actions"><label>Mês do relatório<input id="wl-report-month" type="month" value="'+waterLightDate.slice(0,7)+'"></label><button type="button" class="btn primary" data-wl-month-print>Imprimir acumulado do mês</button></div></div></section><p class="wl-note">O relatório inclui as datas das leituras, consumo diário, média, acumulado, gráfico e destaques do período.</p></div>';
 }
+function openWaterLightNativePdf(html,filename){
+ // Usa a impressão nativa do navegador. Não depende de html2pdf/html2canvas,
+ // que pode ficar preso no iOS ao rasterizar relatórios longos.
+ const preview=window.open("","_blank");
+ if(!preview){toast("O navegador bloqueou a janela do relatório. Permita pop-ups e tente novamente.");return false}
+ const toolbar='<nav class="ipm-native-pdf-toolbar" aria-label="Ações do relatório"><button type="button" id="ipm-native-pdf-back">← Voltar para Água e Luz</button><button type="button" id="ipm-native-pdf-print">Imprimir / Salvar / Compartilhar PDF</button><p>No iPhone, use as opções da tela de impressão para salvar em Arquivos ou compartilhar. No Android, escolha Salvar como PDF.</p></nav>';
+ const styles='<style>.ipm-native-pdf-toolbar{position:sticky;top:0;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin:0 auto 12px;max-width:1100px;background:#f1f5f9;font:14px Arial,sans-serif}.ipm-native-pdf-toolbar button{border:0;border-radius:10px;padding:13px 16px;background:#e3eaf1;color:#263b50;font-size:14px;font-weight:800}.ipm-native-pdf-toolbar #ipm-native-pdf-print{background:#172d45;color:#fff}.ipm-native-pdf-toolbar p{flex-basis:100%;margin:0;color:#52657a;font-size:12px;line-height:1.4}@media print{.ipm-native-pdf-toolbar{display:none!important}html,body{background:#fff!important}.sheet{box-shadow:none!important}}</style>';
+ const page=String(html||"").replace(/<title>[^<]*<\/title>/i,"<title>"+filename.replace(/</g,"&lt;")+"</title>").replace(/<\/head>/i,styles+"</head>").replace(/<body([^>]*)>/i,match=>match+toolbar);
+ preview.document.open();preview.document.write(page);preview.document.close();
+ const back=preview.document.getElementById("ipm-native-pdf-back");
+ const print=preview.document.getElementById("ipm-native-pdf-print");
+ if(back)back.addEventListener("click",()=>{if(preview.history.length>1)preview.history.back();else preview.close()});
+ if(print)print.addEventListener("click",()=>{preview.focus();preview.print()});
+ preview.focus();
+ return true;
+}
 let waterLightPdfActionsBound=false;
 function bindWaterLightPdfActions(){
  const root=document.querySelector("#content");
  if(!root||waterLightPdfActionsBound)return;
  waterLightPdfActionsBound=true;
- root.addEventListener("click",async event=>{
+ root.addEventListener("click",event=>{
   const monthButton=event.target.closest("[data-wl-month-print]");
   if(monthButton&&root.contains(monthButton)){
    event.preventDefault();event.stopPropagation();
    const monthKey=root.querySelector("#wl-report-month")?.value;
    if(!monthKey||!/^[0-9]{4}-[0-9]{2}$/.test(monthKey)){toast("Selecione o mês do relatório.");return}
-   try{await printReportPdf(waterLightFullReportHtml(monthKey+"-01"),"relatorio-acumulado-agua-e-luz-"+monthKey+".pdf","Voltar para Água e Luz");}
-   catch(error){console.error("Falha ao imprimir acumulado mensal de Água e Luz:",error);toast("Não foi possível gerar o relatório: "+(error?.message||"erro inesperado"));}
+   openWaterLightNativePdf(waterLightFullReportHtml(monthKey+"-01"),"relatorio-acumulado-agua-e-luz-"+monthKey+".pdf");
    return;
   }
   const button=event.target.closest("[data-wl-print],[data-wl-download],[data-wl-share]");
   if(!button||!root.contains(button))return;
-  event.preventDefault();
-  event.stopPropagation();
+  event.preventDefault();event.stopPropagation();
   const filename="relatorio-completo-agua-e-luz-ipm.pdf";
   try{
-   if(button.matches("[data-wl-print]"))await printReportPdf(waterLightFullReportHtml(),filename);
-   else if(button.matches("[data-wl-download]"))await downloadReportPdf(waterLightFullReportHtml(),filename);
-   else{
-    const r=waterLightReportData(waterLightType);
-    const summary="Relatório de consumo de "+r.cfg.label+" · "+r.month+" · Acumulado: "+waterLightFormat(r.total)+" "+r.cfg.unit+" · Média diária: "+waterLightFormat(r.avg)+" "+r.cfg.unit;
-    await shareReportPdf(waterLightFullReportHtml(),filename,"Relatório completo de Água e Luz · "+r.month,summary);
-   }
+   // As três ações abrem a mesma saída PDF nativa, compatível com iPhone e Android.
+   // O usuário escolhe imprimir, salvar em Arquivos ou compartilhar na folha do sistema.
+   openWaterLightNativePdf(waterLightFullReportHtml(),filename);
   }catch(error){
-   console.error("Falha na ação de PDF de Água e Luz:",error);
-   toast("Não foi possível executar a ação: "+(error?.message||"erro inesperado"));
+   console.error("Falha ao abrir as opções de PDF de Água e Luz:",error);
+   toast("Não foi possível abrir o relatório: "+(error?.message||"erro inesperado"));
   }
  },true);
 }
