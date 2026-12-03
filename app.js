@@ -123,14 +123,19 @@ function showPdfInCurrentPage(blob,filename,mode,title="IPM 2.0",summary="Relat�
  const bar=document.createElement("div");
  bar.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#172d45;color:#fff;font:700 14px Arial,sans-serif";
  const label=document.createElement("strong");label.textContent="PDF pronto";label.style.cssText="flex:1;min-width:90px";
- const status=document.createElement("span");status.textContent="Relatório gerado no IPM";status.style.cssText="font-size:11px;font-weight:500;width:100%;order:3;color:#d5e1ed";
+ const status=document.createElement("span");status.textContent="Carregando a prévia do PDF… aguarde para imprimir ou compartilhar.";status.style.cssText="font-size:11px;font-weight:500;width:100%;order:3;color:#d5e1ed";
  const makeButton=(text,bg)=>{const b=document.createElement("button");b.type="button";b.textContent=text;b.style.cssText="border:0;border-radius:8px;padding:11px 13px;background:"+bg+";color:#fff;font-weight:800;font-size:13px";return b};
  const share=makeButton("Compartilhar","#16865b");
  const print=makeButton("Imprimir / Salvar","#d92732");
  const close=makeButton("Fechar","#526174");
+ share.disabled=true;print.disabled=true;
+ share.style.opacity=print.style.opacity=".45";
+ share.style.cursor=print.style.cursor="wait";
  const frame=document.createElement("iframe");
  frame.title="Prévia do relatório PDF";frame.src=url;
  frame.style.cssText="flex:1;width:100%;min-height:0;border:0;background:#fff";
+ let previewReady=false;
+ frame.addEventListener("load",()=>{if(previewReady)return;previewReady=true;status.textContent="Prévia carregada. Confira o PDF antes de imprimir ou compartilhar.";setTimeout(()=>{share.disabled=false;print.disabled=false;share.style.opacity=print.style.opacity="1";share.style.cursor=print.style.cursor="pointer";},700);});
  share.addEventListener("click",()=>{
   if(navigator.share&&navigator.canShare?.({files:[file]})){
    try{
