@@ -2762,3 +2762,9 @@ body{background:#e9eef2}
 .login-submit:hover{box-shadow:0 13px 30px #245c6b40;filter:brightness(1.04)}
 .login-foot{font-size:12px}
 @media(max-width:600px){.login-card{padding:26px 22px;border-radius:25px}.switch-row{min-height:68px}}
+
+/* Opção manter conectado · IPM 2.1 */
+.remember-toggle{min-height:66px;margin:5px 0 3px;border-color:#dce7ee;background:linear-gradient(120deg,#f8fcff,#f0f7fa)}
+.remember-toggle .switch-copy strong{font-size:14px;letter-spacing:.1px}
+.remember-toggle .switch-copy small{font-size:11px;color:#74869a}
+.remember-toggle:has(input:checked){border-color:#65cbb5;background:linear-gradient(120deg,#effcf8,#f4fbff);box-shadow:0 5px 20px #39b99a12}
