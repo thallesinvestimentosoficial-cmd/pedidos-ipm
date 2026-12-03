@@ -32,15 +32,15 @@ async function buildReportPdf(html,filename){
   #ipm-pdf-render-host .summary-grid td{width:50%!important}
   #ipm-pdf-render-host .chart-mini svg{width:100%!important;height:48px!important;max-height:48px!important}
   #ipm-pdf-render-host .logs-start{break-before:page!important;page-break-before:always!important;margin-top:0!important}
-  #ipm-pdf-render-host .combined-log{break-inside:avoid!important;page-break-inside:avoid!important;margin:0!important}
-  #ipm-pdf-render-host .combined-log .log-head{break-after:avoid!important;page-break-after:avoid!important;margin:0 0 5px!important;padding:0 0 5px 8px!important}
-  #ipm-pdf-render-host .combined-log .log-head h2{font-size:14px!important;line-height:1.15!important}
-  #ipm-pdf-render-host .combined-log table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #ipm-pdf-render-host .combined-log{break-inside:auto!important;page-break-inside:auto!important;margin:0!important}
+  #ipm-pdf-render-host .combined-log .log-head{break-after:avoid!important;page-break-after:avoid!important;margin:0 0 4px!important;padding:0 0 4px 7px!important}
+  #ipm-pdf-render-host .combined-log .log-head h2{font-size:13px!important;line-height:1.1!important}
+  #ipm-pdf-render-host .combined-log table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;break-inside:auto!important;page-break-inside:auto!important}
   #ipm-pdf-render-host .combined-log thead{display:table-header-group!important}
   #ipm-pdf-render-host .combined-log tr{break-inside:avoid!important;page-break-inside:avoid!important}
-  #ipm-pdf-render-host .combined-log th{padding:4px 3px!important;font-size:7px!important;line-height:1.05!important}
-  #ipm-pdf-render-host .combined-log td{padding:3px 3px!important;font-size:7px!important;line-height:1.05!important;height:19px!important}
-  #ipm-pdf-render-host .combined-log td strong{font-size:7px!important}
+  #ipm-pdf-render-host .combined-log th{padding:3px 3px!important;font-size:6.5px!important;line-height:1!important}
+  #ipm-pdf-render-host .combined-log td{padding:2px 3px!important;font-size:6.5px!important;line-height:1!important;height:16px!important}
+  #ipm-pdf-render-host .combined-log td strong{font-size:6.5px!important}
   #ipm-pdf-render-host .html2pdf__page-break{display:block!important;height:0!important;break-before:page!important;page-break-before:always!important}
  `;
  host.appendChild(style);
@@ -1522,7 +1522,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.219";
+const APP_VERSION="2.0.220";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
