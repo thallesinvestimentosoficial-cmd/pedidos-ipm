@@ -1364,6 +1364,19 @@ async function startApp(){
     const remote=rows[0].payload;
     const preserveLocal=hadPendingLocal||localStorage.getItem("ipm-cloud-pending")==="1";
     if(!preserveLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
+     else{
+      const remoteData=remote.data&&typeof remote.data==="object"?remote.data:{};
+      const remoteWater=remoteData.adminWaterLight&&typeof remoteData.adminWaterLight==="object"?remoteData.adminWaterLight:{};
+      const localWater=data.adminWaterLight&&typeof data.adminWaterLight==="object"?data.adminWaterLight:{};
+      const mergedWater={};
+      for(const meter of ["agua","luz"]){
+       const cloudEntries=remoteWater[meter]&&typeof remoteWater[meter]==="object"?remoteWater[meter]:{};
+       const deviceEntries=localWater[meter]&&typeof localWater[meter]==="object"?localWater[meter]:{};
+       mergedWater[meter]={...cloudEntries,...deviceEntries};
+      }
+      data.adminWaterLight=mergedWater;
+      data.adminWaterLightTariffs={...(remoteData.adminWaterLightTariffs||{}),...(data.adminWaterLightTariffs||{})};
+     }
     data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
     data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
     ensureInitialEquipmentList();
@@ -1402,7 +1415,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.211";
+const APP_VERSION="2.0.212";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
