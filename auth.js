@@ -105,6 +105,66 @@
     if (!rows.length || !rows[0].active) throw new Error("Usuário inativo ou sem perfil cadastrado.");
     return rows[0];
   }
+  const PASSKEY_URL = SUPABASE_URL + "/functions/v1/passkey-auth";
+  const passkeyAvailable = () => !!(window.PublicKeyCredential && navigator.credentials);
+  const fromB64 = value => { const s=String(value).replace(/-/g,"+").replace(/_/g,"/"); return Uint8Array.from(atob(s+"===".slice((s.length+3)%4)),x=>x.charCodeAt(0)); };
+  const toB64 = value => btoa(String.fromCharCode(...new Uint8Array(value))).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  async function passkeyRequest(body, token="") {
+    const response=await fetch(PASSKEY_URL,{method:"POST",headers:{ "Content-Type":"application/json", apikey:SUPABASE_KEY, ...(token?{Authorization:"Bearer "+token}:{}) },body:JSON.stringify(body)});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.error||"Não foi possível validar a biometria.");
+    return result;
+  }
+  async function enrollPasskey() {
+    if(!passkeyAvailable()) throw new Error("Este aparelho ou navegador não oferece biometria compatível.");
+    const {options,challengeId}=await passkeyRequest({action:"register-options"},session.access_token);
+    options.challenge=fromB64(options.challenge); options.user.id=fromB64(options.user.id);
+    for(const item of options.excludeCredentials||[]) item.id=fromB64(item.id);
+    const credential=await navigator.credentials.create({publicKey:options});
+    if(!credential) throw new Error("Cadastro biométrico cancelado.");
+    const response=credential.response;
+    await passkeyRequest({action:"register-verify",challengeId,response:{
+      id:credential.id,rawId:toB64(credential.rawId),type:credential.type,
+      response:{clientDataJSON:toB64(response.clientDataJSON),attestationObject:toB64(response.attestationObject),transports:response.getTransports?response.getTransports():[]},
+      clientExtensionResults:credential.getClientExtensionResults(),authenticatorAttachment:credential.authenticatorAttachment
+    }},session.access_token);
+    localStorage.setItem("pedidos-ipm-passkey:"+$( "#login-username").value.trim().toLowerCase(),"1");
+  }
+  async function biometricLogin() {
+    const username=$("#login-username").value.trim().toLowerCase();
+    if(!username) throw new Error("Digite seu usuário para localizar sua biometria.");
+    if(!passkeyAvailable()) throw new Error("Biometria não disponível neste navegador. Use usuário e senha.");
+    const {options,challengeId}=await passkeyRequest({action:"login-options",username});
+    options.challenge=fromB64(options.challenge);
+    for(const item of options.allowCredentials||[]) item.id=fromB64(item.id);
+    const credential=await navigator.credentials.get({publicKey:options});
+    if(!credential) throw new Error("Autenticação biométrica cancelada.");
+    const response=credential.response;
+    const result=await passkeyRequest({action:"login-verify",challengeId,response:{
+      id:credential.id,rawId:toB64(credential.rawId),type:credential.type,
+      response:{clientDataJSON:toB64(response.clientDataJSON),authenticatorData:toB64(response.authenticatorData),signature:toB64(response.signature),userHandle:response.userHandle?toB64(response.userHandle):null},
+      clientExtensionResults:credential.getClientExtensionResults(),authenticatorAttachment:credential.authenticatorAttachment
+    }});
+    session=result.session;
+    const profile=await loadProfile(session.access_token);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(session));
+    continueAfterLogin(profile);
+  }
+  const biometricButton=$("#biometric-login");
+  const biometricToggle=$("#enable-biometric");
+  const usernameField=$("#login-username");
+  function refreshBiometricButton(){
+    const username=usernameField.value.trim().toLowerCase();
+    biometricButton.hidden=!(passkeyAvailable()&&username&&localStorage.getItem("pedidos-ipm-passkey:"+username)==="1");
+  }
+  usernameField.addEventListener("input",refreshBiometricButton);
+  usernameField.addEventListener("change",refreshBiometricButton);
+  biometricButton.addEventListener("click",async()=>{
+    biometricButton.disabled=true;biometricButton.textContent="Aguardando biometria...";
+    $("#login-error").textContent="";
+    try{await biometricLogin()}catch(error){$("#login-error").textContent=error.message||"Não foi possível entrar com biometria."}
+    finally{biometricButton.disabled=false;biometricButton.textContent="◉ Entrar com biometria"}
+  });
   async function authenticate(username, password, remember) {
     const r = await fetch(SUPABASE_URL + "/functions/v1/username-login", {
       method: "POST",
@@ -159,5 +219,5 @@
     showLogin();
     $("#login-password").value = "";
   });
-  restore();
+  refreshBiometricButton();\n  restore();
 })();
