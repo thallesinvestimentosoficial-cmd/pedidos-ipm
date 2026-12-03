@@ -76,6 +76,7 @@ async function buildReportPdf(html,filename){
  `;
  host.appendChild(style);
  const clone=target.cloneNode(true);
+ if(isPrimaryCalendar){clone.style.setProperty("width",pageWidth+"px","important");clone.style.setProperty("min-width",pageWidth+"px","important");clone.style.setProperty("max-width","none","important");clone.style.setProperty("margin","0","important");clone.style.setProperty("overflow","visible","important");clone.querySelectorAll(".primary-calendar-sheet").forEach(el=>{el.style.setProperty("width","100%","important");el.style.setProperty("min-width","0","important");el.style.setProperty("max-width","none","important");});}
  clone.querySelectorAll(".toolbar,.bar,nav").forEach(x=>x.remove());
  host.appendChild(clone);
  document.body.appendChild(host);
@@ -85,7 +86,7 @@ async function buildReportPdf(html,filename){
    margin:[2,2,2,2],
    filename,
    image:{type:"jpeg",quality:.96},
-   html2canvas:{scale:isProjectionReport?1.5:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0},
+   html2canvas:{scale:isProjectionReport?1.5:(isPrimaryCalendar?1.5:2),useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0},
    jsPDF:{unit:"mm",format:"a4",orientation:isPrimaryCalendar?"landscape":"portrait",compress:true},
    pagebreak:{mode:["css"]}
   }).from(clone).outputPdf("blob");
