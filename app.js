@@ -53,38 +53,41 @@ async function buildReportPdf(html,filename){
   return blob;
  }finally{host.remove()}
 }
-function openNativeReportPdf(html,filename,backLabel="Voltar ao IPM",openedWindow=null){
- let preview=openedWindow;
- try{
-  if(!preview||preview.closed)preview=window.open("","_blank");
-  if(!preview){toast("O navegador bloqueou a prévia. Permita pop-ups para abrir e salvar o PDF.");return false;}
-  const safeTitle=String(filename||"relatorio-ipm.pdf").replace(/[<>&"]/g,"");
-  const toolbar='<nav class="ipm-native-report-toolbar" aria-label="Ações do relatório"><button type="button" id="ipm-native-report-back">← '+backLabel+'</button><strong>Relatório pronto</strong><button type="button" id="ipm-native-report-print">Imprimir · Salvar PDF · Compartilhar</button><p>No iPhone: toque em “Imprimir”; na prévia, amplie a folha com dois dedos e use o botão Compartilhar para salvar em Arquivos ou enviar. No Android, escolha “Salvar como PDF”.</p></nav>';
-  const styles='<style id="ipm-native-report-styles">.ipm-native-report-toolbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1100px;margin:0 auto 14px;padding:12px 16px;background:#eef2f6;color:#24384d;font:14px Arial,sans-serif}.ipm-native-report-toolbar button{border:0;border-radius:10px;padding:12px 15px;background:#e0e7ef;color:#24384d;font-weight:800;font-size:13px}.ipm-native-report-toolbar #ipm-native-report-print{background:#172d45;color:#fff}.ipm-native-report-toolbar p{flex:1 0 100%;margin:0;color:#53677c;font-size:12px;line-height:1.45}.ipm-native-report-toolbar strong{font-size:13px}@media print{.ipm-native-report-toolbar{display:none!important}html,body{background:#fff!important}.sheet{box-shadow:none!important}}</style>';
-  let page=String(html||"");
-  if(!/<html[\s>]/i.test(page))page='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"></head><body>'+page+'</body></html>';
-  page=page.replace(/<title>[\s\S]*?<\/title>/i,"<title>"+safeTitle+"</title>");
-  if(/<\/head>/i.test(page))page=page.replace(/<\/head>/i,styles+"</head>");
-  else page=page.replace(/<html([^>]*)>/i,'<html$1><head><meta charset="utf-8">'+styles+'</head>');
-  if(/<body([^>]*)>/i.test(page))page=page.replace(/<body([^>]*)>/i,m=>m+toolbar);
-  else page=page.replace(/<\/head>/i,"</head><body>"+toolbar);
-  preview.document.open();preview.document.write(page);preview.document.close();
-  const back=preview.document.getElementById("ipm-native-report-back");
-  const print=preview.document.getElementById("ipm-native-report-print");
-  if(back)back.addEventListener("click",()=>{if(preview.history.length>1)preview.history.back();else preview.close();});
-  if(print)print.addEventListener("click",()=>{preview.focus();preview.print();});
-  preview.focus();
-  return true;
- }catch(error){
-  console.error("Falha ao abrir relatório nativo:",error);
-  if(preview&&!preview.closed)try{preview.close()}catch(_){}
-  toast("Não foi possível abrir o relatório: "+(error?.message||"erro inesperado"));
-  return false;
- }
+function makePdfFile(blob,filename){
+ const safe=String(filename||"relatorio-ipm.pdf").replace(/[^a-z0-9._-]+/gi,"-");
+ return new File([blob],safe.endsWith(".pdf")?safe:safe+".pdf",{type:"application/pdf",lastModified:Date.now()});
 }
-function printReportPdf(html,filename,backLabel="Voltar ao IPM"){return openNativeReportPdf(html,filename,backLabel);}
-async function downloadReportPdf(html,filename){return openNativeReportPdf(html,filename,"Voltar ao IPM");}
-async function shareReportPdf(html,filename,title,summary){return openNativeReportPdf(html,filename,"Voltar ao IPM");}
+function showPdfError(error,action){console.error("IPM PDF "+action+":",error);toast("Não foi possível "+action+" o PDF: "+(error?.message||"erro inesperado"));}
+function openPdfBlob(blob,filename,mode){
+ const url=URL.createObjectURL(blob);
+ if(mode==="print"){
+  const popup=window.open("","_blank");if(!popup){URL.revokeObjectURL(url);toast("Permita pop-ups para abrir a impressão do PDF.");return false;}
+  popup.document.open();popup.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imprimir PDF</title><style>html,body{height:100%;margin:0;font:14px Arial;background:#edf1f5}.bar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#172d45;color:#fff}.bar button{border:0;border-radius:9px;padding:10px 15px;font-weight:800}iframe{display:block;width:100%;height:calc(100% - 52px);border:0;background:#fff}</style></head><body><header class="bar"><strong>PDF pronto para imprimir</strong><button id="ipm-print-now">Imprimir PDF</button></header><iframe id="ipm-pdf-frame" title="Relatório PDF"></iframe></body></html>');popup.document.close();
+  const frame=popup.document.getElementById("ipm-pdf-frame");frame.src=url;
+  popup.document.getElementById("ipm-print-now").addEventListener("click",()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch(error){popup.print()}});
+  frame.addEventListener("load",()=>{try{popup.focus();frame.contentWindow.focus();frame.contentWindow.print()}catch(error){console.warn("Use o botão Imprimir PDF na prévia.",error)}});
+  return true;
+ }
+ const a=document.createElement("a");a.href=url;a.download=String(filename||"relatorio-ipm.pdf");a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return true;
+}
+async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
+ let popup=null;try{popup=window.open("","_blank");if(!popup){toast("Permita pop-ups para abrir a impressão do PDF.");return false;}
+ popup.document.write("<!doctype html><title>Gerando PDF</title><body style='font:16px Arial;padding:28px'>Gerando PDF para impressão...</body>");
+ const blob=await buildReportPdf(html,filename);popup.location.href=URL.createObjectURL(blob);return true;
+ }catch(error){if(popup&&!popup.closed)popup.close();showPdfError(error,"gerar");return false}
+}
+async function downloadReportPdf(html,filename){
+ try{const blob=await buildReportPdf(html,filename),file=makePdfFile(blob,filename);
+ if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:"Salvar PDF · IPM 2.0",text:"Escolha “Salvar em Arquivos” ou a opção de armazenamento disponível no aparelho."});return true;}
+ return openPdfBlob(blob,filename,"save");
+ }catch(error){if(error?.name==="AbortError")return false;showPdfError(error,"salvar");return false}
+}
+async function shareReportPdf(html,filename,title="IPM 2.0",summary="Relatório PDF · IPM 2.0"){
+ try{const blob=await buildReportPdf(html,filename),file=makePdfFile(blob,filename);
+ if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:title||"IPM 2.0",text:summary||"Relatório em PDF"});return true;}
+ openPdfBlob(blob,filename,"save");toast("Este navegador não oferece compartilhamento de arquivos. O PDF foi aberto para compartilhar pelo menu do aparelho.");return false;
+ }catch(error){if(error?.name==="AbortError")return false;showPdfError(error,"compartilhar");return false}
+}
 
 const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const days=Array.from({length:11},(_,i)=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d});
@@ -298,15 +301,16 @@ function printProjectionOverviewReport(reportPromise){
 }
 function wireProjectionOverview(){
  const report=async()=>{if(!data.adminUtensilsCatalog)await loadUtensilCatalog();return projectionOverviewReportHtml(projectionOverviewRows())};
- $("#projection-overview-print")?.addEventListener("click",()=>printProjectionOverviewReport(report));
- $("#projection-overview-share")?.addEventListener("click",()=>{const popup=window.open("","_blank");if(!popup){toast("Permita pop-ups para abrir o relatório.");return;}popup.document.write("<!doctype html><title>Preparando relatório</title><body style=\"font:16px Arial;padding:28px\">Preparando relatório...</body>");report().then(html=>openNativeReportPdf(html,"projecoes-completas-ipm.pdf","Voltar ao IPM",popup)).catch(error=>{if(!popup.closed)popup.close();toast(error?.message||"Não foi possível montar o relatório.");});});
+ $("#projection-overview-print")?.addEventListener("click",async()=>printReportPdf(await report(),"projecoes-completas-ipm.pdf"));
+ $("#projection-overview-save")?.addEventListener("click",async()=>downloadReportPdf(await report(),"projecoes-completas-ipm.pdf"));
+ $("#projection-overview-share")?.addEventListener("click",async()=>shareReportPdf(await report(),"projecoes-completas-ipm.pdf","Projeções completas · IPM 2.0","Relatório consolidado de projeções administrativas."));
 
  $("#projection-overview-excel")?.addEventListener("click",downloadProjectionExcel);
  document.querySelectorAll("[data-projection-open]").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.projectionOpen;render()}));
 }
 function projectionOverviewPage(){
  const rows=projectionOverviewRows(),cards=rows.map(x=>'<article class="projection-overview-card"><div class="projection-overview-card-head"><span class="admin-module-icon">'+projectionIcon(x.id.replace("admin_",""))+'</span><span class="projection-overview-count">'+x.count+' registro(s)</span></div><h3>'+x.name+'</h3><p>'+x.detail+'</p><strong>'+x.value+'</strong><small>'+x.status+'</small><button class="btn secondary" type="button" data-projection-open="'+x.id+'">Abrir projeção ↗</button></article>').join("");
- return adminShell('<section class="projection-overview-hero"><div><span class="eyebrow">PAINEL CONSOLIDADO</span><h2>Visão geral das projeções</h2><p>Todas as projeções administrativas reunidas em um só lugar.</p></div><div class="projection-overview-actions"><button class="btn secondary" type="button" id="projection-overview-print">Imprimir PDF</button><button class="btn secondary" type="button" id="projection-overview-excel">Baixar Excel</button><button class="btn primary" type="button" id="projection-overview-share">Compartilhar PDF</button></div></section><div class="projection-overview-grid">'+cards+'</div>');
+ return adminShell('<section class="projection-overview-hero"><div><span class="eyebrow">PAINEL CONSOLIDADO</span><h2>Visão geral das projeções</h2><p>Todas as projeções administrativas reunidas em um só lugar.</p></div><div class="projection-overview-actions"><button class="btn secondary" type="button" id="projection-overview-save">Salvar PDF</button><button class="btn secondary" type="button" id="projection-overview-print">Imprimir PDF</button><button class="btn secondary" type="button" id="projection-overview-excel">Baixar Excel</button><button class="btn primary" type="button" id="projection-overview-share">Compartilhar PDF</button></div></section><div class="projection-overview-grid">'+cards+'</div>');
 }
 function adminPanel(){return projectionOverviewPage();}
 const utensilSuppliers=["GIMBA","MBBFT","GLASS POINT","COLD MIX","OUTROS"];
@@ -479,23 +483,8 @@ function waterLightPage(){
  const trendText=report.trend==="Dados insuficientes"?"Aguardando mais registros para identificar a tendência.":"Tendência recente: "+report.trend.toLowerCase()+".";
  return '<div class="wl-wrap"><div class="wl-choice"><button type="button" class="'+(type==="agua"?"active":"")+'" data-wl-type="agua">Água <small>Metros cúbicos</small></button><button type="button" class="'+(type==="luz"?"active":"")+'" data-wl-type="luz">Luz <small>Quilowatts</small></button></div><section class="card wl-entry"><div class="wl-entry-head"><div><span class="eyebrow">CONTROLE DIÁRIO</span><h2>Leitura de '+cfg.label+'</h2></div><label>Data da leitura<input id="wl-date" type="date" value="'+waterLightDate+'"></label></div>'+('<form id="wl-form"><div class="wl-fields"><label>Leitura anterior automática ('+cfg.unit+')<input name="previous" type="number" min="0" step="0.001" value="'+previous+'" readonly required><small>Preenchida pela leitura atual do dia anterior ('+fmtDate(prevDate)+').</small></label><label>Leitura atual ('+cfg.unit+')<input name="current" type="number" min="0" step="0.001" value="'+current+'" required></label></div><div class="wl-form-actions"><button class="btn primary" type="submit">'+(entry?"Atualizar leitura":"Salvar leitura")+'</button></div></form>')+''+daily+'</section><div class="wl-reports"><article class="card wl-report"><span class="eyebrow">RELATÓRIO DA SEMANA</span><small>'+fmtDate(weekStart)+' a '+fmtDate(weekEnd)+'</small><strong>'+waterLightFormat(weekly)+' <small>'+cfg.unit+'</small></strong><span>Consumo total da semana</span></article><article class="card wl-report"><span class="eyebrow">ACUMULADO DO MÊS</span><small>'+report.month+'</small><strong>'+waterLightFormat(monthly)+' <small>'+cfg.unit+'</small></strong><span>Consumo acumulado no mês</span></article></div><section class="card wl-analysis"><div class="wl-analysis-head"><div><span class="eyebrow">ANÁLISE DO MÊS</span><h3>Consumo diário de '+cfg.label+'</h3><p>Gráfico de consumo, média diária e comparação dos registros.</p></div><div class="wl-report-actions"><button type="button" class="btn secondary" data-wl-print>Imprimir</button><button type="button" class="btn secondary" data-wl-download>Baixar PDF</button><button type="button" class="btn primary" data-wl-share>Compartilhar PDF</button></div></div>'+chart+'<div class="wl-highlights"><article><small>Dia de maior consumo</small><strong>'+(report.max?fmtDate(new Date(report.max.key+"T12:00:00")):"—")+'</strong><span>'+(report.max?waterLightFormat(report.max.value)+" "+cfg.unit:"Sem dados")+'</span></article><article><small>Dia de menor consumo</small><strong>'+(report.min?fmtDate(new Date(report.min.key+"T12:00:00")):"—")+'</strong><span>'+(report.min?waterLightFormat(report.min.value)+" "+cfg.unit:"Sem dados")+'</span></article><article><small>Média diária registrada</small><strong>'+waterLightFormat(report.avg)+' '+cfg.unit+'</strong><span>'+trendText+'</span></article></div></section><section class="card wl-analysis wl-monthly-print"><div class="wl-analysis-head"><div><span class="eyebrow">RELATÓRIO CONSOLIDADO</span><h3>Acumulado mensal · Água e Luz</h3><p>Escolha o mês completo para imprimir ou salvar o relatório conjunto.</p></div><div class="wl-report-actions"><label>Mês do relatório<input id="wl-report-month" type="month" value="'+waterLightDate.slice(0,7)+'"></label><button type="button" class="btn primary" data-wl-month-print>Imprimir acumulado do mês</button></div></div></section><p class="wl-note">O relatório inclui as datas das leituras, consumo diário, média, acumulado, gráfico e destaques do período.</p></div>';
 }
-function openWaterLightNativePdf(html,filename){
- // Usa a impressão nativa do navegador. Não depende de html2pdf/html2canvas,
- // que pode ficar preso no iOS ao rasterizar relatórios longos.
- const preview=window.open("","_blank");
- if(!preview){toast("O navegador bloqueou a janela do relatório. Permita pop-ups e tente novamente.");return false}
- const toolbar='<nav class="ipm-native-pdf-toolbar" aria-label="Ações do relatório"><button type="button" id="ipm-native-pdf-back">← Voltar para Água e Luz</button><button type="button" id="ipm-native-pdf-print">Imprimir / Salvar / Compartilhar PDF</button><p>No iPhone, use as opções da tela de impressão para salvar em Arquivos ou compartilhar. No Android, escolha Salvar como PDF.</p></nav>';
- const styles='<style>.ipm-native-pdf-toolbar{position:sticky;top:0;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin:0 auto 12px;max-width:1100px;background:#f1f5f9;font:14px Arial,sans-serif}.ipm-native-pdf-toolbar button{border:0;border-radius:10px;padding:13px 16px;background:#e3eaf1;color:#263b50;font-size:14px;font-weight:800}.ipm-native-pdf-toolbar #ipm-native-pdf-print{background:#172d45;color:#fff}.ipm-native-pdf-toolbar p{flex-basis:100%;margin:0;color:#52657a;font-size:12px;line-height:1.4}@media print{.ipm-native-pdf-toolbar{display:none!important}html,body{background:#fff!important}.sheet{box-shadow:none!important}}</style>';
- const page=String(html||"").replace(/<title>[^<]*<\/title>/i,"<title>"+filename.replace(/</g,"&lt;")+"</title>").replace(/<\/head>/i,styles+"</head>").replace(/<body([^>]*)>/i,match=>match+toolbar);
- preview.document.open();preview.document.write(page);preview.document.close();
- const back=preview.document.getElementById("ipm-native-pdf-back");
- const print=preview.document.getElementById("ipm-native-pdf-print");
- if(back)back.addEventListener("click",()=>{if(preview.history.length>1)preview.history.back();else preview.close()});
- if(print)print.addEventListener("click",()=>{preview.focus();preview.print()});
- preview.focus();
- return true;
-}
-let waterLightPdfActionsBound=false;
+function openWaterLightNativePdf(html,filename,mode="print"){if(mode==="share")return shareReportPdf(html,filename,"IPM 2.0 · Água e Luz","Relatório completo de consumo de água e energia.");if(mode==="save")return downloadReportPdf(html,filename);return printReportPdf(html,filename);}
+
 function bindWaterLightPdfActions(){
  const root=document.querySelector("#content");
  if(!root||waterLightPdfActionsBound)return;
@@ -506,21 +495,15 @@ function bindWaterLightPdfActions(){
    event.preventDefault();event.stopPropagation();
    const monthKey=root.querySelector("#wl-report-month")?.value;
    if(!monthKey||!/^[0-9]{4}-[0-9]{2}$/.test(monthKey)){toast("Selecione o mês do relatório.");return}
-   openWaterLightNativePdf(waterLightFullReportHtml(monthKey+"-01"),"relatorio-acumulado-agua-e-luz-"+monthKey+".pdf");
+   printReportPdf(waterLightFullReportHtml(monthKey+"-01"),"relatorio-acumulado-agua-e-luz-"+monthKey+".pdf");
    return;
   }
   const button=event.target.closest("[data-wl-print],[data-wl-download],[data-wl-share]");
   if(!button||!root.contains(button))return;
   event.preventDefault();event.stopPropagation();
   const filename="relatorio-completo-agua-e-luz-ipm.pdf";
-  try{
-   // As três ações abrem a mesma saída PDF nativa, compatível com iPhone e Android.
-   // O usuário escolhe imprimir, salvar em Arquivos ou compartilhar na folha do sistema.
-   openWaterLightNativePdf(waterLightFullReportHtml(),filename);
-  }catch(error){
-   console.error("Falha ao abrir as opções de PDF de Água e Luz:",error);
-   toast("Não foi possível abrir o relatório: "+(error?.message||"erro inesperado"));
-  }
+  const mode=button.matches("[data-wl-share]")?"share":button.matches("[data-wl-download]")?"save":"print";
+  openWaterLightNativePdf(waterLightFullReportHtml(),filename,mode);
  },true);
 }
 function wireWaterLight(){
@@ -793,7 +776,7 @@ function printPrimaryCalendar(){
  reportHeader.querySelectorAll(".primary-pdf-meta strong").forEach(el=>el.setAttribute("style","display:block;color:#fff;font-size:10pt;font-weight:900"));
  const css="@page{size:A4 landscape;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{width:297mm;height:210mm;margin:0;padding:0;background:#fff;color:#1a2d42;font-family:Arial,sans-serif}.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#18344d;color:#fff;box-shadow:0 3px 14px #10283b33}.toolbar button{min-height:42px;padding:0 13px;border:0;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}.back{background:#e6eef5;color:#18344d}.preview{background:#dceafa;color:#204d75}.save{background:#ffc247;color:#422d06}.share{background:#d9f2eb;color:#125f55}.toolbar-title{flex:1;min-width:0;font-weight:800;font-size:14px}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.sheet{width:289mm;height:202mm;max-width:none;margin:4mm auto;padding:0;background:#fff;border-radius:0;overflow:hidden}.primary-calendar-sheet{display:block!important;width:289mm!important;height:202mm!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;overflow:hidden!important}.primary-pdf-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10mm!important;width:100%!important;min-height:25mm!important;margin:0 0 4mm!important;padding:5mm 7mm!important;border-radius:4mm!important;background:linear-gradient(115deg,#102b45 0%,#1c4969 65%,#26718a 100%)!important;color:#fff!important;border-bottom:1.2mm solid #e8bd4d!important;overflow:hidden!important}.primary-pdf-brand{min-width:0!important}.primary-pdf-kicker{display:block!important;margin:0 0 1.5mm!important;color:#c8dce9!important;font-size:7pt!important;font-weight:800!important;letter-spacing:1.2px!important}.primary-pdf-brand h1{margin:0!important;color:#fff!important;font-size:17pt!important;line-height:1.1!important;font-weight:900!important;letter-spacing:.2px!important}.primary-pdf-brand p{margin:1.5mm 0 0!important;color:#e1edf4!important;font-size:8pt!important}.primary-pdf-meta{display:flex!important;gap:3mm!important;flex:0 0 auto!important}.primary-pdf-meta>div{min-width:38mm!important;padding:2.5mm 3mm!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:2.5mm!important;background:rgba(255,255,255,.10)!important}.primary-pdf-meta small{display:block!important;margin-bottom:1mm!important;color:#c8dce9!important;font-size:6.5pt!important;font-weight:800!important;letter-spacing:.7px!important}.primary-pdf-meta strong{display:block!important;color:#fff!important;font-size:10pt!important;font-weight:900!important}.primary-weekdays,.primary-calendar-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2mm!important;width:100%!important;min-width:0!important}.primary-weekdays{margin:3mm 0 1mm!important}.primary-weekdays div{display:block!important;min-width:0!important;padding:2mm 1mm!important;border-radius:4px!important;background:#203b54!important;color:#fff!important;text-align:center!important;font-size:8pt!important;font-weight:900!important}.primary-calendar-grid{grid-auto-rows:22mm!important;grid-auto-flow:row!important}.primary-day{display:block!important;width:auto!important;min-width:0!important;height:22mm!important;min-height:22mm!important;padding:1.5mm!important;border:1px solid #e1e9f0!important;border-radius:4px!important;background:#fbfcfe!important;overflow:hidden!important;break-inside:avoid!important}.primary-day.empty{background:#f4f7fa!important}.primary-day.has-items{border:1.5px solid #35aa9b!important;background:#e8f7f3!important}.primary-day-head{display:flex!important;justify-content:flex-start!important;margin:0 0 1mm!important}.primary-day-head>b{display:grid!important;place-items:center!important;width:6mm!important;height:6mm!important;border-radius:2mm!important;background:#e5f0fa!important;color:#234b6d!important;font-size:8pt!important}.primary-day-items{display:grid!important;grid-template-columns:1fr!important;gap:.6mm!important}.primary-product-chip{display:block!important;min-width:0!important;padding:1mm!important;border:1px solid #cce8e3!important;border-radius:2mm!important;background:#fff!important;color:#185f5c!important;font-size:6.5pt!important;line-height:1.1!important;overflow-wrap:anywhere!important}.primary-product-chip small{display:block!important;font-size:6pt!important}.primary-calendar-legend{display:flex!important;justify-content:space-between!important;gap:4mm!important;margin-top:2mm!important;font-size:7pt!important;color:#728398!important}.primary-calendar-legend i{display:inline-block!important;width:3mm!important;height:3mm!important;border-radius:1mm!important;background:#f4ca67!important;margin-right:1mm!important}@media screen{.sheet{width:289mm!important;height:202mm!important;margin:4mm auto!important;padding:0!important}}";
  popup.document.open();popup.document.write("<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1'><title>Controle de Datas Primárias</title><style>"+css+"</style></head><body><header class='toolbar'><button class='back' onclick='history.length>1?history.back():window.close()'>← Voltar</button><span class='toolbar-title'>Prévia do calendário · A4 paisagem · 1 página</span><div class='toolbar-actions'><button class='preview' onclick='previewCalendarPDF()'>◉ Visualizar PDF</button><button class='share' onclick='shareCalendarPDF()'>↗ Compartilhar PDF</button><button class='save' onclick='saveCalendarPDF()'>Salvar em PDF</button></div></header><main class='sheet'>"+clone.outerHTML+"</main></body></html>");
- popup.document.write("<script>function sendPDF(btn){const label=btn?.textContent;if(btn){btn.disabled=true;btn.textContent='Abrindo impressão...';}try{window.focus();window.print();}finally{if(btn){btn.disabled=false;btn.textContent=label;}}}function previewCalendarPDF(){window.focus();window.print();}function saveCalendarPDF(){sendPDF(document.querySelector('.save'))}function shareCalendarPDF(){sendPDF(document.querySelector('.share'))}</script>");
+ popup.document.write("<script>const getHtml=()=>document.documentElement.outerHTML;function saveCalendarPDF(){opener.downloadReportPdf(getHtml(),'calendario-datas-primarias-ipm.pdf')}function shareCalendarPDF(){opener.shareReportPdf(getHtml(),'calendario-datas-primarias-ipm.pdf','Calendário de Datas Primárias · IPM 2.0','Calendário mensal de vencimentos e produtos.')}function previewCalendarPDF(){opener.printReportPdf(getHtml(),'calendario-datas-primarias-ipm.pdf')}</script>");
  popup.document.close();
 }
 function escPrimary(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
