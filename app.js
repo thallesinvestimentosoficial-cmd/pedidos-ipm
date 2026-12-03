@@ -70,9 +70,62 @@ function openPdfBlob(blob,filename,mode){
  }
  const a=document.createElement("a");a.href=url;a.download=String(filename||"relatorio-ipm.pdf");a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return true;
 }
+function isIOSDevice(){
+ return /iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+}
+function showPdfInCurrentPage(blob,filename,mode,title="IPM 2.0",summary="Relatório PDF · IPM 2.0"){
+ const old=document.getElementById("ipm-pdf-inline-viewer");old?.remove();
+ const url=URL.createObjectURL(blob),file=makePdfFile(blob,filename);
+ const overlay=document.createElement("div");
+ overlay.id="ipm-pdf-inline-viewer";
+ overlay.style.cssText="position:fixed;inset:0;z-index:2147483646;background:#111827;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);";
+ const bar=document.createElement("div");
+ bar.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#172d45;color:#fff;font:700 14px Arial,sans-serif";
+ const label=document.createElement("strong");label.textContent="PDF pronto";label.style.cssText="flex:1;min-width:90px";
+ const status=document.createElement("span");status.textContent="Relatório gerado no IPM";status.style.cssText="font-size:11px;font-weight:500;width:100%;order:3;color:#d5e1ed";
+ const makeButton=(text,bg)=>{const b=document.createElement("button");b.type="button";b.textContent=text;b.style.cssText="border:0;border-radius:8px;padding:11px 13px;background:"+bg+";color:#fff;font-weight:800;font-size:13px";return b};
+ const share=makeButton("Compartilhar","#16865b");
+ const print=makeButton("Imprimir / Salvar","#d92732");
+ const close=makeButton("Fechar","#526174");
+ const frame=document.createElement("iframe");
+ frame.title="Prévia do relatório PDF";frame.src=url;
+ frame.style.cssText="flex:1;width:100%;min-height:0;border:0;background:#fff";
+ share.addEventListener("click",()=>{
+  if(!navigator.share||!navigator.canShare?.({files:[file]})){
+   status.textContent="Compartilhamento de arquivos indisponível. Use Imprimir / Salvar para guardar o PDF.";
+   return;
+  }
+  try{
+   Promise.resolve(navigator.share({files:[file],title:title||"IPM 2.0",text:summary||"Relatório PDF"})).then(()=>{
+    status.textContent="Compartilhamento concluído.";
+   }).catch(error=>{
+    if(error?.name!=="AbortError")status.textContent="Falha ao compartilhar: "+(error?.message||"tente novamente");
+   });
+  }catch(error){status.textContent="Falha ao compartilhar: "+(error?.message||"tente novamente")}
+ });
+ print.addEventListener("click",()=>{
+  try{
+   frame.contentWindow.focus();
+   frame.contentWindow.print();
+   status.textContent="Se a impressão não abrir, use o menu de compartilhamento do visualizador do iPhone.";
+  }catch(error){
+   status.textContent="Use o botão de compartilhamento do visualizador do iPhone para imprimir ou salvar.";
+  }
+ });
+ close.addEventListener("click",()=>{overlay.remove();URL.revokeObjectURL(url)});
+ bar.append(label,share,print,close,status);
+ overlay.append(bar,frame);
+ document.body.appendChild(overlay);
+ return true;
+}
 async function printReportPdf(html,filename,backLabel="Voltar ao IPM"){
  let popup=null;
  try{
+  if(isIOSDevice()){
+   const source=String(html||"");
+   const blob=await buildReportPdf(source,filename);
+   return showPdfInCurrentPage(blob,filename,"print");
+  }
   popup=window.open("","_blank");
   if(!popup){toast("Permita pop-ups para abrir o relatório.");return false;}
   const source=String(html||"");
@@ -158,9 +211,12 @@ async function downloadReportPdf(html,filename){
  }catch(error){if(error?.name==="AbortError")return false;showPdfError(error,"salvar");return false}
 }
 async function shareReportPdf(html,filename,title="IPM 2.0",summary="Relatório PDF · IPM 2.0"){
- try{const blob=await buildReportPdf(html,filename),file=makePdfFile(blob,filename);
- if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:title||"IPM 2.0",text:summary||"Relatório em PDF"});return true;}
- openPdfBlob(blob,filename,"save");toast("Este navegador não oferece compartilhamento de arquivos. O PDF foi aberto para compartilhar pelo menu do aparelho.");return false;
+ try{
+  const blob=await buildReportPdf(html,filename);
+  if(isIOSDevice())return showPdfInCurrentPage(blob,filename,"share",title,summary);
+  const file=makePdfFile(blob,filename);
+  if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:title||"IPM 2.0",text:summary||"Relatório em PDF"});return true;}
+  openPdfBlob(blob,filename,"save");toast("Este navegador não oferece compartilhamento de arquivos. O PDF foi aberto para compartilhar pelo menu do aparelho.");return false;
  }catch(error){if(error?.name==="AbortError")return false;showPdfError(error,"compartilhar");return false}
 }
 
