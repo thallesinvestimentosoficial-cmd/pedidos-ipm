@@ -417,7 +417,7 @@ function wireMercadoLivre(){
  $("[data-ml-print]")?.addEventListener("click",()=>{printReportPdf(mlReportHtml(data.adminMercadoLivreItems||[]),"projecao-mercado-livre-ipm.pdf")});
  $("[data-ml-share]")?.addEventListener("click",async()=>{const items=data.adminMercadoLivreItems||[],summary="Projeção de Mercado Livre · IPM\nTotal: "+brl(mlTotal(items))+"\n"+items.map(x=>x.name+" · "+fmt(x.quantity)+" un. · "+brl(n(x.price)*n(x.quantity))+" · "+x.url).join("\n");try{if(navigator.share){await navigator.share({title:"Projeção de Mercado Livre · IPM",text:summary});return}if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(summary);toast("Resumo copiado para compartilhar.");return}toast("Compartilhamento não disponível neste aparelho.")}catch(e){if(e.name!=="AbortError")toast("Não foi possível compartilhar a lista.")}});
 }
-let waterLightType="agua",waterLightDate=dateKey(new Date());
+let waterLightType="agua",waterLightDate=dateKey(new Date()),waterLightPdfActionsBound=false;
 function waterLightConfig(type){return type==="luz"?{label:"Luz",unit:"kWh",factor:20,operation:"multiply"}:{label:"Água",unit:"m³",factor:10,operation:"divide"}}
 function waterLightEntries(type){data.adminWaterLight??={agua:{},luz:{}};data.adminWaterLight[type]??={};return data.adminWaterLight[type]}
 function waterLightConsumption(type,entry){if(!entry)return 0;const diff=n(entry.current)-n(entry.previous);return type==="luz"?diff*20:diff/10}
