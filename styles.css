@@ -2728,3 +2728,37 @@ body{background:#e9eef2}
 @media(min-width:700px){.wl-monthly-print .wl-report-actions{grid-template-columns:minmax(180px,.8fr) minmax(220px,1.2fr)}}
 @media(max-width:430px){.wl-monthly-print{padding:17px!important;border-radius:17px!important}.wl-monthly-print .wl-analysis-head h3{font-size:18px}.wl-monthly-print .wl-analysis-head p{font-size:12px}.wl-monthly-print .wl-report-actions{display:grid;grid-template-columns:1fr}.wl-monthly-print #wl-report-month{min-height:50px;font-size:16px}.wl-monthly-print [data-wl-month-print]{min-height:54px;font-size:13px}}
 \n.biometric-toggle{padding:11px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8faff}.biometric-toggle input{accent-color:#c51e31;width:18px;height:18px}.biometric-login{height:48px;border:1px solid #cbd6e5;border-radius:11px;background:#f4f7fb;color:#172943;font-weight:800;cursor:pointer}.biometric-login[hidden]{display:none!important}.biometric-login:disabled{opacity:.6;cursor:wait}\n
+
+/* Login biométrico · controles futuristas */
+.login-card{width:min(100%,520px);padding:clamp(26px,5vw,40px);gap:13px;border:1px solid #ffffffb8;border-radius:28px;box-shadow:0 28px 90px #020b1880,0 0 0 1px #ffffff40 inset}
+.login-brand{width:64px;height:64px;background:linear-gradient(145deg,#28536b,#52c4bd);border-radius:20px;box-shadow:0 12px 28px #2eaaa844}
+.login-card .eyebrow{color:#438f96;letter-spacing:2.1px}
+.login-card h1{font-size:clamp(30px,6vw,38px);letter-spacing:-1.3px}
+.login-subtitle{font-size:15px;margin-bottom:9px}
+.login-card>input{height:56px;border-radius:15px;background:#f8fafd;border-color:#dce5f0;padding:0 16px;font-size:15px}
+.login-card>input:focus{border-color:#43b9ad;box-shadow:0 0 0 4px #43b9ad20}
+.login-options{display:grid;gap:10px;margin:8px 0 2px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;padding:13px 15px;border:1px solid #e3eaf2;border-radius:17px;background:linear-gradient(135deg,#fbfdff,#f3f7fb);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.switch-row:has(input:checked){border-color:#65cbb5;background:linear-gradient(120deg,#effcf8,#f4fbff);box-shadow:0 5px 20px #39b99a12}
+.switch-copy{display:grid;gap:4px}
+.switch-copy strong{font-size:14px;color:#23344d;font-weight:800}
+.switch-copy small{font-size:11px;color:#8392a7;font-weight:500}
+.switch-control{position:relative;flex:0 0 54px;width:54px;height:31px}
+.switch-control input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.switch-track{position:absolute;inset:0;border-radius:30px;background:#cbd5e1;box-shadow:inset 0 2px 4px #172b4320;transition:background .22s,box-shadow .22s}
+.switch-track:before{content:"";position:absolute;top:4px;left:4px;width:23px;height:23px;border-radius:50%;background:white;box-shadow:0 2px 7px #172b4335;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.switch-control input:checked+.switch-track{background:linear-gradient(110deg,#18a879,#36c99b);box-shadow:0 0 0 4px #27bc8b18,inset 0 1px 3px #08764a30}
+.switch-control input:checked+.switch-track:before{transform:translateX(23px)}
+.switch-control input:focus-visible+.switch-track{outline:3px solid #35b99a55;outline-offset:3px}
+.biometric-login{display:flex;align-items:center;gap:13px;width:100%;min-height:72px;padding:12px 16px;border:1px solid #8bd8cc;border-radius:18px;background:linear-gradient(115deg,#102b42,#174d61 58%,#167e7b);color:#fff;box-shadow:0 12px 28px #0a53602b;cursor:pointer;text-align:left}
+.biometric-login[hidden]{display:none!important}
+.biometric-login:active{transform:scale(.99)}
+.biometric-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff1c;border:1px solid #ffffff35;font-size:25px;color:#8ef2d5}
+.biometric-copy{display:grid;gap:4px;flex:1}
+.biometric-copy strong{font-size:14px;font-weight:800}
+.biometric-copy small{font-size:11px;color:#c3e1e4}
+.biometric-arrow{font-size:22px;color:#9ce8d8}
+.login-submit{height:56px;border-radius:15px;background:linear-gradient(110deg,#31586b,#267c83);box-shadow:0 10px 25px #245c6b2b;font-size:15px}
+.login-submit:hover{box-shadow:0 13px 30px #245c6b40;filter:brightness(1.04)}
+.login-foot{font-size:12px}
+@media(max-width:600px){.login-card{padding:26px 22px;border-radius:25px}.switch-row{min-height:68px}}
