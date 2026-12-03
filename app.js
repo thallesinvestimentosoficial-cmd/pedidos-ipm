@@ -85,15 +85,9 @@ async function buildReportPdf(html,filename){
   const canvasOptions={scale:isProjectionReport?1.5:(isPrimaryCalendar?1.5:2),useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:pageWidth,width:pageWidth,scrollX:0,scrollY:0};
   let blob;
   if(isPrimaryCalendar&&!isIOSDevice()){
-   const worker=window.html2pdf().set({margin:0,image:{type:"jpeg",quality:.96},html2canvas:canvasOptions,jsPDF:{unit:"mm",format:"a4",orientation:"landscape",compress:true}}).from(clone).toCanvas();
-   const canvas=await worker.get("canvas");
-   const JsPDF=window.jspdf?.jsPDF||window.jsPDF;
-   if(typeof JsPDF!=="function")throw new Error("A biblioteca de montagem do PDF não carregou. Atualize a página e tente novamente.");
-   const pdf=new JsPDF({unit:"mm",format:"a4",orientation:"landscape",compress:true});
-   const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),margin=2;
-   const ratio=Math.min((pageW-margin*2)/canvas.width,(pageH-margin*2)/canvas.height);
-   const imageW=canvas.width*ratio,imageH=canvas.height*ratio;
-   pdf.addImage(canvas.toDataURL("image/jpeg",.96),"JPEG",(pageW-imageW)/2,(pageH-imageH)/2,imageW,imageH,undefined,"FAST");
+   const worker=window.html2pdf().set({margin:0,image:{type:"jpeg",quality:.96},html2canvas:canvasOptions,jsPDF:{unit:"mm",format:"a4",orientation:"landscape",compress:true},pagebreak:{mode:[]}}).from(clone).toPdf();
+   const pdf=await worker.get("pdf");
+   if(!pdf||typeof pdf.output!=="function")throw new Error("Não foi possível montar o PDF em A4 paisagem.");
    blob=pdf.output("blob");
   }else{
    blob=await window.html2pdf().set({margin:[2,2,2,2],filename,image:{type:"jpeg",quality:.96},html2canvas:canvasOptions,jsPDF:{unit:"mm",format:"a4",orientation:isPrimaryCalendar?"landscape":"portrait",compress:true},pagebreak:{mode:["css"]}}).from(clone).outputPdf("blob");
