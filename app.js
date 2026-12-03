@@ -7,10 +7,37 @@ data.audit??=[];data.orders??=[];data.orderHistory??=[];data.gc??={};data.gcKios
 let cloudReady=false,cloudSaving=Promise.resolve(),cloudUpdatedAt=null,cloudSaveTimer=null,cloudRetryCount=0;
 const authToken=()=>window.IPM_AUTH?.session?.access_token||"";
 const authUserId=()=>{try{return JSON.parse(atob(authToken().split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub||null}catch{return null}};
+const canWriteCloudState=()=>["admin","gun","manager","gp","porteiro"].includes(window.IPM_AUTH?.profile?.role);
 async function cloudRequest(path,options={}){const token=authToken();if(!token)throw new Error("Sessão não autenticada");const r=await fetch("https://pthjfsjqkhzwqibvywxv.supabase.co/rest/v1/"+path,{...options,headers:{apikey:"sb_publishable_7NzwxzFq7-KI0W1wsfPxRA_6oX5bFUg",Authorization:"Bearer "+token,"Content-Type":"application/json",...(options.headers||{})}});if(!r.ok){const msg=await r.text();throw new Error("Falha na sincronização ("+r.status+"): "+msg.slice(0,180))}return r.status===204?null:r.json().catch(()=>null)}
-async function writeCloudState(){const uid=authUserId();if(!uid||!cloudReady)throw new Error("Nuvem ainda não está pronta ou sessão ausente.");const version=localChangeVersion,stamp=new Date().toISOString(),payload=JSON.parse(JSON.stringify({data,products}));let lastError;for(let attempt=0;attempt<3;attempt++){try{await cloudRequest("app_state?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:"restaurante-ipm",payload,updated_by:uid,updated_at:stamp})});cloudUpdatedAt=stamp;if(version===localChangeVersion){cloudDirty=false;localStorage.removeItem("ipm-cloud-pending")}cloudRetryCount=0;return}catch(error){lastError=error;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,900*(attempt+1)))}}throw lastError}
-async function pullCloudState(){if(!cloudReady||cloudDirty||localStorage.getItem("ipm-cloud-pending")==="1"||countDirtyCategories.size||document.activeElement?.matches("input,textarea,select"))return;try{const rows=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");if(!rows?.length||!rows[0].payload||rows[0].updated_at===cloudUpdatedAt)return;const remote=rows[0].payload;data={...{gc:{},gcKiosks:{},counts:{},orders:[],audit:[],countSaved:{}},...(remote.data||{})};data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};const base=await fetch("./products.json",{cache:"no-store"}).then(r=>r.json());products=mergeProducts(base,remote.products);cloudUpdatedAt=rows[0].updated_at;localStorage.setItem("pedidos-ipm",JSON.stringify(data));localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));render()}catch(e){console.warn("Atualização remota adiada:",e)}}
-let cloudDirty=false,localChangeVersion=0;const persistLocalState=()=>{localStorage.setItem("pedidos-ipm",JSON.stringify(data));if(products.length)localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));localStorage.setItem("ipm-cloud-pending","1")};async function flushCloudSave(){clearTimeout(cloudSaveTimer);if(!cloudReady)return false;cloudSaving=cloudSaving.catch(()=>{}).then(writeCloudState);await cloudSaving;return true}const save=()=>{persistLocalState();cloudDirty=true;localChangeVersion++;if(cloudReady){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>{cloudSaving=cloudSaving.catch(()=>{}).then(writeCloudState).catch(e=>{console.error("IPM 2.0 cloud sync:",e);cloudRetryCount++;toast("Alteração protegida neste aparelho, mas a nuvem ainda não confirmou. Tente novamente.")})},350)}};
+function normalizePrimaryCalendarRow(row){return {id:row.id,date:String(row.date||"").slice(0,10),product:row.product,giro:row.giro??"",note:row.note??"",createdAt:row.created_at||row.createdAt||new Date().toISOString(),updatedAt:row.updated_at||row.updatedAt||null};}
+async function loadPrimaryCalendarFromCloud(){const rows=await cloudRequest("primary_calendar?select=id,date,product,giro,note,created_at,updated_at&order=date.asc");data.primaryCalendar=(rows||[]).map(normalizePrimaryCalendarRow);return data.primaryCalendar;}
+async function pullPrimaryCalendarState(){if(!cloudReady)return;if(document.activeElement?.closest("#primary-calendar-form")&&document.activeElement.matches("input,textarea,select"))return;try{const rows=await cloudRequest("primary_calendar?select=id,date,product,giro,note,created_at,updated_at&order=date.asc");const next=(rows||[]).map(normalizePrimaryCalendarRow);if(JSON.stringify(next)!==JSON.stringify(data.primaryCalendar||[])){data.primaryCalendar=next;localStorage.setItem("pedidos-ipm",JSON.stringify(data));if(page==="primary_calendar")render()}}catch(error){console.warn("Não foi possível atualizar o calendário compartilhado:",error)}}
+async function savePrimaryCalendarItemCloud(item){const rows=await cloudRequest("primary_calendar?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({id:item.id,date:item.date,product:item.product,giro:String(item.giro??""),note:item.note||null})});return normalizePrimaryCalendarRow(rows?.[0]||item);}
+async function deletePrimaryCalendarItemCloud(id){await cloudRequest("primary_calendar?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}});}
+function persistPrimaryCalendarLocal(){localStorage.setItem("pedidos-ipm",JSON.stringify(data));}
+
+async function writeCloudState(){const uid=authUserId();if(!uid||!cloudReady)throw new Error("Nuvem ainda não está pronta ou sessão ausente.");if(!canWriteCloudState())throw new Error("Este perfil não tem permissão para gravar os dados gerais do aplicativo.");const version=localChangeVersion,stamp=new Date().toISOString(),payload=JSON.parse(JSON.stringify({data,products}));let lastError;for(let attempt=0;attempt<3;attempt++){try{await cloudRequest("app_state?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:"restaurante-ipm",payload,updated_by:uid,updated_at:stamp})});cloudUpdatedAt=stamp;if(version===localChangeVersion){cloudDirty=false;localStorage.removeItem("ipm-cloud-pending")}cloudRetryCount=0;return}catch(error){lastError=error;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,900*(attempt+1)))}}throw lastError}
+async function pullCloudState(){
+ if(!cloudReady)return;
+ const canWrite=canWriteCloudState(),pending=localStorage.getItem("ipm-cloud-pending")==="1";
+ if((canWrite&&(cloudDirty||pending))||countDirtyCategories.size||document.activeElement?.matches("input,textarea,select")){await pullPrimaryCalendarState();return}
+ try{
+  const rows=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");
+  if(rows?.length&&rows[0].payload&&rows[0].updated_at!==cloudUpdatedAt){
+   const remote=rows[0].payload;
+   data={...{gc:{},gcKiosks:{},counts:{},orders:[],audit:[],countSaved:{}},...(remote.data||{})};
+   data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
+   const base=await fetch("./products.json",{cache:"no-store"}).then(r=>r.json());
+   products=mergeProducts(base,remote.products);
+   cloudUpdatedAt=rows[0].updated_at;
+   localStorage.setItem("pedidos-ipm",JSON.stringify(data));
+   localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));
+   await pullPrimaryCalendarState();
+   render();
+  }else await pullPrimaryCalendarState();
+ }catch(e){console.warn("Atualização remota adiada:",e)}
+}
+let cloudDirty=false,localChangeVersion=0;const persistLocalState=()=>{localStorage.setItem("pedidos-ipm",JSON.stringify(data));if(products.length)localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));localStorage.setItem("ipm-cloud-pending","1")};async function flushCloudSave(){clearTimeout(cloudSaveTimer);if(!cloudReady)return false;cloudSaving=cloudSaving.catch(()=>{}).then(writeCloudState);await cloudSaving;return true}const save=()=>{persistLocalState();if(!canWriteCloudState())return;cloudDirty=true;localChangeVersion++;if(cloudReady){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>{cloudSaving=cloudSaving.catch(()=>{}).then(writeCloudState).catch(e=>{console.error("IPM 2.0 cloud sync:",e);cloudRetryCount++;toast("Alteração protegida neste aparelho, mas a nuvem ainda não confirmou. Tente novamente.")})},350)}};
 const n=v=>Number(v||0),fmt=v=>n(v).toLocaleString("pt-BR",{maximumFractionDigits:2});
 function standardizeReportHtml(html){let out=String(html||"");if(!/<(?:main|div|article)[^>]*class=["'][^"']*sheet/.test(out)){out=out.replace(/<body([^>]*)>/i,'<body$1><main class="sheet ipm-standard-sheet">').replace(/<\/body>/i,'</main></body>')}if(/<\/head>/i.test(out))out=out.replace(/<\/head>/i,'<style id="ipm-standard-report-style">*{box-sizing:border-box}html{background:#eaf0f5}body{margin:0!important;padding:24px!important;background:#eaf0f5!important;color:#19283e!important;font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.sheet{display:block!important;width:100%!important;max-width:1050px!important;margin:0 auto!important;padding:30px!important;background:#fff!important;border:1px solid #e1e8f0!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(25,40,62,.07)!important;color:#19283e!important}.sheet header,.sheet .brand,.sheet .head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#fff!important;color:#19283e!important;border:0!important;border-bottom:1px solid #dfe7ef!important;border-radius:0!important;padding:0 0 22px!important;margin:0 0 24px!important}.sheet .brand-left,.sheet .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:18px!important;min-width:0}.sheet .brand-mark,.sheet .logo{flex:0 0 64px!important;width:64px!important;height:88px!important;border-radius:22px!important;background:#192d43!important;color:#fff!important;display:grid!important;place-items:center!important;font-size:22px!important;font-weight:900!important}.sheet .eyebrow,.sheet header small:first-child{display:block!important;color:#71839c!important;font-size:11px!important;font-weight:900!important;letter-spacing:2px!important;text-transform:uppercase!important}.sheet h1,.sheet header h1{margin:7px 0 0!important;color:#19283e!important;font-size:32px!important;line-height:1.18!important;font-weight:900!important;letter-spacing:-.8px!important}.sheet h2{margin:24px 0 14px!important;color:#19283e!important;font-size:21px!important;font-weight:850!important}.sheet .period{flex:0 0 auto!important;max-width:230px!important;padding:16px 20px!important;border-radius:18px!important;background:#f0f3f7!important;color:#35465e!important;font-size:17px!important;font-weight:850!important}.sheet .summary,.sheet .metrics,.sheet .sum{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:22px 0!important}.sheet .summary>div,.sheet .metrics>div,.sheet .sum>div,.sheet .metric{min-width:0!important;padding:20px!important;border:1.5px solid #e1e8f0!important;border-radius:19px!important;background:#f4f6f9!important;color:#19283e!important}.sheet .summary small,.sheet .metrics small,.sheet .sum small,.sheet .metric small{display:block!important;color:#71839c!important;font-size:12px!important;font-weight:850!important;letter-spacing:.35px!important;text-transform:uppercase!important}.sheet .summary b,.sheet .metrics b,.sheet .sum b,.sheet .metric b{display:block!important;margin-top:10px!important;color:#19283e!important;font-size:25px!important;line-height:1.2!important;font-weight:900!important}.sheet .insights{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin:18px 0 24px!important}.sheet .insight,.sheet .week,.sheet .sub,.sheet .meta,.sheet .chip{padding:16px 20px!important;border:0!important;border-radius:17px!important;background:#f2f5f8!important;color:#19283e!important}.sheet .insight small{display:block!important;color:#71839c!important;font-size:12px!important}.sheet .insight b{display:block!important;margin-top:7px!important;color:#19283e!important;font-size:19px!important;font-weight:850!important}.sheet .chart,.sheet .table-wrap,.sheet .table-card{margin:14px 0 20px!important;padding:14px!important;border:1.5px solid #e1e8f0!important;border-radius:19px!important;background:#fff!important;overflow:hidden!important}.sheet .chart svg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}.sheet table{width:100%!important;min-width:0!important;border-collapse:collapse!important;background:#fff!important}.sheet thead th,.sheet table th{padding:13px 12px!important;background:#192d43!important;color:#fff!important;border:0!important;text-align:left!important;font-size:10px!important;font-weight:850!important;letter-spacing:.5px!important;text-transform:uppercase!important}.sheet table td{padding:12px!important;border:0!important;border-bottom:1px solid #e7edf3!important;color:#26374d!important;font-size:11px!important;vertical-align:top!important;overflow-wrap:anywhere!important}.sheet tbody tr:nth-child(even){background:#f5f7fa!important}.sheet tbody tr:last-child td{border-bottom:0!important}.sheet .grand,.sheet .total{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:15px!important;margin-top:20px!important;padding:20px 22px!important;border:0!important;border-radius:18px!important;background:#192d43!important;color:#fff!important}.sheet .grand strong,.sheet .total strong{color:#fff!important;font-size:26px!important}.sheet .grand small{color:#d1dbe6!important}.sheet .footer,.sheet .foot,.sheet footer{margin-top:22px!important;padding-top:14px!important;border-top:1px solid #e3eaf1!important;color:#8290a3!important;font-size:10px!important}.sheet .toolbar,.sheet .bar,.sheet button{display:none!important}.sheet a{color:#2459a6!important;overflow-wrap:anywhere!important}.sheet section,.sheet article,.sheet tr{break-inside:avoid-page!important}.sheet .expense-line-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.sheet .expense-line-card{border:1px solid #e1e8f0!important;border-radius:15px!important;padding:14px!important;background:#f5f7fa!important;break-inside:avoid!important}@page{size:A4 portrait;margin:12mm}@media(max-width:700px){body{padding:9px!important}.sheet{padding:17px!important;border-radius:16px!important}.sheet header,.sheet .brand,.sheet .head{gap:10px!important;padding-bottom:16px!important;margin-bottom:18px!important}.sheet .brand-mark,.sheet .logo{flex-basis:48px!important;width:48px!important;height:64px!important;border-radius:15px!important;font-size:17px!important}.sheet .brand-left,.sheet .brand{gap:11px!important}.sheet h1,.sheet header h1{font-size:21px!important}.sheet .eyebrow{font-size:8px!important;letter-spacing:1.1px!important}.sheet .period{max-width:120px!important;padding:10px!important;font-size:12px!important}.sheet .summary,.sheet .metrics,.sheet .sum{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.sheet .summary>div,.sheet .metrics>div,.sheet .sum>div,.sheet .metric{padding:12px!important;border-radius:12px!important}.sheet .summary b,.sheet .metrics b,.sheet .sum b,.sheet .metric b{font-size:17px!important}.sheet .table-wrap,.sheet .table-card{overflow-x:auto!important}.sheet table{min-width:620px!important}.sheet .expense-line-grid{grid-template-columns:1fr!important}}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}.sheet{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}.sheet .toolbar,.sheet .bar,button{display:none!important}.sheet .table-wrap,.sheet .table-card{overflow:visible!important}.sheet table{min-width:0!important}.sheet thead th,.sheet .grand,.sheet .total,.sheet .brand-mark,.sheet .logo,.sheet .period{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.sheet section,.sheet article,.sheet tr{break-inside:avoid-page!important}}</style></head>');else out=out.replace(/<body([^>]*)>/i,'<head><meta charset="utf-8"><style id="ipm-standard-report-style">*{box-sizing:border-box}html{background:#eaf0f5}body{margin:0!important;padding:24px!important;background:#eaf0f5!important;color:#19283e!important;font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.sheet{display:block!important;width:100%!important;max-width:1050px!important;margin:0 auto!important;padding:30px!important;background:#fff!important;border:1px solid #e1e8f0!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(25,40,62,.07)!important;color:#19283e!important}.sheet header,.sheet .brand,.sheet .head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#fff!important;color:#19283e!important;border:0!important;border-bottom:1px solid #dfe7ef!important;border-radius:0!important;padding:0 0 22px!important;margin:0 0 24px!important}.sheet .brand-left,.sheet .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:18px!important;min-width:0}.sheet .brand-mark,.sheet .logo{flex:0 0 64px!important;width:64px!important;height:88px!important;border-radius:22px!important;background:#192d43!important;color:#fff!important;display:grid!important;place-items:center!important;font-size:22px!important;font-weight:900!important}.sheet .eyebrow,.sheet header small:first-child{display:block!important;color:#71839c!important;font-size:11px!important;font-weight:900!important;letter-spacing:2px!important;text-transform:uppercase!important}.sheet h1,.sheet header h1{margin:7px 0 0!important;color:#19283e!important;font-size:32px!important;line-height:1.18!important;font-weight:900!important;letter-spacing:-.8px!important}.sheet h2{margin:24px 0 14px!important;color:#19283e!important;font-size:21px!important;font-weight:850!important}.sheet .period{flex:0 0 auto!important;max-width:230px!important;padding:16px 20px!important;border-radius:18px!important;background:#f0f3f7!important;color:#35465e!important;font-size:17px!important;font-weight:850!important}.sheet .summary,.sheet .metrics,.sheet .sum{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:22px 0!important}.sheet .summary>div,.sheet .metrics>div,.sheet .sum>div,.sheet .metric{min-width:0!important;padding:20px!important;border:1.5px solid #e1e8f0!important;border-radius:19px!important;background:#f4f6f9!important;color:#19283e!important}.sheet .summary small,.sheet .metrics small,.sheet .sum small,.sheet .metric small{display:block!important;color:#71839c!important;font-size:12px!important;font-weight:850!important;letter-spacing:.35px!important;text-transform:uppercase!important}.sheet .summary b,.sheet .metrics b,.sheet .sum b,.sheet .metric b{display:block!important;margin-top:10px!important;color:#19283e!important;font-size:25px!important;line-height:1.2!important;font-weight:900!important}.sheet .insights{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin:18px 0 24px!important}.sheet .insight,.sheet .week,.sheet .sub,.sheet .meta,.sheet .chip{padding:16px 20px!important;border:0!important;border-radius:17px!important;background:#f2f5f8!important;color:#19283e!important}.sheet .insight small{display:block!important;color:#71839c!important;font-size:12px!important}.sheet .insight b{display:block!important;margin-top:7px!important;color:#19283e!important;font-size:19px!important;font-weight:850!important}.sheet .chart,.sheet .table-wrap,.sheet .table-card{margin:14px 0 20px!important;padding:14px!important;border:1.5px solid #e1e8f0!important;border-radius:19px!important;background:#fff!important;overflow:hidden!important}.sheet .chart svg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}.sheet table{width:100%!important;min-width:0!important;border-collapse:collapse!important;background:#fff!important}.sheet thead th,.sheet table th{padding:13px 12px!important;background:#192d43!important;color:#fff!important;border:0!important;text-align:left!important;font-size:10px!important;font-weight:850!important;letter-spacing:.5px!important;text-transform:uppercase!important}.sheet table td{padding:12px!important;border:0!important;border-bottom:1px solid #e7edf3!important;color:#26374d!important;font-size:11px!important;vertical-align:top!important;overflow-wrap:anywhere!important}.sheet tbody tr:nth-child(even){background:#f5f7fa!important}.sheet tbody tr:last-child td{border-bottom:0!important}.sheet .grand,.sheet .total{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:15px!important;margin-top:20px!important;padding:20px 22px!important;border:0!important;border-radius:18px!important;background:#192d43!important;color:#fff!important}.sheet .grand strong,.sheet .total strong{color:#fff!important;font-size:26px!important}.sheet .grand small{color:#d1dbe6!important}.sheet .footer,.sheet .foot,.sheet footer{margin-top:22px!important;padding-top:14px!important;border-top:1px solid #e3eaf1!important;color:#8290a3!important;font-size:10px!important}.sheet .toolbar,.sheet .bar,.sheet button{display:none!important}.sheet a{color:#2459a6!important;overflow-wrap:anywhere!important}.sheet section,.sheet article,.sheet tr{break-inside:avoid-page!important}.sheet .expense-line-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.sheet .expense-line-card{border:1px solid #e1e8f0!important;border-radius:15px!important;padding:14px!important;background:#f5f7fa!important;break-inside:avoid!important}@page{size:A4 portrait;margin:12mm}@media(max-width:700px){body{padding:9px!important}.sheet{padding:17px!important;border-radius:16px!important}.sheet header,.sheet .brand,.sheet .head{gap:10px!important;padding-bottom:16px!important;margin-bottom:18px!important}.sheet .brand-mark,.sheet .logo{flex-basis:48px!important;width:48px!important;height:64px!important;border-radius:15px!important;font-size:17px!important}.sheet .brand-left,.sheet .brand{gap:11px!important}.sheet h1,.sheet header h1{font-size:21px!important}.sheet .eyebrow{font-size:8px!important;letter-spacing:1.1px!important}.sheet .period{max-width:120px!important;padding:10px!important;font-size:12px!important}.sheet .summary,.sheet .metrics,.sheet .sum{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.sheet .summary>div,.sheet .metrics>div,.sheet .sum>div,.sheet .metric{padding:12px!important;border-radius:12px!important}.sheet .summary b,.sheet .metrics b,.sheet .sum b,.sheet .metric b{font-size:17px!important}.sheet .table-wrap,.sheet .table-card{overflow-x:auto!important}.sheet table{min-width:620px!important}.sheet .expense-line-grid{grid-template-columns:1fr!important}}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}.sheet{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}.sheet .toolbar,.sheet .bar,button{display:none!important}.sheet .table-wrap,.sheet .table-card{overflow:visible!important}.sheet table{min-width:0!important}.sheet thead th,.sheet .grand,.sheet .total,.sheet .brand-mark,.sheet .logo,.sheet .period{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.sheet section,.sheet article,.sheet tr{break-inside:avoid-page!important}}</style></head><body$1>');return out.replace(/<\/head>/i,"<style id=\"ipm-premium-pdf-theme\">\n:root{color-scheme:light}\nhtml{background:#edf1f6!important}\nbody{background:#edf1f6!important;color:#17263a!important;font-family:Inter,\"Segoe UI\",Arial,sans-serif!important}\n.sheet{position:relative!important;overflow:hidden!important;border:1px solid #dce4ed!important;border-radius:20px!important;box-shadow:0 16px 42px rgba(18,36,58,.10)!important}\n.sheet:before{content:\"\";display:block;height:7px;margin:-30px -30px 25px;background:linear-gradient(90deg,#b51220 0%,#e12632 62%,#f2bd27 100%)!important}\n.sheet .brand-mark,.sheet .logo{background:linear-gradient(145deg,#a90f1b,#df2633)!important;color:#fff!important;box-shadow:0 8px 18px rgba(185,20,34,.18)!important;position:relative!important}\n.sheet .brand-mark:after,.sheet .logo:after{content:\"\";position:absolute;width:13px;height:13px;right:8px;bottom:8px;border-radius:4px;background:#f4c52c!important}\n.sheet .eyebrow{color:#b51d2a!important;letter-spacing:1.7px!important}\n.sheet h1{letter-spacing:-.7px!important}\n.sheet .period{background:#172d45!important;color:#fff!important;border:1px solid #29445f!important;box-shadow:inset 0 1px rgba(255,255,255,.08)!important}\n.sheet .summary>div,.sheet .metrics>div,.sheet .sum>div,.sheet .metric{background:linear-gradient(145deg,#f8fafc,#eef2f6)!important;border:1px solid #dce4ed!important;box-shadow:0 3px 10px rgba(20,39,61,.035)!important}\n.sheet .summary b,.sheet .metrics b,.sheet .sum b,.sheet .metric b{color:#172d45!important}\n.sheet h2{padding-left:12px!important;border-left:4px solid #d92332!important}\n.sheet .chart,.sheet .table-wrap,.sheet .table-card{border:1px solid #dce4ed!important;box-shadow:0 5px 16px rgba(20,39,61,.04)!important}\n.sheet thead th,.sheet table th{background:linear-gradient(90deg,#172d45,#233f5b)!important;color:#fff!important;border-bottom:3px solid #e3b52c!important}\n.sheet table td{line-height:1.45!important}\n.sheet tbody tr:nth-child(even){background:#f3f6f9!important}\n.sheet .grand,.sheet .total{background:linear-gradient(110deg,#172d45,#25445f)!important;border-left:5px solid #e4b52b!important;box-shadow:0 8px 20px rgba(20,39,61,.10)!important}\n.sheet .footer,.sheet .foot,.sheet footer{color:#74849a!important}\n.sheet .toolbar,.sheet .bar,.sheet button{display:none!important}\n.sheet svg{max-width:100%!important}\n.sheet img{max-width:100%!important;height:auto}\n.sheet .summary,.sheet .metrics,.sheet .sum,.sheet .chart,.sheet .table-card,.sheet .table-wrap,.sheet .grand,.sheet .total{break-inside:avoid-page!important}\n@page{size:A4 portrait;margin:11mm}\n@media print{html,body{background:#fff!important}.sheet{border:0!important;border-radius:0!important;box-shadow:none!important}.sheet:before{margin:-0px 0 20px!important}.sheet .brand-mark,.sheet .logo,.sheet .period,.sheet thead th,.sheet .grand,.sheet .total{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}}\n</style>"+"</head>")}
 async function buildReportPdf(html,filename){
@@ -928,10 +955,51 @@ function wirePrimaryCalendar(){
  const refresh=()=>{primaryCalendarMonth=Number(month?.value??primaryCalendarMonth);primaryCalendarYear=Number(year?.value??primaryCalendarYear);render()};
  month?.addEventListener("change",refresh);year?.addEventListener("change",refresh);
  $("#primary-calendar-print")?.addEventListener("click",printPrimaryCalendar);
- document.querySelectorAll("[data-primary-add]").forEach(button=>button.addEventListener("click",()=>{if(isSupervisor()&&!isTrainer()){toast("Seu perfil permite apenas consultar o calendário.");return}primaryCalendarEditingId=null;form.reset();form.querySelector("h3").textContent="Adicionar produto ao calendário";form.querySelector('button[type="submit"]').textContent="Salvar produto";form.hidden=false;$("#primary-calendar-date").value=button.dataset.primaryAdd;form.scrollIntoView({behavior:"smooth",block:"start"});form.querySelector('[name="product"]').focus()}));
+ document.querySelectorAll("[data-primary-add]").forEach(button=>button.addEventListener("click",()=>{
+  if(isSupervisor()&&!isTrainer()){toast("Seu perfil permite apenas consultar o calendário.");return}
+  primaryCalendarEditingId=null;form.reset();form.querySelector("h3").textContent="Adicionar produto ao calendário";form.querySelector('button[type="submit"]').textContent="Salvar produto";form.hidden=false;$("#primary-calendar-date").value=button.dataset.primaryAdd;form.scrollIntoView({behavior:"smooth",block:"start"});form.querySelector('[name="product"]').focus();
+ }));
  $("#primary-calendar-cancel")?.addEventListener("click",()=>{form.hidden=true;primaryCalendarEditingId=null});
- form?.addEventListener("submit",e=>{e.preventDefault();if(isSupervisor()&&!isTrainer())return;const f=new FormData(form),product=String(f.get("product")||"").trim(),date=String(f.get("date")||""),giro=String(f.get("giro")||"").trim();if(!product||!date||giro==="")return;data.primaryCalendar??=[];if(primaryCalendarEditingId){const item=data.primaryCalendar.find(x=>x.id===primaryCalendarEditingId);if(item)Object.assign(item,{date,product,giro,updatedAt:new Date().toISOString()});audit("Data primária editada",product+" · Giro "+giro+" · "+date)}else{data.primaryCalendar.push({id:"primary-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),date,product,giro,createdAt:new Date().toISOString()});audit("Data primária cadastrada",product+" · Giro "+giro+" · "+date)}primaryCalendarEditingId=null;save();toast("Calendário salvo neste aparelho; confirmando na nuvem...");flushCloudSave().then(ok=>{if(ok)toast("Calendário salvo e sincronizado.");else toast("Calendário salvo neste aparelho; sincronização será retomada quando a conexão estiver disponível.")}).catch(error=>{console.error("Falha ao sincronizar calendário:",error);toast("Calendário salvo neste aparelho, mas a nuvem não confirmou. Tente novamente.")});render()});document.querySelectorAll("[data-primary-edit]").forEach(button=>button.addEventListener("click",()=>{if(isSupervisor()&&!isTrainer())return;const item=data.primaryCalendar?.find(x=>x.id===button.dataset.primaryEdit);if(!item)return;primaryCalendarEditingId=item.id;form.hidden=false;form.querySelector("h3").textContent="Editar produto";form.querySelector('button[type="submit"]').textContent="Salvar alterações";$("#primary-calendar-date").value=item.date;form.querySelector('[name="product"]').value=item.product;form.querySelector('[name="giro"]').value=item.giro??"";form.scrollIntoView({behavior:"smooth",block:"start"})}));
- document.querySelectorAll("[data-primary-delete]").forEach(button=>button.addEventListener("click",()=>{if(isSupervisor()&&!isTrainer())return;const item=data.primaryCalendar?.find(x=>x.id===button.dataset.primaryDelete);if(!item||!confirm("Excluir "+item.product+" deste calendário?"))return;data.primaryCalendar=data.primaryCalendar.filter(x=>x.id!==item.id);audit("Data primária excluída",item.product+" · "+item.date);save();render()}));
+ form?.addEventListener("submit",async e=>{
+  e.preventDefault();if(isSupervisor()&&!isTrainer())return;
+  const f=new FormData(form),product=String(f.get("product")||"").trim(),date=String(f.get("date")||""),giro=String(f.get("giro")||"").trim();
+  if(!product||!date||giro==="")return;
+  const editing=!!primaryCalendarEditingId,existing=editing?data.primaryCalendar?.find(x=>x.id===primaryCalendarEditingId):null;
+  const item=existing?{...existing,date,product,giro,updatedAt:new Date().toISOString()}:{id:"primary-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),date,product,giro,createdAt:new Date().toISOString()};
+  const submit=form.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.textContent="Sincronizando..."}
+  try{
+   const saved=await savePrimaryCalendarItemCloud(item);
+   data.primaryCalendar??=[];
+   data.primaryCalendar=data.primaryCalendar.filter(x=>x.id!==saved.id);
+   data.primaryCalendar.push(saved);
+   data.primaryCalendar.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+   audit(editing?"Data primária editada":"Data primária cadastrada",product+" · Giro "+giro+" · "+date);
+   persistPrimaryCalendarLocal();
+   primaryCalendarEditingId=null;form.hidden=true;
+   toast("Data primária salva e sincronizada na nuvem.");
+   render();
+  }catch(error){
+   console.error("Falha ao sincronizar data primária:",error);
+   toast("Não foi possível salvar a data primária na nuvem. Tente novamente.");
+  }finally{if(submit){submit.disabled=false;submit.textContent=editing?"Salvar alterações":"Salvar produto"}}
+ });
+ document.querySelectorAll("[data-primary-edit]").forEach(button=>button.addEventListener("click",()=>{
+  if(isSupervisor()&&!isTrainer())return;
+  const item=data.primaryCalendar?.find(x=>x.id===button.dataset.primaryEdit);if(!item)return;
+  primaryCalendarEditingId=item.id;form.hidden=false;form.querySelector("h3").textContent="Editar produto";form.querySelector('button[type="submit"]').textContent="Salvar alterações";$("#primary-calendar-date").value=item.date;form.querySelector('[name="product"]').value=item.product;form.querySelector('[name="giro"]').value=item.giro??"";form.scrollIntoView({behavior:"smooth",block:"start"});
+ }));
+ document.querySelectorAll("[data-primary-delete]").forEach(button=>button.addEventListener("click",async()=>{
+  if(isSupervisor()&&!isTrainer())return;
+  const item=data.primaryCalendar?.find(x=>x.id===button.dataset.primaryDelete);if(!item||!confirm("Excluir "+item.product+" deste calendário?"))return;
+  try{
+   await deletePrimaryCalendarItemCloud(item.id);
+   data.primaryCalendar=data.primaryCalendar.filter(x=>x.id!==item.id);
+   audit("Data primária excluída",item.product+" · "+item.date);
+   persistPrimaryCalendarLocal();
+   toast("Data primária excluída da nuvem.");
+   render();
+  }catch(error){console.error("Falha ao excluir data primária:",error);toast("Não foi possível excluir a data primária da nuvem. Tente novamente.")}
+ }));
 }
 
 
@@ -1477,7 +1545,8 @@ function mergeProducts(base,saved){if(!Array.isArray(base)||base.length===0)retu
 async function startApp(){
  const readLocal=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(error){console.warn("Dados locais inválidos em "+key,error);return fallback}};
  const defaults={gc:{},gcKiosks:{},counts:{},orders:[],orderHistory:[],audit:[],countSaved:{},deletedProductIds:[]};
- const hadPendingLocal=localStorage.getItem("ipm-cloud-pending")==="1";
+ const canWrite=canWriteCloudState();
+ const hadPendingLocal=canWrite&&localStorage.getItem("ipm-cloud-pending")==="1";
  data={...defaults,...(readLocal("pedidos-ipm",defaults)||{})};
  data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
  data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
@@ -1493,47 +1562,54 @@ async function startApp(){
   if(!Array.isArray(base))throw new Error("O arquivo products.json não retornou uma lista válida.");
   products=mergeProducts(base,products);
   render();
-  try{
-   const rows=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");
-   if(rows&&rows.length&&rows[0].payload){
-    const remote=rows[0].payload;
-    const preserveLocal=hadPendingLocal||localStorage.getItem("ipm-cloud-pending")==="1";
-    if(!preserveLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
-     else{
-      const remoteData=remote.data&&typeof remote.data==="object"?remote.data:{};
-      const remoteWater=remoteData.adminWaterLight&&typeof remoteData.adminWaterLight==="object"?remoteData.adminWaterLight:{};
-      const localWater=data.adminWaterLight&&typeof data.adminWaterLight==="object"?data.adminWaterLight:{};
-      const mergedWater={};
-      for(const meter of ["agua","luz"]){
-       const cloudEntries=remoteWater[meter]&&typeof remoteWater[meter]==="object"?remoteWater[meter]:{};
-       const deviceEntries=localWater[meter]&&typeof localWater[meter]==="object"?localWater[meter]:{};
-       mergedWater[meter]={...cloudEntries,...deviceEntries};
-      }
-      data.adminWaterLight=mergedWater;
-      data.adminWaterLightTariffs={...(remoteData.adminWaterLightTariffs||{}),...(data.adminWaterLightTariffs||{})};
-     }
-    data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
-    data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
-    ensureInitialEquipmentList();
-    products=mergeProducts(base,preserveLocal?products:remote.products);
-    cloudUpdatedAt=rows[0].updated_at;
-   }else{
-    cloudReady=true;
-    await writeCloudState();
+  const rows=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");
+  if(rows&&rows.length&&rows[0].payload){
+   const remote=rows[0].payload;
+   const preserveLocal=canWrite&&(hadPendingLocal||localStorage.getItem("ipm-cloud-pending")==="1");
+   if(!preserveLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
+   else{
+    const remoteData=remote.data&&typeof remote.data==="object"?remote.data:{};
+    const remoteWater=remoteData.adminWaterLight&&typeof remoteData.adminWaterLight==="object"?remoteData.adminWaterLight:{};
+    const localWater=data.adminWaterLight&&typeof data.adminWaterLight==="object"?data.adminWaterLight:{};
+    const mergedWater={};
+    for(const meter of ["agua","luz"]){
+     const cloudEntries=remoteWater[meter]&&typeof remoteWater[meter]==="object"?remoteWater[meter]:{};
+     const deviceEntries=localWater[meter]&&typeof localWater[meter]==="object"?localWater[meter]:{};
+     mergedWater[meter]={...cloudEntries,...deviceEntries};
+    }
+    data.adminWaterLight=mergedWater;
+    data.adminWaterLightTariffs={...(remoteData.adminWaterLightTariffs||{}),...(data.adminWaterLightTariffs||{})};
    }
+   data.deletedProductIds=[...new Set([...(data.deletedProductIds||[]),...retiredBreadIds])];
+   data.audit??=[];data.orders??=[];data.gc??={};data.gcKiosks??={};data.counts??={};data.countSaved??={};
+   ensureInitialEquipmentList();
+   products=mergeProducts(base,preserveLocal?products:remote.products);
+   cloudUpdatedAt=rows[0].updated_at;
    localStorage.setItem("pedidos-ipm",JSON.stringify(data));
    localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));
-   cloudReady=true;if(preserveLocal){cloudDirty=true;localChangeVersion++;try{await writeCloudState()}catch(syncError){console.warn("Alterações locais ainda aguardam sincronização:",syncError)}}else{try{await writeCloudState()}catch(syncError){console.warn("Catálogo atualizado localmente; sincronização remota pendente:",syncError)}}render();window.dispatchEvent(new CustomEvent("ipm:cloud-ready"));
-  }catch(syncError){
-   console.error("Falha ao sincronizar IPM 2.0:",syncError);
-   cloudReady=false;render();
-   toast("Dados locais exibidos; falha ao conectar à nuvem.");
+   cloudReady=true;
+   await loadPrimaryCalendarFromCloud();
+   if(preserveLocal){
+    cloudDirty=true;localChangeVersion++;
+    await writeCloudState();
+   }else if(!canWrite){
+    localStorage.removeItem("ipm-cloud-pending");
+   }
+  }else{
+   if(!canWrite)throw new Error("Ainda não existe um registro principal na nuvem para este perfil consultar.");
+   cloudReady=true;
+   await writeCloudState();
+   await loadPrimaryCalendarFromCloud();
   }
- }catch(error){
-  console.error("Falha ao carregar catálogo do IPM 2.0:",error);
-  cloudReady=false;
+  localStorage.setItem("pedidos-ipm",JSON.stringify(data));
+  localStorage.setItem("pedidos-ipm-products",JSON.stringify(products));
+  cloudReady=true;
   render();
-  toast("Não foi possível carregar o catálogo. Confira a conexão e tente novamente.");
+  window.dispatchEvent(new CustomEvent("ipm:cloud-ready"));
+ }catch(syncError){
+  console.error("Falha ao sincronizar IPM 2.0:",syncError);
+  cloudReady=false;render();
+  toast("Dados locais exibidos; falha ao conectar à nuvem.");
  }
 }
 function openMenu(){menuOpen=true;$("#app-sidebar").classList.add("is-open");$("#mobile-backdrop").hidden=false;document.body.classList.add("menu-open");$("#menu-toggle").setAttribute("aria-expanded","true");$("#menu-toggle").setAttribute("aria-label","Fechar menu");}
@@ -1550,7 +1626,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.223";
+const APP_VERSION="2.0.224";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
