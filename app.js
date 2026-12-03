@@ -226,25 +226,81 @@ function historyPage(){
  const pending=rows.filter(x=>x.syncStatus!=="synced").length;
  const counts={aberta:0,em_analise:0,corrigida:0,validada:0};rows.forEach(x=>counts[x.status||"aberta"]=(counts[x.status||"aberta"]||0)+1);
  const statusLabel={aberta:"Aberta",em_analise:"Em análise",corrigida:"Corrigida",validada:"Validada"};
- const cards=rows.map(item=>{
+ const records=rows.map(item=>{
   const id=ipmAuditEscape(item.id||"");
-  const sync=item.syncStatus==="synced"?'<span class="audit-sync audit-ok">↑ Sincronizado na nuvem</span>':item.syncStatus==="sending"?'<span class="audit-sync audit-sending">● Enviando</span>':item.syncStatus==="error"?'<span class="audit-sync audit-error">× Falha no envio</span>':'<span class="audit-sync audit-pending">× Aguardando sincronização</span>';
+  const sync=item.syncStatus==="synced"?'<span class="audit-v2-sync is-ok">↑ Na nuvem</span>':item.syncStatus==="sending"?'<span class="audit-v2-sync is-sending">● Enviando</span>':item.syncStatus==="error"?'<span class="audit-v2-sync is-error">× Falha no envio</span>':'<span class="audit-v2-sync is-pending">× Pendente</span>';
   const status=item.status||"aberta";
-  return '<article class="card audit-record" data-audit-card="'+id+'" style="padding:18px;margin:12px 0;border:1px solid #dce4ec;border-radius:14px;background:#fff">'+
-   '<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><div><strong>'+ipmAuditEscape(item.action||"Ocorrência")+'</strong><div style="color:#64748b;font-size:12px;margin-top:5px">'+ipmAuditEscape(item.id||"Sem ID")+' · '+ipmAuditEscape(item.responsible||"Responsável não identificado")+' · '+ipmAuditEscape(item.role||"")+'</div></div>'+sync+'</div>'+
-   '<p style="margin:12px 0;color:#334155">'+ipmAuditEscape(item.detail||"Sem descrição")+'</p>'+
-   '<div style="font-size:12px;color:#64748b;margin-bottom:12px">'+ipmAuditEscape(item.date?new Date(item.date).toLocaleString("pt-BR"):"Data não informada")+'</div>'+
-   '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="font-size:12px;font-weight:700">Status</label><select data-audit-status="'+id+'" class="input" style="max-width:180px"><option value="aberta" '+(status==="aberta"?"selected":"")+'>Aberta</option><option value="em_analise" '+(status==="em_analise"?"selected":"")+'>Em análise</option><option value="corrigida" '+(status==="corrigida"?"selected":"")+'>Corrigida</option><option value="validada" '+(status==="validada"?"selected":"")+'>Validada</option></select><button class="btn secondary" data-audit-correction="'+id+'">Registrar correção/teste</button><button class="btn secondary" data-audit-evidence="'+id+'">Adicionar evidência</button></div>'+
-   (item.correction?'<p style="font-size:13px;margin:10px 0 0"><b>Correção:</b> '+ipmAuditEscape(item.correction)+'</p>':"")+
-   (item.testResult?'<p style="font-size:13px;margin:6px 0 0"><b>Teste/validação:</b> '+ipmAuditEscape(item.testResult)+'</p>':"")+
-   ((item.evidence||[]).length?'<p style="font-size:13px;margin:6px 0 0"><b>Evidências:</b> '+item.evidence.map(ipmAuditEscape).join(" · ")+'</p>':"")+
-   '</article>';
+  const statusClass="status-"+status;
+  const date=item.date?new Date(item.date).toLocaleString("pt-BR"):"Data não informada";
+  const evidence=(item.evidence||[]).length?item.evidence.map(ipmAuditEscape).join(" · "):"Nenhuma evidência adicionada";
+  const extra=(item.correction||item.testResult||(item.evidence||[]).length)?'<details class="audit-v2-details"><summary>Ver correção, teste e evidências</summary>'+(item.correction?'<p><b>Correção:</b> '+ipmAuditEscape(item.correction)+'</p>':'')+(item.testResult?'<p><b>Teste/validação:</b> '+ipmAuditEscape(item.testResult)+'</p>':'')+'<p><b>Evidências:</b> '+evidence+'</p></details>':'';
+  return '<article class="audit-v2-row" data-audit-card="'+id+'">'+
+   '<span class="audit-v2-indicator '+statusClass+'"></span>'+
+   '<div class="audit-v2-content">'+
+    '<div class="audit-v2-titleline"><strong>'+ipmAuditEscape(item.action||"Ocorrência")+'</strong>'+sync+'</div>'+
+    '<div class="audit-v2-meta"><span>'+ipmAuditEscape(date)+'</span><i>·</i><span>'+ipmAuditEscape(item.responsible||"Responsável não identificado")+'</span>'+(item.role?'<i>·</i><span>'+ipmAuditEscape(item.role)+'</span>':'')+'</div>'+
+    (item.detail?'<p class="audit-v2-description">'+ipmAuditEscape(item.detail)+'</p>':'')+
+    extra+
+    '<div class="audit-v2-controls"><label class="audit-v2-status-label">Status <select data-audit-status="'+id+'" class="input audit-v2-select"><option value="aberta" '+(status==="aberta"?"selected":"")+'>Aberta</option><option value="em_analise" '+(status==="em_analise"?"selected":"")+'>Em análise</option><option value="corrigida" '+(status==="corrigida"?"selected":"")+'>Corrigida</option><option value="validada" '+(status==="validada"?"selected":"")+'>Validada</option></select></label>'+
+    '<button class="btn secondary audit-v2-action" data-audit-correction="'+id+'">＋ Correção/teste</button><button class="btn secondary audit-v2-action" data-audit-evidence="'+id+'">＋ Evidência</button>'+
+    '<span class="audit-v2-id">ID: '+ipmAuditEscape(item.id||"não disponível")+'</span></div>'+
+   '</div></article>';
  }).join("");
- return '<section class="page-intro"><div><h2>Log de ocorrência</h2><p>Auditoria de inclusões, alterações e exclusões do IPM 2.0. Os registros são preservados e não podem ser apagados.</p></div></section>'+
- '<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0">'+
- '<div class="card" style="padding:14px"><b>'+rows.length+'</b><small style="display:block">Registros</small></div><div class="card" style="padding:14px"><b>'+counts.aberta+'</b><small style="display:block">Abertas</small></div><div class="card" style="padding:14px"><b>'+counts.em_analise+'</b><small style="display:block">Em análise</small></div><div class="card" style="padding:14px"><b>'+counts.corrigida+'</b><small style="display:block">Corrigidas</small></div><div class="card" style="padding:14px"><b>'+counts.validada+'</b><small style="display:block">Validadas</small></div><div class="card" style="padding:14px"><b>'+pending+'</b><small style="display:block">Aguardando nuvem</small></div></div>'+
- '<div class="card" style="padding:16px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input class="input" id="audit-search" placeholder="Buscar por ocorrência, responsável ou descrição" style="flex:1;min-width:220px"><button class="btn primary" id="audit-retry">Tentar sincronizar pendentes</button></div><p style="font-size:12px;color:#64748b;margin:10px 0 0">↑ verde = confirmado na nuvem · ● = enviando · × = pendente ou falha. Uma ocorrência só fica validada após registrar o teste.</p></div>'+
- (cards||'<div class="card" style="padding:24px;text-align:center;margin-top:14px"><h3>Nenhuma ocorrência registrada</h3><p>As próximas inclusões, alterações e exclusões aparecerão automaticamente aqui.</p></div>');
+ const style='<style>'+
+ '.audit-v2{--av-ink:#14283d;--av-muted:#718096;--av-line:#e3eaf1;--av-accent:#1b91a5;color:var(--av-ink)}'+
+ '.audit-v2 .audit-v2-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 18px}'+
+ '.audit-v2 .audit-v2-eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:#2696a8;text-transform:uppercase}'+
+ '.audit-v2 .audit-v2-heading h2{font-size:24px;margin:4px 0 3px;color:#132b43}'+
+ '.audit-v2 .audit-v2-heading p{font-size:13px;color:var(--av-muted);margin:0}'+
+ '.audit-v2 .audit-v2-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}'+
+ '.audit-v2 .audit-v2-stat{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--av-line);border-radius:9px;background:rgba(255,255,255,.72);font-size:12px;color:#5d6e80}'+
+ '.audit-v2 .audit-v2-stat b{font-size:15px;color:#19334b;font-variant-numeric:tabular-nums}'+
+ '.audit-v2 .audit-v2-stat .stat-dot{width:6px;height:6px;border-radius:50%;background:#8ba0b3}'+
+ '.audit-v2 .audit-v2-stat.stat-open .stat-dot{background:#d69b36}.audit-v2 .audit-v2-stat.stat-review .stat-dot{background:#438bc3}.audit-v2 .audit-v2-stat.stat-done .stat-dot{background:#249b78}.audit-v2 .audit-v2-stat.stat-pending .stat-dot{background:#c87942}'+
+ '.audit-v2 .audit-v2-toolbar{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--av-line);border-radius:12px;background:linear-gradient(120deg,#fff,#f7fbfd);margin-bottom:12px}'+
+ '.audit-v2 .audit-v2-search{flex:1;min-width:180px;height:40px;border:1px solid #dce5ed;border-radius:8px;padding:0 12px;background:#fff;color:#1c3349;font:inherit;font-size:13px;outline:none}'+
+ '.audit-v2 .audit-v2-search:focus{border-color:#4b9cac;box-shadow:0 0 0 3px rgba(48,151,168,.12)}'+
+ '.audit-v2 .audit-v2-retry{height:40px;padding:0 14px;white-space:nowrap;font-size:12px;border-radius:8px}'+
+ '.audit-v2 .audit-v2-legend{display:flex;flex-wrap:wrap;gap:12px;padding:0 4px 12px;color:#8290a0;font-size:11px}'+
+ '.audit-v2 .audit-v2-legend b{font-weight:700;color:#536a7e}'+
+ '.audit-v2 .audit-v2-list{border-top:1px solid var(--av-line)}'+
+ '.audit-v2 .audit-v2-row{display:flex;gap:12px;padding:13px 8px;border-bottom:1px solid var(--av-line);background:transparent;transition:background .18s ease}'+
+ '.audit-v2 .audit-v2-row:hover{background:rgba(255,255,255,.72)}'+
+ '.audit-v2 .audit-v2-indicator{flex:0 0 7px;width:7px;height:7px;border-radius:50%;margin-top:7px;background:#d69b36;box-shadow:0 0 0 3px rgba(214,155,54,.12)}'+
+ '.audit-v2 .audit-v2-indicator.status-em_analise{background:#438bc3;box-shadow:0 0 0 3px rgba(67,139,195,.12)}'+
+ '.audit-v2 .audit-v2-indicator.status-corrigida{background:#249b78;box-shadow:0 0 0 3px rgba(36,155,120,.12)}'+
+ '.audit-v2 .audit-v2-indicator.status-validada{background:#159b79;box-shadow:0 0 0 3px rgba(21,155,121,.14)}'+
+ '.audit-v2 .audit-v2-content{flex:1;min-width:0}'+
+ '.audit-v2 .audit-v2-titleline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}'+
+ '.audit-v2 .audit-v2-titleline strong{font-size:13px;font-weight:750;color:#19334b}'+
+ '.audit-v2 .audit-v2-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:4px;font-size:11px;color:#8492a1}'+
+ '.audit-v2 .audit-v2-meta i{font-style:normal;color:#b4c0ca}'+
+ '.audit-v2 .audit-v2-description{margin:7px 0 0;font-size:12px;line-height:1.5;color:#52677b;overflow-wrap:anywhere}'+
+ '.audit-v2 .audit-v2-sync{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:750;white-space:nowrap}'+
+ '.audit-v2 .audit-v2-sync.is-ok{background:#e8f6ef;color:#23845d}.audit-v2 .audit-v2-sync.is-sending{background:#eaf3fb;color:#3479ad}.audit-v2 .audit-v2-sync.is-error{background:#fff0ed;color:#c45c4d}.audit-v2 .audit-v2-sync.is-pending{background:#fff5e8;color:#b7772e}'+
+ '.audit-v2 .audit-v2-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}'+
+ '.audit-v2 .audit-v2-status-label{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:750;color:#748497}'+
+ '.audit-v2 .audit-v2-select{height:30px;min-width:118px;padding:0 25px 0 9px;border:1px solid #dce5ed;border-radius:7px;background:#fff;font-size:11px;color:#29445c}'+
+ '.audit-v2 .audit-v2-action{height:30px;padding:0 10px;border:1px solid #dce5ed;border-radius:7px;background:#f8fafc;color:#536b80;font-size:10px;font-weight:700}'+
+ '.audit-v2 .audit-v2-action:hover{border-color:#9cc8d0;background:#f0f9fa;color:#176e7c}'+
+ '.audit-v2 .audit-v2-id{margin-left:auto;font-size:10px;color:#a0acb8;overflow-wrap:anywhere}'+
+ '.audit-v2 .audit-v2-details{margin-top:8px;font-size:11px;color:#607386}.audit-v2 .audit-v2-details summary{cursor:pointer;color:#368697;font-weight:700;outline:none}.audit-v2 .audit-v2-details p{margin:6px 0 0;line-height:1.45}'+
+ '.audit-v2 .audit-v2-empty{padding:28px 12px;text-align:center;color:#718096;font-size:13px;border-bottom:1px solid var(--av-line)}'+
+ '@media(max-width:700px){.audit-v2 .audit-v2-heading{align-items:flex-start;flex-direction:column}.audit-v2 .audit-v2-toolbar{align-items:stretch;flex-direction:column}.audit-v2 .audit-v2-retry{width:100%}.audit-v2 .audit-v2-id{width:100%;margin-left:0}.audit-v2 .audit-v2-row{padding:12px 3px}}'+
+ '</style>';
+ return style+'<section class="audit-v2">'+
+ '<header class="audit-v2-heading"><div><span class="audit-v2-eyebrow">IPM INTELLIGENCE · AUDITORIA</span><h2>Log de ocorrência</h2><p>Histórico operacional com rastreabilidade e sincronização.</p></div></header>'+
+ '<div class="audit-v2-stats">'+
+ '<span class="audit-v2-stat"><b>'+rows.length+'</b> Registros</span>'+
+ '<span class="audit-v2-stat stat-open"><span class="stat-dot"></span><b>'+counts.aberta+'</b> Abertas</span>'+
+ '<span class="audit-v2-stat stat-review"><span class="stat-dot"></span><b>'+counts.em_analise+'</b> Em análise</span>'+
+ '<span class="audit-v2-stat stat-done"><span class="stat-dot"></span><b>'+(counts.corrigida+counts.validada)+'</b> Concluídas</span>'+
+ '<span class="audit-v2-stat stat-pending"><span class="stat-dot"></span><b>'+pending+'</b> Pendentes na nuvem</span>'+
+ '</div>'+
+ '<div class="audit-v2-toolbar"><input class="audit-v2-search" id="audit-search" placeholder="Buscar ocorrência, responsável ou descrição"><button class="btn primary audit-v2-retry" id="audit-retry">↻ Sincronizar pendentes</button></div>'+
+ '<div class="audit-v2-legend"><span><b>Verde</b> sincronizado</span><span><b>Azul</b> enviando</span><span><b>Âmbar</b> pendente</span><span><b>Vermelho</b> falha no envio</span></div>'+
+ '<div class="audit-v2-list">'+(records||'<div class="audit-v2-empty">Nenhuma ocorrência registrada. Os próximos eventos aparecerão aqui.</div>')+'</div>'+
+ '</section>';
 }
 function wireHistory(){
  const root=$("#content");if(!root)return;
@@ -1633,7 +1689,7 @@ window.addEventListener("focus",pullCloudState);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloudState()});
 setInterval(pullCloudState,20000);
 if(window.IPM_AUTH?.session?.access_token) startApp();
-const APP_VERSION="2.0.229";
+const APP_VERSION="2.0.230";
 function syncVisibleAppVersion(){const badge=$("#app-version-badge");if(badge){const value=badge.querySelector("strong");if(value)value.textContent=APP_VERSION;badge.setAttribute("aria-label","Versão do aplicativo "+APP_VERSION);}}
 syncVisibleAppVersion();
 let appSwRegistration=null;
