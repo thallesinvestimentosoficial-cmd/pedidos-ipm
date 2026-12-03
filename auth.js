@@ -150,22 +150,7 @@
     localStorage.setItem(STORAGE_KEY,JSON.stringify(session));
     continueAfterLogin(profile);
   }
-  const biometricButton=$("#biometric-login");
-  const biometricToggle=$("#enable-biometric");
-  const usernameField=$("#login-username");
-  function refreshBiometricButton(){
-    const username=usernameField.value.trim().toLowerCase();
-    biometricButton.hidden=!(passkeyAvailable()&&username);
-  }
-  usernameField.addEventListener("input",refreshBiometricButton);
-  usernameField.addEventListener("change",refreshBiometricButton);
-  biometricButton.addEventListener("click",async()=>{
-    biometricButton.disabled=true;biometricButton.textContent="Aguardando biometria...";
-    $("#login-error").textContent="";
-    try{await biometricLogin()}catch(error){$("#login-error").textContent=error.message||"Não foi possível entrar com biometria."}
-    finally{biometricButton.disabled=false;biometricButton.textContent="◉ Entrar com biometria"}
-  });
-  async function authenticate(username, password, enableBiometric) {
+  async function authenticate(username, password) {
     const r = await fetch(SUPABASE_URL + "/functions/v1/username-login", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
@@ -175,21 +160,8 @@
     if (!r.ok || !result.session?.access_token) throw new Error(result.error || "Usuário ou senha inválidos.");
     session = result.session;
     const profile = await loadProfile(session.access_token);
-    if (enableBiometric) {
-      try {
-        await enrollPasskey();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-        localStorage.setItem("pedidos-ipm-biometric-enabled", "1");
-      } catch (error) {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem("pedidos-ipm-biometric-enabled");
-        biometricToggle.checked = false;
-        throw new Error("Login validado, mas não foi possível ativar a biometria: " + (error.message || "tente novamente."));
-      }
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem("pedidos-ipm-biometric-enabled");
-    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    localStorage.removeItem("pedidos-ipm-biometric-enabled");
     continueAfterLogin(profile);
   }
   async function restore() {
@@ -216,7 +188,7 @@
     window.IPM_STARTUP?.loading("Autenticando acesso...");
     $("#login-error").textContent = "";
     try {
-      await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value, biometricToggle.checked);
+      await authenticate($("#login-username").value.trim().toLowerCase(), $("#login-password").value);
     } catch (e) {
       showLogin(e.message || "Não foi possível entrar.");
     } finally {
@@ -232,6 +204,5 @@
     showLogin();
     $("#login-password").value = "";
   });
-  refreshBiometricButton();
   restore();
 })();
