@@ -33,6 +33,7 @@ async function writeCloudState(){
   const path="app_state?id=eq.restaurante-ipm&updated_at=eq."+encodeURIComponent(cloudUpdatedAt);
   const rows=await cloudRequest(path,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({payload,updated_by:uid,updated_at:stamp})});
   if(!Array.isArray(rows)||rows.length===0){
+   let latestRemote=null;try{const latest=await cloudRequest("app_state?select=payload,updated_at&id=eq.restaurante-ipm");latestRemote=latest?.[0]||null;if(latestRemote)localStorage.setItem("ipm-cloud-conflict-remote",JSON.stringify({savedAt:new Date().toISOString(),payload:latestRemote.payload,updatedAt:latestRemote.updated_at}));}catch(readError){console.warn("Não foi possível guardar a cópia remota do conflito:",readError)}
    preserveCloudConflictSnapshot("A versão na nuvem mudou antes de a gravação ser concluída.");
    throw new Error("CONFLITO DE SINCRONIZAÇÃO: a nuvem recebeu uma alteração mais recente. Os dados deste aparelho foram preservados e não foram enviados por cima dela.");
   }
@@ -1616,7 +1617,7 @@ async function startApp(){
    const remote=rows[0].payload;
    const preserveLocal=canWrite&&(hadPendingLocal||localStorage.getItem("ipm-cloud-pending")==="1");
    const pendingConflict=preserveLocal&&(hadConflictLocal||!localCloudBase||localCloudBase!==rows[0].updated_at);
-   if(pendingConflict)preserveCloudConflictSnapshot("Existiam alterações locais pendentes sem confirmação de que foram feitas sobre a versão atual da nuvem.");
+   if(pendingConflict){localStorage.setItem("ipm-cloud-conflict-remote",JSON.stringify({savedAt:new Date().toISOString(),payload:remote,updatedAt:rows[0].updated_at}));preserveCloudConflictSnapshot("Existiam alterações locais pendentes sem confirmação de que foram feitas sobre a versão atual da nuvem.");}
    if(!preserveLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
    else{
     const remoteData=remote.data&&typeof remote.data==="object"?remote.data:{};
