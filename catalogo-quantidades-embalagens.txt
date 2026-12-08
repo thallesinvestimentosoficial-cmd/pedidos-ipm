@@ -1,0 +1,163 @@
+GESTÃO INTELIGENTE - CATÁLOGO DE PRODUTOS E CONTEÚDO DAS EMBALAGENS
+Fonte: products.json do repositório Pedidos IPM
+Critério: somente produtos com packageSize maior que zero. Nenhuma quantidade foi calculada ou inventada.
+Total de produtos no catálogo consultado: 188
+Produtos com conteúdo de embalagem positivo cadastrado: 137
+Produtos sem conteúdo positivo cadastrado: 51
+
+=== COCA-COLA ===
+AGUA S/ GAS 500 ML | MTC: 20,84 | Unidade: UN | Conteúdo da embalagem: 12
+MIX COCA COLA ZERO | MTC: 6,45 | Unidade: LT | Conteúdo da embalagem: 10
+
+=== CONGELADOS ===
+BACON 3,00MM RESF. BRF | MTC: 12,3 | Unidade: KG | Conteúdo da embalagem: 15
+CARNE MCCHICKEN | MTC: 124,41 | Unidade: UN | Conteúdo da embalagem: 144
+CARNE MCNUGGETS BRF | MTC: 956,15 | Unidade: UN | Conteúdo da embalagem: 846
+CARNE VALUE CHICKEN 224UN | MTC: 101,59 | Unidade: UN | Conteúdo da embalagem: 224
+CHICKEN CRISPY 10,12KG | MTC: 42,39 | Unidade: UN | Conteúdo da embalagem: 65
+TORTA BANANA CX-9 KG | MTC: 39,38 | Unidade: UN | Conteúdo da embalagem: 112
+
+=== OUTROS - 1º CARRINHO ===
+AMENDOIM 12 PCTS C/ 1,050KG | MTC: 0,69 | Unidade: KG | Conteúdo da embalagem: 12,6
+ARROZ TIPO 1 PAT | MTC: 2,38 | Unidade: KG | Conteúdo da embalagem: 10
+AZEITE SACHET PAT 180X 6ML | MTC: 5,1 | Unidade: CX | Conteúdo da embalagem: 180
+BATATA COM TEMPERO 14X500G PAT | MTC: 0,12 | Unidade: KG | Conteúdo da embalagem: 7
+BATATA DOCE CUBADA 14X500G PAT | MTC: 0,06 | Unidade: KG | Conteúdo da embalagem: 7
+BIJU BAUNILHA WAFER MCD CX-1KG | MTC: 168,04 | Unidade: UN | Conteúdo da embalagem: 355
+CALDA DE PISTACHE 12KG | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 12
+CARNE MOIDA 20X0,5KG | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 10
+CARNE SUÍNA PAT 8X1,2KG | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 9,6
+CEBOLA MOLHO SHOYU 12X1,05KG | MTC: 2,55 | Unidade: KG | Conteúdo da embalagem: 12,6
+CHOCOLATE EM PO 6X1,05KG | MTC: 0,17 | Unidade: KG | Conteúdo da embalagem: 6,3
+CREME CROCANTE OVOM 3,6KG | MTC: 0,66 | Unidade: KG | Conteúdo da embalagem: 3,6
+ERVILHA PAT 24X0,5KG | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 5
+ESTROGONOFE DE FRANGO 8X1KGPAT | MTC: 0,1 | Unidade: KG | Conteúdo da embalagem: 8
+FANTA GUARANA 18L | MTC: 4,61 | Unidade: L | Conteúdo da embalagem: 18
+FAROFA SABOR BACON PAT | MTC: 0,07 | Unidade: KG | Conteúdo da embalagem: 8
+FEIJAO CARIOC 8X1,5KG PAT | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 12
+FEIJAO PRETO 8UNX1,5KG | MTC: 0,1 | Unidade: UN | Conteúdo da embalagem: 12
+FEIJOADA 8BG X 1,2 KG PAT | MTC: 0,29 | Unidade: KG | Conteúdo da embalagem: 9,6
+FRAN.C/LEGUMES PAT 8X1KG | MTC: 0,1 | Unidade: KG | Conteúdo da embalagem: 8
+LEITE EM PO 9KG | MTC: 0,42 | Unidade: KG | Conteúdo da embalagem: 9
+LEITE INTEGRAL 12X1L | MTC: 2,15 | Unidade: L | Conteúdo da embalagem: 12
+OVOMALTINE FLOCOS 5MM 12X750 | MTC: 3,72 | Unidade: KG | Conteúdo da embalagem: 20
+OVOMALTINE ROCKS 6UN X 2,3KG | MTC: 0,83 | Unidade: KG | Conteúdo da embalagem: 13,8
+SAL E PIMENTA 86/14 | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 6,07
+SAL PACOTE 20X500G | MTC: 1 | Unidade: KG | Conteúdo da embalagem: 10
+SAL SACHET | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 1.000
+VINAGRE DE VINHO TINTO 240X6ML | MTC: 1 | Unidade: CX | Conteúdo da embalagem: 240
+XAROPE BERRY BERRY 750MLX6 | MTC: 0,01 | Unidade: UN | Conteúdo da embalagem: 4,5
+XAROPE DE MAPLE 750MLX6 | MTC: 0,01 | Unidade: L | Conteúdo da embalagem: 4,5
+XAROPE MACA VERDE - BAUNILHA | MTC: 0 | Unidade: L | Conteúdo da embalagem: 4,5
+XPE MACADAMIA CX C/6 GRS 750ML | MTC: 0,01 | Unidade: L | Conteúdo da embalagem: 4,5
+
+=== OUTROS - 2º CARRINHO ===
+GELEIA AGRIDOCE DEFUMADA 6KG | MTC: 1,26 | Unidade: KG | Conteúdo da embalagem: 6
+KETCHUP BAG CX C/ 02 BAGS | MTC: 3,49 | Unidade: KG | Conteúdo da embalagem: 12
+KETCHUP POUCH 16 X 1,15KG | MTC: 3,49 | Unidade: KG | Conteúdo da embalagem: 18,4
+KETCHUP SACHET 8G | MTC: 50 | Unidade: UN | Conteúdo da embalagem: 1.500
+MAIONESE 26 POUCHES X 0,5KG | MTC: 4,85 | Unidade: KG | Conteúdo da embalagem: 13
+MAIONESE DEFUMADA 12X500G | MTC: 3,22 | Unidade: KG | Conteúdo da embalagem: 6
+MAIONESE VERDE V2 6KG | MTC: 0 | Unidade: KG | Conteúdo da embalagem: 6
+MOLHO BIG MAC 27X0,5KG FLEX | MTC: 10,35 | Unidade: KG | Conteúdo da embalagem: 13,5
+MOLHO BIG TASTY 26X500G | MTC: 5,03 | Unidade: KG | Conteúdo da embalagem: 6
+MOLHO CBO | MTC: 2,97 | Unidade: KG | Conteúdo da embalagem: 6
+MOLHO NUGGETS BARBECUE | MTC: 25,98 | Unidade: UN | Conteúdo da embalagem: 144
+MOLHO NUGGETS CAIPIRA | MTC: 6,31 | Unidade: UN | Conteúdo da embalagem: 144
+MOLHO NUGGETS RANCH | MTC: 37,83 | Unidade: UN | Conteúdo da embalagem: 144
+MOLHO NUGGETS SWEET SOUR | MTC: 5,54 | Unidade: UN | Conteúdo da embalagem: 144
+MOLHO PAT CAESAR 180U/18G | MTC: 6,99 | Unidade: UN | Conteúdo da embalagem: 180
+MOSTARDA BAG 2X6 KG | MTC: Não cadastrado | Unidade: KG | Conteúdo da embalagem: 12
+MOSTARDA POUCH CX C/12X907GR | MTC: 0,26 | Unidade: KG | Conteúdo da embalagem: 10,884
+MOSTARDA SACHET C/1500UN 7GR | MTC: 30 | Unidade: UN | Conteúdo da embalagem: 1.500
+
+=== OUTROS - 3º CARRINHO ===
+4IN1 LAM CHED NIFICO 3000UN | MTC: 177,97 | Unidade: UN | Conteúdo da embalagem: 3.000
+4IN1 LAM DU/TRI BURGERS 3000UN | MTC: 49 | Unidade: UN | Conteúdo da embalagem: 3.000
+4IN1 LAM HAM/CHEESEB 3000UN | MTC: 170,2 | Unidade: UN | Conteúdo da embalagem: 3.000
+4IN1 LAM MCCHICKEN 3000UN | MTC: 198,42 | Unidade: UN | Conteúdo da embalagem: 3.000
+EMB BATATA GRANDE DYNAMIC1600U | MTC: 326,96 | Unidade: UN | Conteúdo da embalagem: 1.600
+EMB BATATA MEDIA DYNAMIC 1600U | MTC: 433,5 | Unidade: UN | Conteúdo da embalagem: 1.600
+EMB TORTA UNIFICADA 2100UN | MTC: 70 | Unidade: UN | Conteúdo da embalagem: 2.100
+EMB.COMBO FAMILIA 150UND | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 150
+EMBALAGEM BATATA PEQUENA - GQP | MTC: 254,12 | Unidade: UN | Conteúdo da embalagem: 5.000
+GUARDANAPO CASQUINHA | MTC: 393,66 | Unidade: UN | Conteúdo da embalagem: 5.000
+GUARDANAPO EMBALADO 40X15 | MTC: 5 | Unidade: UN | Conteúdo da embalagem: 5.000
+GUARDANAPO FOLHA DUPLA | MTC: 5 | Unidade: UN | Conteúdo da embalagem: 5.400
+HMB GENERICO | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 500
+LAMINA 2 1 DUPLO CHICKEN/LEMON | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 3.000
+LAMINA BANDEJA GENERICA1000UND | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 1.000
+LAMINA CAFE DA MANHA C/3000UND | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 3.000
+LAMINA MCNIFICO CX 3000 UND | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 3.000
+LAMINA PRODUCAO | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 2.000
+LAMINA UHC | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 6.000
+PRATO MCCAFE | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 600
+PRATO SALADA GRANDE 150UN | MTC: 1,75 | Unidade: UN | Conteúdo da embalagem: 150
+SACO A LATAM 2.000UND | MTC: 3 | Unidade: UN | Conteúdo da embalagem: 2.000
+SACO B LATAM 1.000UND | MTC: 3 | Unidade: UN | Conteúdo da embalagem: 1.000
+SACO C LATAM 500 UND | MTC: 3 | Unidade: UN | Conteúdo da embalagem: 500
+SACO DELIVERY | MTC: 3 | Unidade: UN | Conteúdo da embalagem: 250
+SACO GENERICO | MTC: 3 | Unidade: UN | Conteúdo da embalagem: 5.000
+SACO MCCAFE - 1000UNDS | MTC: 3 | Unidade: UN | Conteúdo da embalagem: 1.000
+SACO MCNUGGETS 4 - GQP | MTC: 92,56 | Unidade: UN | Conteúdo da embalagem: 2.000
+SUPORTE DE COPOS PAPEL C/500UN | MTC: 300 | Unidade: UN | Conteúdo da embalagem: 500
+
+=== OUTROS - 4º CARRINHO ===
+BOX ADULT | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 150
+CANUDO PAPEL REFRI 3.000UN | MTC: 101,69 | Unidade: UN | Conteúdo da embalagem: 3.000
+CANUDO PAPELMILKSHAKE 3.000UN | MTC: 101,69 | Unidade: UN | Conteúdo da embalagem: 3.000
+COLHER SUNDAE CX C/ 2000UN | MTC: 196,87 | Unidade: UN | Conteúdo da embalagem: 2.000
+COLHER SWEET | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 5.000
+ETIQUETA GEN. AMARELA 3000UN | MTC: 0,62 | Unidade: UN | Conteúdo da embalagem: 3.000
+ETIQUETA MC DELIVERY | MTC: 2 | Unidade: UN | Conteúdo da embalagem: 4.000
+FACA MADEIRA - 1000UN/CX | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 1.000
+FILME SELADORA 2000 UN-CX C/2 | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 2.000
+GARFO MADEIRA - 1000UN/CX | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 1.000
+LUVA AZUL IMPT 4000UN | MTC: 0 | Unidade: UN | Conteúdo da embalagem: 4.000
+MEXEDOR MADEIRA-CX15PCT C/1000 | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 15.000
+NOVA COLHER MCFLURRY GRA2000U | MTC: 114,16 | Unidade: UN | Conteúdo da embalagem: 2.000
+PROTETOR PES DESC 100UN | MTC: Não cadastrado | Unidade: UN | Conteúdo da embalagem: 100
+
+=== OUTROS - AÉREO ===
+COPO CAFE 110ML - 1000UN | MTC: 7,74 | Unidade: UN | Conteúdo da embalagem: 1.000
+COPO CORTESIA | MTC: 10 | Unidade: UN | Conteúdo da embalagem: 3.000
+COPO MCFLURRY GENERICO 1000UN | MTC: 78,68 | Unidade: UN | Conteúdo da embalagem: 1.000
+COPO PLAS 440ML DYNAMIC 900UN | MTC: 99,05 | Unidade: UN | Conteúdo da embalagem: 900
+EMB BATATA PREMIUM | MTC: 248,14 | Unidade: UN | Conteúdo da embalagem: 600
+EMB BIG MAC DYNAMIC 600UN | MTC: 368,86 | Unidade: UN | Conteúdo da embalagem: 600
+EMB BIG MAC PROMO 600UN | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 600
+EMB CHICKEN CRISPY DELUXE | MTC: 39,09 | Unidade: UN | Conteúdo da embalagem: 600
+EMB DUPLO QUARTEIRAO C/600UND | MTC: 54,68 | Unidade: UN | Conteúdo da embalagem: 600
+EMB NUGGETS 4/6 UND | MTC: 17 | Unidade: UN | Conteúdo da embalagem: 600
+EMB NUGGETS C/ 10 UNID | MTC: 22,53 | Unidade: UN | Conteúdo da embalagem: 600
+EMB QUARTERAO DYNAMIC 600UN | MTC: 6,75 | Unidade: UN | Conteúdo da embalagem: 600
+EMB SIGNATURE DRIVE THRU 600UN | MTC: 106,35 | Unidade: UN | Conteúdo da embalagem: 600
+EMBALAGEM TASTY 600UN | MTC: 103,68 | Unidade: UN | Conteúdo da embalagem: 600
+POTE GENERICO 600UN | MTC: 17,97 | Unidade: UN | Conteúdo da embalagem: 600
+POTE MOLHO 250ML ARG 1000UN | MTC: 30 | Unidade: UN | Conteúdo da embalagem: 1.000
+POTE MOLHO KETCHUP PAPEL 5000U | MTC: 30 | Unidade: UN | Conteúdo da embalagem: 5.000
+TAMPA 89MM PLAST CL 4050UN/CX | MTC: 1.010,25 | Unidade: UN | Conteúdo da embalagem: 4.050
+TAMPA MOLHO PAPEL ARG 500UN | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 500
+TAMPA MOLHO PLAST ARG 1000UN | MTC: 1 | Unidade: UN | Conteúdo da embalagem: 1.000
+TAMPA SIDE SALAD 800UN | MTC: 17,97 | Unidade: UN | Conteúdo da embalagem: 800
+
+=== PÃES ===
+PAO BIG TASTY | MTC: 112,51 | Unidade: UN | Conteúdo da embalagem: 1
+PAO CLUBHOUSE | MTC: 106,83 | Unidade: UN | Conteúdo da embalagem: 1
+PAO DE BIG MAC | MTC: 375,9 | Unidade: UN | Conteúdo da embalagem: 1
+PAO DE CHEDDAR | MTC: 170,59 | Unidade: UN | Conteúdo da embalagem: 1
+PAO DE QUARTERAO | MTC: 334,97 | Unidade: UN | Conteúdo da embalagem: 1
+PAO DE REGULAR | MTC: 205,85 | Unidade: UN | Conteúdo da embalagem: 60
+PAO TIPO BRIOCHE C/ BATATA | MTC: 39,19 | Unidade: UN | Conteúdo da embalagem: 210
+
+=== RESFRIADOS ===
+CONC SUCO LARANJA DEL VAL 4L | MTC: 0,62 | Unidade: LT | Conteúdo da embalagem: 16
+CONC SUCO UVA DEL VALLE 4X4L | MTC: 1,44 | Unidade: LT | Conteúdo da embalagem: 16
+DEL VALLE PINK LEMONADE 4L | MTC: Não cadastrado | Unidade: LT | Conteúdo da embalagem: 4
+GOTA CHOC LEITE/KOP/2BAGS/3KG | MTC: 0,58 | Unidade: KG | Conteúdo da embalagem: 6
+KIT KAT TRADICIONAL 96UN | MTC: 27,95 | Unidade: UN | Conteúdo da embalagem: 96
+MMS CHOCO AO LEITE 12X18X40G | MTC: 13,24 | Unidade: UN | Conteúdo da embalagem: 216
+PETIT SUISSE 144UNX40G | MTC: 63,08 | Unidade: UN | Conteúdo da embalagem: 144
+QUEIJO FATIADO | MTC: 1.014,47 | Unidade: UN | Conteúdo da embalagem: 1.280
+
+Observação: o conteúdo da embalagem foi copiado exatamente do campo packageSize. A unidade foi mantida conforme o cadastro. MTC vazio ou zerado não impede a inclusão da quantidade de embalagem quando ela está cadastrada.
