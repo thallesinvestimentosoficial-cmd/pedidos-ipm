@@ -1616,7 +1616,7 @@ async function startApp(){
   if(rows&&rows.length&&rows[0].payload){
    const remote=rows[0].payload;
    const preserveLocal=canWrite&&(hadPendingLocal||localStorage.getItem("ipm-cloud-pending")==="1");
-   const pendingConflict=preserveLocal&&(hadConflictLocal||!localCloudBase||localCloudBase!==rows[0].updated_at);
+   const pendingConflict=preserveLocal&&(hadConflictLocal||!localCloudBase||!Number.isFinite(Date.parse(localCloudBase))||!Number.isFinite(Date.parse(rows[0].updated_at))||Date.parse(localCloudBase)!==Date.parse(rows[0].updated_at));
    if(pendingConflict){localStorage.setItem("ipm-cloud-conflict-remote",JSON.stringify({savedAt:new Date().toISOString(),payload:remote,updatedAt:rows[0].updated_at}));preserveCloudConflictSnapshot("Existiam alterações locais pendentes sem confirmação de que foram feitas sobre a versão atual da nuvem.");}
    if(!preserveLocal)data={...defaults,...(remote.data&&typeof remote.data==="object"?remote.data:{})};
    else{
