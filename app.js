@@ -62,9 +62,13 @@ async function buildReportPdf(html,filename){
   #ipm-pdf-render-host .sheet>*{max-width:100%!important}
   #ipm-pdf-render-host table{width:100%!important;max-width:100%!important;table-layout:auto}
   #ipm-pdf-render-host img,#ipm-pdf-render-host svg,#ipm-pdf-render-host canvas{max-width:100%!important}
-  @page{size:A4 portrait;margin:0}
+  @page{size:A4 landscape;margin:0}
 
   #ipm-pdf-render-host .sheet{width:${pageWidth}px!important;max-width:${pageWidth}px!important;min-width:0!important;margin:0!important;padding:6px!important;background:#fff!important;overflow:visible!important}
+  #ipm-pdf-render-host .primary-calendar-sheet{width:1123px!important;height:760px!important;max-width:1123px!important;min-width:1123px!important;overflow:visible!important}
+  #ipm-pdf-render-host .primary-day-items{max-height:none!important;height:auto!important;overflow:visible!important}
+  #ipm-pdf-render-host .primary-day{overflow:hidden!important}
+  #ipm-pdf-render-host .primary-product-chip{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important}
   #ipm-pdf-render-host .summary-grid{width:100%!important;table-layout:fixed!important}
   #ipm-pdf-render-host .summary-grid td{width:50%!important}
   #ipm-pdf-render-host .chart-mini svg{width:100%!important;height:48px!important;max-height:48px!important}
